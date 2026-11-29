@@ -24,8 +24,8 @@
     "zod": "npm:zod@4.6.7",
     "sass": "npm:sass@^1.105.0",
     "@std/http/file-server": "jsr:@std/http@1/file-server",
-    "@iswc/component-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/904b3a574fc7c05f4297b0d991cdd93c5afdce40/src/previews/_kit/schemas/component.schemas.ts",
-    "@iswc/loader-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/904b3a574fc7c05f4297b0d991cdd93c5afdce40/src/cdn/schemas/loader.schemas.ts",
+    "@iswc/component-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/bc9e0f9146b261671af6d739f8e6ba4679ba8015/src/previews/_kit/schemas/component.schemas.ts",
+    "@iswc/loader-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/bc9e0f9146b261671af6d739f8e6ba4679ba8015/src/cdn/schemas/loader.schemas.ts",
     "@avatar/vendor": "https://api-avatar.jeffaporta.workers.dev/src/vendor.ts",
     "@Jeff-Aporta/DER/": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@22eaf81a711394008e53ec97c3b9af3c525ff625/",
     "sharp": "npm:sharp@0.34.4"

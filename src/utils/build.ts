@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
-import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@904b3a574fc7c05f4297b0d991cdd93c5afdce40/dist/cdn/build/construir-app.ts';
+import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bc9e0f9146b261671af6d739f8e6ba4679ba8015/dist/cdn/build/construir-app.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, SHELL_KIT_TAGS, tagsDeVista, VIEW_KIT_TAGS } from '../js/kit-tags.ts';
 import { generarPaginas } from '../../scripts/build/paginas.ts';
 
