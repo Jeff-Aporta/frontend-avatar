@@ -5,6 +5,10 @@ Punto de entrada para cualquier agente. App de web components sobre el kit **isw
 todas las apps iswc.
 
 <!-- INICIO ÍNDICE GENERADO POR migrar-agents.mjs -->
+## Runbooks
+
+- [README](agents/runbooks/README.md) — Los runbooks (el CÓMO)
+
 ## Especificaciones
 
 - [FOUNDATION](agents/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
@@ -45,8 +49,14 @@ todas las apps iswc.
 - [nueva-vista](agents/specs/iswc/nueva-vista.md) — Crear una vista view/<v>/ en una app iswc (shell, página aislada, demo, utils y registro). Úsala cuando nace un dominio nuevo de la app.
 - [nuevo-componente](agents/specs/iswc/nuevo-componente.md) — Crear un componente av-* en una app iswc. Úsala cada vez que nace una pieza visible nueva o se migra una existente al estándar.
 
+## Herramientas y scripts
+
+- [README](agents/scripts/README.md) — Los scripts (las herramientas)
+
 ## Subproyectos
 
+- [010-Que-es](docs/010-General/010-Que-es.md) — Qué es frontend-avatar
+- [README](docs/README.md) — frontend-avatar · Documentación
 - [av-app](src/js/components/av/av-app.md) — Shell de Avatar: área pública en iswc-app-shell y privada en iswc-doc-layout (lateral de módulos, buscador global, empresa, sesión, tema y pie con paleta), una página real por vista.
 - [av-boton-enlace](src/js/components/av/av-boton-enlace.md) — Botón del kit que navega con URL real y sin recarga.
 - [av-campana](src/js/components/av/av-campana.md) — Campana con contador y centro de notificaciones (chats sin leer y avisos del API), marcar leídas, sonido y permiso del navegador.
@@ -96,7 +106,9 @@ todas las apps iswc.
 - [README](view/canales/README.md) — Shell: `<av-canales>`. Ruta: `#/canales/<icanal>`. Página aislada: `/view/canales/`. Demo: `/view/canales/demo/`.
 - [av-canal-form](view/canales/components/av-canal-form.md) — Diálogo para crear un canal (nombre, tipo, equipo, descripción); emite av-canal-crear y av-canal-form-cerrar.
 - [av-canales](view/canales/components/av-canales.md) — Shell de la vista canales: lista de canales de la empresa activa y conversación del canal abierto; envía, marca leído y refresca cada 8 s.
+- [README](view/chat-demo/README.md) — Shell: `<av-chat-demo>`. Ruta: `#/chat-demo`. Página aislada: `/view/chat-demo/`. Demo: `/view/chat-demo/demo/`. Spec: [`agents/specs/foundation/42-chat.md`](..
 - [av-chat-demo](view/chat-demo/components/av-chat-demo.md) — Shell de la vista chat-demo: el chat sobre la sala pública del demo, «hablar como», otra pestaña, simular aviso, reiniciar y (con sesión) API real.
+- [README](view/correos/README.md) — Shell: `<av-correos>`. Ruta: `#/correos`. Página aislada: `/view/correos/`. Demo: `/view/correos/demo/`. Spec: [`agents/specs/foundation/66-correos.md`](../../a
 - [av-correo-carpetas](view/correos/components/av-correo-carpetas.md) — Navegación de carpetas del buzón (entrada, enviados, archivados, papelera) con conteos; clic emite av-correos-carpeta.
 - [av-correo-lector](view/correos/components/av-correo-lector.md) — Panel de lectura de un correo con acciones (responder, reenviar, destacar, no leído, archivar, papelera) y relacionados que se ocultan si no hay.
 - [av-correo-lista](view/correos/components/av-correo-lista.md) — Lista de correos de una carpeta con buscador, estado leído, etiquetas, hora relativa y estrella; refresca sin perder el foco.
@@ -106,6 +118,7 @@ todas las apps iswc.
 - [av-cliente-form](view/crm/components/av-cliente-form.md) — Diálogo de cliente del CRM (crear, ver/editar, eliminar); de solo lectura sin permiso de gestión.
 - [av-crm](view/crm/components/av-crm.md) — Shell del CRM: embudo por etapa, tabla de clientes y diálogo de cliente; carga y escribe con los controllers de DER.
 - [av-embudo](view/crm/components/av-embudo.md) — Embudo CRM en tarjetas por etapa (conteo y valor); clic filtra la tabla (emite av-crm-filtrar).
+- [README](view/finanzas/README.md) — Shell: `<av-finanzas>`. Ruta: `#/finanzas`. Página aislada: `/view/finanzas/`. Demo: `/view/finanzas/demo/`. Spec: [`agents/specs/foundation/67-finanzas.md`](..
 - [av-conversor](view/finanzas/components/av-conversor.md) — Conversor de monedas con las tasas de la empresa: monto, origen, intercambio y destino; el shell convierte con el API.
 - [av-factura-form](view/finanzas/components/av-factura-form.md) — Diálogo de factura con ítems editables y totales en vivo; editable solo en borrador, con Emitir y Registrar pago según el estado.
 - [av-finanzas-grafica](view/finanzas/components/av-finanzas-grafica.md) — Barras del mes anterior contra el actual (ingresos, gastos, beneficio) y dona de gastos por categoría; refresca sin repintar.
@@ -119,6 +132,7 @@ todas las apps iswc.
 - [av-hero](view/inicio/components/av-hero.md) — Portada de la landing: lema, texto, botones «Empieza ahora»/«Ir al panel» y «Conoce a AVO», e ilustración.
 - [av-inicio](view/inicio/components/av-inicio.md) — Shell de la landing pública: hero, características, precios y pie; enruta los botones de sus hijos.
 - [av-precios](view/inicio/components/av-precios.md) — Planes y precios de Avatar en tarjetas; el destacado resalta. «Suscribirse» lleva al acceso.
+- [README](view/inventario/README.md) — Shell: `<av-inventario>`. Ruta: `#/inventario`. Página aislada: `/view/inventario/`. Demo: `/view/inventario/demo/`. Spec: [`agents/specs/foundation/68-inventar
 - [av-inventario](view/inventario/components/av-inventario.md) — Shell de inventario: KPIs, alertas de stock, productos, kardex, pedidos y proveedores con sus diálogos; habla con el API.
 - [av-movimiento-form](view/inventario/components/av-movimiento-form.md) — Diálogo de entrada, salida o ajuste de stock con vista previa «actual → resultante» y aviso de stock insuficiente.
 - [av-pedido-form](view/inventario/components/av-pedido-form.md) — Diálogo de pedido a proveedor o de cliente con estado, fechas, ítems (producto, cantidad, precio) y total en vivo.
@@ -143,6 +157,7 @@ todas las apps iswc.
 - [av-tablero](view/proyectos/components/av-tablero.md) — Tablero kanban (iswc-kanban) de un proyecto: columnas y tarjetas con prioridad, vencimiento y asignado; arrastrar mueve, clic abre.
 - [av-tarea-detalle](view/proyectos/components/av-tarea-detalle.md) — Cajón lateral con una tarea completa y sus comentarios; permite comentar, editar y eliminar (emite eventos av-tarea-*).
 - [av-tarea-form](view/proyectos/components/av-tarea-form.md) — Diálogo para crear o editar una tarea (título, descripción, prioridad, columna, asignado, vencimiento, etiquetas); emite av-tarea-guardar.
+- [README](view/rrhh/README.md) — Shell: `<av-rrhh>`. Ruta: `#/rrhh`. Página aislada: `/view/rrhh/`. Demo: `/view/rrhh/demo/`. Spec: [`agents/specs/foundation/69-rrhh.md`](../../agents/specs/fou
 - [av-asistencia-dia](view/rrhh/components/av-asistencia-dia.md) — Control de asistencia de una fecha: contadores por estado y una fila por empleado con marcas rápidas (presente, retardo, ausente, vacaciones) y salida.
 - [av-empleado-form](view/rrhh/components/av-empleado-form.md) — Diálogo para crear, editar o eliminar un empleado (datos, salario, estado, ingreso y usuario vinculado) y pedir una solicitud para él.
 - [av-rrhh-grafica](view/rrhh/components/av-rrhh-grafica.md) — Dona de la asistencia de hoy y barras de la plantilla por departamento; refresca sin repintar.
@@ -167,6 +182,8 @@ todas las apps iswc.
    Componentes del kit disponibles: [`agents/specs/iswc/kit/catalog.md`](agents/specs/iswc/kit/catalog.md) (no reinventes ninguno).
 2. La spec fundación del área (`agents/specs/foundation/NN-*.md`).
 3. La skill de la tarea en [`agents/specs/iswc/`](agents/specs/iswc/README.md) (componente, demo, vista, pin).
+
+La documentación del repo está en [`docs/`](docs/README.md) y su visor estático en [`docs/index.html`](docs/index.html).
 
 ## Comandos
 
@@ -238,6 +255,9 @@ av-tmp/
 ├── view/demo/                  ← galería de componentes (manifest.json)
 ├── scripts/{build,gate,vendor}/
 ├── tests/<area>/*.test.ts      ← pruebas (formato común del kit)
+├── docs/                       ← documentación: README.md (índice), index.html (visor), 010-General/, 999-Adjuntos/
 ├── agents/specs/               ← FOUNDATION, W2H, especificar-what, foundation/, iswc/
+├── agents/runbooks/            ← el CÓMO: encargos repetibles, paso a paso
+├── agents/scripts/             ← las herramientas (--ayuda, salida JSON, códigos 0/1/2)
 └── dist/cdn/                   ← artefactos del build (se versionan: es lo que se sirve)
 ```
