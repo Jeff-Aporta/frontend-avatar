@@ -1,7 +1,7 @@
 # Vista `asistente` — Asistente AVO
 
 Shell: `<av-asistente>`. Ruta: `#/asistente`. Página aislada: `/view/asistente/`. Demo: `/view/asistente/demo/`.
-Spec: [`specs/foundation/45-asistente.md`](../../specs/foundation/45-asistente.md).
+Spec: [`agents/specs/foundation/45-asistente.md`](../../agents/specs/foundation/45-asistente.md).
 
 ## Alcance
 

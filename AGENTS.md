@@ -4,12 +4,169 @@ Punto de entrada para cualquier agente. App de web components sobre el kit **isw
 `create-iswc-app` (estándar **iswc-foundation**): misma estructura, mismas tareas y mismas reglas que
 todas las apps iswc.
 
+<!-- INICIO ÍNDICE GENERADO POR migrar-agents.mjs -->
+## Especificaciones
+
+- [FOUNDATION](agents/specs/FOUNDATION.md) — Prompt guía para lanzar agentes HOW «ciegos» que reconstruyan `src/` y `view/` SOLO a partir de
+- [README](agents/specs/README.md) — Normativo**: `FOUNDATION.md`, `W2H.md` y `foundation/`.
+- [W2H](agents/specs/W2H.md) — Pasos que sigue el agente que cambia Avatar para dejar `agents/specs/foundation/` al día, con foco en
+- [especificar-what](agents/specs/especificar-what.md) — Cómo se escriben specs y pruebas en una app iswc (estándar común). Úsala antes de escribir o cambiar una spec, una prueba o un comportamiento observable.
+- [10-plataforma](agents/specs/foundation/10-plataforma.md) — Alcance: qué es Avatar, cómo arranca la página, las tareas de Deno, el build a `dist/cdn/` y los
+- [15-busqueda-semantica](agents/specs/foundation/15-busqueda-semantica.md) — Cómo se calibró la búsqueda por embeddings de corpus fijos cuya consulta se vectoriza en el navegador. Hoy la usa el
+- [20-componentes-y-vistas](agents/specs/foundation/20-componentes-y-vistas.md) — Alcance: cómo se define un componente `av-*`, cómo se registra, cómo se define una vista
+- [30-publico](agents/specs/foundation/30-publico.md) — Quien no tiene sesión ve qué es Avatar y puede entrar.
+- [35-panel](agents/specs/foundation/35-panel.md) — El tablero de la empresa activa: cómo va el equipo de un vistazo.
+- [40-canales](agents/specs/foundation/40-canales.md) — Alcance: la vista `canales` (`/canales/` (id `icanal` en el historial)): lista de canales visibles, conversación, envío, no leídos y creación
+- [42-chat](agents/specs/foundation/42-chat.md) — Alcance: la familia de componentes `av-chat-*` (reutilizables, pensados para subir luego al kit), su núcleo sin DOM
+- [45-asistente](agents/specs/foundation/45-asistente.md) — Alcance: la vista `asistente` (`/asistente/`): chat con el asistente AVO. Fuera: cómo AVO construye la respuesta
+- [50-proyectos](agents/specs/foundation/50-proyectos.md) — Alcance: la vista `proyectos` (`/proyectos/` (id `iproyecto` en el historial)): selector de proyecto, tablero kanban, tareas, comentarios
+- [55-crm](agents/specs/foundation/55-crm.md) — Alcance: la vista `crm` (`/crm/` (id `icliente` en el historial)): embudo por etapa, tabla de clientes y su formulario. Fuera: la
+- [60-organizacion](agents/specs/foundation/60-organizacion.md) — Alcance: la vista `organizacion` (`/organizacion/`). Fuera: usuarios y roles (spec `65`), canales y proyectos.
+- [65-admin](agents/specs/foundation/65-admin.md) — Alcance: la vista `admin` (`/admin/`). Fuera: miembros de empresas (spec `60`).
+- [66-correos](agents/specs/foundation/66-correos.md) — Alcance: la vista `correos` (`/correos/`, id opcional = carpeta inicial): KPIs del buzón, carpetas, lista, lectura,
+- [67-finanzas](agents/specs/foundation/67-finanzas.md) — Alcance: la vista `finanzas` (`/finanzas/`, id opcional = pestaña: general, transacciones o facturas): KPIs del mes,
+- [68-inventario](agents/specs/foundation/68-inventario.md) — Alcance: la vista `inventario` (`/inventario/`, id opcional = pestaña: productos, movimientos, pedidos o proveedores):
+- [69-rrhh](agents/specs/foundation/69-rrhh.md) — Alcance: la vista `rrhh` (`/rrhh/`, id opcional = pestaña: general, empleados, asistencia o solicitudes): KPIs,
+- [70-pruebas-gate-y-sync](agents/specs/foundation/70-pruebas-gate-y-sync.md) — Alcance: el sistema común de pruebas del kit, la batería `test:all` y el sync al entregable.
+- [README](agents/specs/foundation/README.md) — Desde estas specs se reconstruye la app (`../FOUNDATION.md`); se mantienen con
+- [_BRIEF](agents/specs/foundation/_BRIEF.md) — Objetivo: specs AUTOSUFICIENTES. Si `src/` y `view/` se borran, agentes HOW «ciegos» deben poder
+- [inventario-componentes](agents/specs/inventario-componentes.md) — Generado de los `.json` de demos. Total: 84.
+- [README](agents/specs/iswc/README.md) — Copias sembradas por `create-iswc-app` desde el kit (`iswc-base/skills/iswc-foundation`). Son el
+- [actualizar-pin](agents/specs/iswc/actualizar-pin.md) — Subir el kit iswc-base a otro SHA en una app iswc (pin congelado + vendor + gate). Úsala para alinear la app con la última versión del kit, periódicamente.
+- [demo-componente](agents/specs/iswc/demo-componente.md) — Escribir el playground .json (iswc-preview/v1) y registrar un componente en la galería de la app. Úsala al crear un componente o al cambiar su API pública.
+- [PROMPT](agents/specs/iswc/kit/PROMPT.md) — Utiliza **ISWC** exclusivamente mediante **CDN** (o copia local vía `/iswc-base:local`).
+- [SKILL](agents/specs/iswc/kit/SKILL.md) — Obliga a reusar el kit iswc-* (Jeff-Aporta/is-webcomponents) al fundar o extender apps de web components sin framework. Usar cuando hay CDN loader.min.mjs / is-base / palettes, tags iswc-button iswc-dialog iswc-data-grid iswc-chart iswc-icon, APIs IswcUi / md-hydrate / response-cache, apps tipo frontend-webcomponents / tk-*, migraciones desde React/MUI/Svelte, o cuando se pueda reinventar UI del catálogo.
+- [catalog](agents/specs/iswc/kit/catalog.md) — Fuente viva: regenerar con `node scripts/sync-skill-catalog.mjs`.
+- [reference](agents/specs/iswc/kit/reference.md) — Usar este mapa al elegir tag. API exacta: MD del módulo en el repo.
+- [build](agents/specs/iswc/kit/tools/build.md) — Fundar una app nueva o extender una existente reusando el kit `is-*` por
+- [local](agents/specs/iswc/kit/tools/local.md) — Preferir copias **locales** del kit (JS + CSS) sobre CDN para una app
+- [migrate](agents/specs/iswc/kit/tools/migrate.md) — Convertir un frontend con framework (React, MUI, Svelte, Vue, Angular, etc.)
+- [runtime](agents/specs/iswc/kit/tools/runtime.md) — Herramientas del kit que **no** son tags `iswc-*`. Los agentes deben conocerlas
+- [nueva-vista](agents/specs/iswc/nueva-vista.md) — Crear una vista view/<v>/ en una app iswc (shell, página aislada, demo, utils y registro). Úsala cuando nace un dominio nuevo de la app.
+- [nuevo-componente](agents/specs/iswc/nuevo-componente.md) — Crear un componente av-* en una app iswc. Úsala cada vez que nace una pieza visible nueva o se migra una existente al estándar.
+
+## Subproyectos
+
+- [av-app](src/js/components/av/av-app.md) — Shell de Avatar: área pública en iswc-app-shell y privada en iswc-doc-layout (lateral de módulos, buscador global, empresa, sesión, tema y pie con paleta), una página real por vista.
+- [av-boton-enlace](src/js/components/av/av-boton-enlace.md) — Botón del kit que navega con URL real y sin recarga.
+- [av-campana](src/js/components/av/av-campana.md) — Campana con contador y centro de notificaciones (chats sin leer y avisos del API), marcar leídas, sonido y permiso del navegador.
+- [av-escena](src/js/components/av/av-escena.md) — Ilustración Corporate Memphis compuesta por capas (personajes WebP + formas en colores de la paleta) con halo de neón y movimiento suave.
+- [av-grafica](src/js/components/av/av-grafica.md) — Tarjeta con una gráfica de barras o dona del kit, su título y sus estados de carga y vacío. Los componentes de vista solo traducen datos a `config`.
+- [av-link](src/js/components/av/av-link.md) — Enlace interno sin recarga: href real, precarga al pasar por encima y estado activo.
+- [av-logo](src/js/components/av/av-logo.md) — Logo de Avatar en SVG en línea, teñido con los tokens de la paleta, con nombre opcional y satélite en órbita.
+- [av-menu-lateral](src/js/components/av/av-menu-lateral.md) — Menú lateral de módulos ligado a la URL.
+- [av-migas](src/js/components/av/av-migas.md) — Migas de pan de la ruta actual.
+- [av-outlet](src/js/components/av/av-outlet.md) — Punto de montaje de la vista de la ruta actual.
+- [av-perfil-selector](src/js/components/av/av-perfil-selector.md) — Cambia de perfil de prueba; con sesión guardada es directo y sin ella pide el PIN de 4 dígitos.
+- [av-perfiles-lista](src/js/components/av/av-perfiles-lista.md) — Lista única de perfiles de prueba; el clic entra con ese perfil.
+- [av-perfiles-tabla](src/js/components/av/av-perfiles-tabla.md) — Diálogo con usuario, nombre, rol y PIN sin hash de los perfiles de prueba.
+- [av-pestanas](src/js/components/av/av-pestanas.md) — Pestañas del kit ligadas a la URL.
+- [av-reporte](src/js/components/av/av-reporte.md) — Botón flotante para reportar un error con texto, imágenes y notas de voz; lleva solo el HTML de la página y el contexto.
+- [av-tabla](src/js/components/av/av-tabla.md) — Tabla de catálogo reutilizable (buscador, grid del kit y estado vacío) configurada por props; la búsqueda la resuelve el shell.
+- [av-chat-adjunto](src/js/components/chat/av-chat-adjunto.md) — Archivo adjunto: imagen o video en miniatura (abre el visor) o documento con ícono, nombre, tamaño y descarga; en previa, quitar y motivo.
+- [av-chat-audio](src/js/components/chat/av-chat-audio.md) — Reproductor de notas de voz: reproducir, onda como barra de avance (también con flechas), tiempo y velocidad 1×/1.5×/2×.
+- [av-chat-burbuja](src/js/components/chat/av-chat-burbuja.md) — Un mensaje: cola, autor con color, reenviado, cita, adjunto, formato ligero, emojis grandes, editado, hora, ✓/✓✓, progreso, reintentar y reacciones.
+- [av-chat-busqueda](src/js/components/chat/av-chat-busqueda.md) — Búsqueda de mensajes en un chat o en todos, por texto o por significado, con resultados resaltados que abren el mensaje.
+- [av-chat-cabecera](src/js/components/chat/av-chat-cabecera.md) — Cabecera de la conversación: foto, nombre, estado (en línea, escribiendo, últ. vez) y llamadas, búsqueda e info.
+- [av-chat-compositor](src/js/components/chat/av-chat-compositor.md) — Redactor: Enter envía, crece hasta 6 líneas, emojis, cita o edición, adjuntos (botón, pegar, soltar) con vista previa y nota de voz con onda.
+- [av-chat-emojis](src/js/components/chat/av-chat-emojis.md) — Selector de emojis con recientes, categorías, búsqueda en español y cuadrícula navegable con flechas.
+- [av-chat-grupo-form](src/js/components/chat/av-chat-grupo-form.md) — Crear grupo (integrantes → nombre, descripción y foto), editarlo o agregar integrantes.
+- [av-chat-info](src/js/components/chat/av-chat-info.md) — Panel de info: foto, nombre, descripción, silenciar/fijar/archivar, multimedia, archivos, enlaces, destacados e integrantes con roles; o la info de lectura de un mensaje.
+- [av-chat-item](src/js/components/chat/av-chat-item.md) — Una fila de la lista: foto con presencia, nombre, hora, marcas, vista previa, no leídos y menú (fijar, silenciar, archivar, no leído).
+- [av-chat-lista](src/js/components/chat/av-chat-lista.md) — Columna de chats con buscador, filtros rápidos, archivados y filas reconciliadas por id (sin parpadeo).
+- [av-chat-llamada](src/js/components/chat/av-chat-llamada.md) — Llamada de voz o video: entrante con aceptar/rechazar, saliente, y activa con mosaico, quién habla, duración y controles.
+- [av-chat-mensajes](src/js/components/chat/av-chat-mensajes.md) — La conversación: días, ráfagas, línea de no leídos, carga de anteriores sin saltar, «bajar» con contador, fijado y menú contextual; reconcilia por clave.
+- [av-chat-nuevo](src/js/components/chat/av-chat-nuevo.md) — Diálogo «Nuevo chat»: buscador de personas; elegir una abre o crea el directo; acceso a «Nuevo grupo».
+- [av-chat-reacciones](src/js/components/chat/av-chat-reacciones.md) — Reacciones de un mensaje agrupadas con conteo y quién reaccionó; tocar pone o quita la propia.
+- [av-chat-reenviar](src/js/components/chat/av-chat-reenviar.md) — Diálogo para reenviar un mensaje a uno o varios chats.
+- [av-chat-tema](src/js/components/chat/av-chat-tema.md) — Elige el tema de un chat, predefinido o propio con dos colores y ángulo.
+- [av-chat-visor](src/js/components/chat/av-chat-visor.md) — Imágenes y videos a pantalla completa sobre iswc-lightbox: anterior/siguiente, autor y fecha, descarga y cerrar.
+- [av-chat](src/js/components/chat/av-chat.md) — Chat completo nivel WhatsApp/Telegram: lista, conversación, panel lateral, diálogos, visor y llamadas; habla con un ChatBackend.
+- [README](view/acceso/README.md) — Shell: `<av-acceso>`. Ruta: `#/acceso`. Página aislada: `/view/acceso/`. Demo: `/view/acceso/demo/`.
+- [av-acceso](view/acceso/components/av-acceso.md) — Shell del login: iswc-login del kit + cuentas de prueba; autentica con el plugin identity de DER y navega al panel.
+- [README](view/admin/README.md) — Shell: `<av-admin>`. Ruta: `#/admin`. Página aislada: `/view/admin/`. Demo: `/view/admin/demo/`. Spec: `agents/specs/foundation/65-admin.md`.
+- [av-admin](view/admin/components/av-admin.md) — Shell de Administración: usuarios, roles y permisos (solo avatar.seguridad) y Mi cuenta (contraseña y sesiones).
+- [av-almacenamiento](view/admin/components/av-almacenamiento.md) — Límite de tamaño por archivo y uso del almacenamiento en R2.
+- [av-roles](view/admin/components/av-roles.md) — Roles del grupo AVATAR con sus acciones; crear rol y dar/negar/quitar una acción del catálogo.
+- [av-usuario-form](view/admin/components/av-usuario-form.md) — Diálogo para crear o editar un usuario (identidad DER); valida y emite av-usuario-guardar.
+- [av-usuarios](view/admin/components/av-usuarios.md) — Tabla de usuarios (iswc-ag-grid) con acciones sobre la fila elegida: editar, eliminar y asignar rol principal.
+- [README](view/asistente/README.md) — Shell: `<av-asistente>`. Ruta: `#/asistente`. Página aislada: `/view/asistente/`. Demo: `/view/asistente/demo/`.
+- [av-asistente](view/asistente/components/av-asistente.md) — Shell del chat con el asistente AVO: historial, preguntas libres, sugerencias como chips y respuesta con datos de la empresa activa.
+- [av-avo-mensaje](view/asistente/components/av-avo-mensaje.md) — Burbuja del chat con AVO: el usuario a la derecha con su avatar, AVO a la izquierda con ícono de robot.
+- [README](view/canales/README.md) — Shell: `<av-canales>`. Ruta: `#/canales/<icanal>`. Página aislada: `/view/canales/`. Demo: `/view/canales/demo/`.
+- [av-canal-form](view/canales/components/av-canal-form.md) — Diálogo para crear un canal (nombre, tipo, equipo, descripción); emite av-canal-crear y av-canal-form-cerrar.
+- [av-canales](view/canales/components/av-canales.md) — Shell de la vista canales: lista de canales de la empresa activa y conversación del canal abierto; envía, marca leído y refresca cada 8 s.
+- [av-chat-demo](view/chat-demo/components/av-chat-demo.md) — Shell de la vista chat-demo: el chat sobre la sala pública del demo, «hablar como», otra pestaña, simular aviso, reiniciar y (con sesión) API real.
+- [av-correo-carpetas](view/correos/components/av-correo-carpetas.md) — Navegación de carpetas del buzón (entrada, enviados, archivados, papelera) con conteos; clic emite av-correos-carpeta.
+- [av-correo-lector](view/correos/components/av-correo-lector.md) — Panel de lectura de un correo con acciones (responder, reenviar, destacar, no leído, archivar, papelera) y relacionados que se ocultan si no hay.
+- [av-correo-lista](view/correos/components/av-correo-lista.md) — Lista de correos de una carpeta con buscador, estado leído, etiquetas, hora relativa y estrella; refresca sin perder el foco.
+- [av-correo-redactar](view/correos/components/av-correo-redactar.md) — Diálogo para redactar, responder o reenviar un correo interno (destinatarios, CC, asunto, etiquetas, mensaje) validado con Zod.
+- [av-correos](view/correos/components/av-correos.md) — Shell de DUO eMail: KPIs del buzón, carpetas, lista y lector en panel dividido y redacción; habla con el API (bandeja, marcar, enviar, resumen).
+- [README](view/crm/README.md) — Shell: `<av-crm>`. Ruta: `#/crm[/<icliente>]`. Página aislada: `/view/crm/`. Demo: `/view/crm/demo/`.
+- [av-cliente-form](view/crm/components/av-cliente-form.md) — Diálogo de cliente del CRM (crear, ver/editar, eliminar); de solo lectura sin permiso de gestión.
+- [av-crm](view/crm/components/av-crm.md) — Shell del CRM: embudo por etapa, tabla de clientes y diálogo de cliente; carga y escribe con los controllers de DER.
+- [av-embudo](view/crm/components/av-embudo.md) — Embudo CRM en tarjetas por etapa (conteo y valor); clic filtra la tabla (emite av-crm-filtrar).
+- [av-conversor](view/finanzas/components/av-conversor.md) — Conversor de monedas con las tasas de la empresa: monto, origen, intercambio y destino; el shell convierte con el API.
+- [av-factura-form](view/finanzas/components/av-factura-form.md) — Diálogo de factura con ítems editables y totales en vivo; editable solo en borrador, con Emitir y Registrar pago según el estado.
+- [av-finanzas-grafica](view/finanzas/components/av-finanzas-grafica.md) — Barras del mes anterior contra el actual (ingresos, gastos, beneficio) y dona de gastos por categoría; refresca sin repintar.
+- [av-finanzas-hoja](view/finanzas/components/av-finanzas-hoja.md) — Hoja de cuadre con iswc-spreadsheet: vuelca las transacciones y totaliza por moneda con fórmulas.
+- [av-finanzas](view/finanzas/components/av-finanzas.md) — Shell de finanzas: KPIs del mes, gráficas, conversor de monedas, transacciones y facturas (emitir/pagar); habla con el API.
+- [av-transaccion-form](view/finanzas/components/av-transaccion-form.md) — Diálogo para registrar, editar o eliminar una transacción (tipo, categoría, monto, moneda, fecha, estado); solo lectura sin permiso.
+- [README](view/inicio/README.md) — Shell: `<av-inicio>`. Ruta: `#/inicio`. Página aislada: `/view/inicio/`. Demo: `/view/inicio/demo/`.
+- [av-abierto](view/inicio/components/av-abierto.md) — «Un software empresarial moderno, flexible y abierto»: banda con el degradado de la paleta y seis pilares.
+- [av-caracteristicas](view/inicio/components/av-caracteristicas.md) — Rejilla de tarjetas con las características principales de Avatar (ícono, título, texto).
+- [av-comunidad](view/inicio/components/av-comunidad.md) — «Únete a nuestra comunidad»: constelación de personas que aparecen por turnos, título, texto y cifras.
+- [av-hero](view/inicio/components/av-hero.md) — Portada de la landing: lema, texto, botones «Empieza ahora»/«Ir al panel» y «Conoce a AVO», e ilustración.
+- [av-inicio](view/inicio/components/av-inicio.md) — Shell de la landing pública: hero, características, precios y pie; enruta los botones de sus hijos.
+- [av-precios](view/inicio/components/av-precios.md) — Planes y precios de Avatar en tarjetas; el destacado resalta. «Suscribirse» lleva al acceso.
+- [av-inventario](view/inventario/components/av-inventario.md) — Shell de inventario: KPIs, alertas de stock, productos, kardex, pedidos y proveedores con sus diálogos; habla con el API.
+- [av-movimiento-form](view/inventario/components/av-movimiento-form.md) — Diálogo de entrada, salida o ajuste de stock con vista previa «actual → resultante» y aviso de stock insuficiente.
+- [av-pedido-form](view/inventario/components/av-pedido-form.md) — Diálogo de pedido a proveedor o de cliente con estado, fechas, ítems (producto, cantidad, precio) y total en vivo.
+- [av-producto-form](view/inventario/components/av-producto-form.md) — Diálogo de producto: catálogo editable, stock con nivel y atajos Entrada/Salida/Ajuste, margen y productos relacionados (se ocultan si no hay).
+- [av-proveedor-form](view/inventario/components/av-proveedor-form.md) — Diálogo para crear, editar o eliminar un proveedor; uno que surte productos no se elimina.
+- [av-stock-alertas](view/inventario/components/av-stock-alertas.md) — Franja de alertas de stock (agotados primero) con stock, mínimo, ubicación y Reponer; sin alertas, confirmación verde.
+- [README](view/organizacion/README.md) — Shell: `<av-organizacion>`. Ruta: `#/organizacion`. Página aislada: `/view/organizacion/`. Demo: `/view/organizacion/demo/`. Spec: `agents/specs/foundation/60-o
+- [av-empresa-form](view/organizacion/components/av-empresa-form.md) — Diálogo para crear o editar una empresa (nombre, NIT, sector, descripción); valida y emite av-empresa-guardar.
+- [av-equipos](view/organizacion/components/av-equipos.md) — Tarjetas de equipos con color, descripción e integrantes; con permiso crea, edita, elimina y agrega/quita integrantes.
+- [av-invitar-form](view/organizacion/components/av-invitar-form.md) — Diálogo para invitar un usuario existente a la empresa con rol y cargo; emite av-invitar-guardar.
+- [av-miembros](view/organizacion/components/av-miembros.md) — Lista de miembros de la empresa con rol y cargo; con permiso, quitar (popconfirm) e Invitar.
+- [av-organizacion](view/organizacion/components/av-organizacion.md) — Shell de Organización: pestañas Empresa, Miembros y Equipos de la empresa activa; habla con el API y reparte props a sus hijos.
+- [README](view/panel/README.md) — Shell: `<av-panel>`. Ruta: `#/panel`. Página aislada: `/view/panel/`. Demo: `/view/panel/demo/`.
+- [av-embudo-grafica](view/panel/components/av-embudo-grafica.md) — Traduce los clientes del resumen a barras por etapa en av-grafica, con el valor del pipeline en la cabecera.
+- [av-kpis](view/panel/components/av-kpis.md) — Traduce el resumen de la empresa a iswc-stat-group: miembros, mensajes, proyectos, pendientes, vencidas y pipeline.
+- [av-notificaciones](view/panel/components/av-notificaciones.md) — Tarjeta con las notificaciones del usuario y «Marcar leídas» (emite av-notificaciones-leer).
+- [av-panel](view/panel/components/av-panel.md) — Shell del dashboard: KPIs, dona de tareas, embudo CRM y notificaciones de la empresa activa.
+- [av-tareas-grafica](view/panel/components/av-tareas-grafica.md) — Traduce las tareas del resumen de la empresa a una dona en av-grafica.
+- [README](view/proyectos/README.md) — Shell: `<av-proyectos>`. Ruta: `#/proyectos/<iproyecto>`. Página aislada: `/view/proyectos/`. Demo: `/view/proyectos/demo/`.
+- [av-proyecto-form](view/proyectos/components/av-proyecto-form.md) — Diálogo para crear un proyecto (nombre, descripción, estado, fechas, equipo); emite av-proyecto-guardar.
+- [av-proyectos](view/proyectos/components/av-proyectos.md) — Shell de proyectos: selector de proyecto, tablero kanban, formularios de tarea/proyecto y detalle con comentarios; el único que habla con el API.
+- [av-tablero](view/proyectos/components/av-tablero.md) — Tablero kanban (iswc-kanban) de un proyecto: columnas y tarjetas con prioridad, vencimiento y asignado; arrastrar mueve, clic abre.
+- [av-tarea-detalle](view/proyectos/components/av-tarea-detalle.md) — Cajón lateral con una tarea completa y sus comentarios; permite comentar, editar y eliminar (emite eventos av-tarea-*).
+- [av-tarea-form](view/proyectos/components/av-tarea-form.md) — Diálogo para crear o editar una tarea (título, descripción, prioridad, columna, asignado, vencimiento, etiquetas); emite av-tarea-guardar.
+- [av-asistencia-dia](view/rrhh/components/av-asistencia-dia.md) — Control de asistencia de una fecha: contadores por estado y una fila por empleado con marcas rápidas (presente, retardo, ausente, vacaciones) y salida.
+- [av-empleado-form](view/rrhh/components/av-empleado-form.md) — Diálogo para crear, editar o eliminar un empleado (datos, salario, estado, ingreso y usuario vinculado) y pedir una solicitud para él.
+- [av-rrhh-grafica](view/rrhh/components/av-rrhh-grafica.md) — Dona de la asistencia de hoy y barras de la plantilla por departamento; refresca sin repintar.
+- [av-rrhh](view/rrhh/components/av-rrhh.md) — Shell de RRHH: KPIs, gráficas, empleados, control de asistencia con historial y solicitudes con aprobar/rechazar; habla con el API.
+- [av-solicitud-form](view/rrhh/components/av-solicitud-form.md) — Diálogo para registrar una solicitud (vacaciones, permiso o certificado) de un empleado, con conteo de días.
+- [av-solicitudes](view/rrhh/components/av-solicitudes.md) — Solicitudes de vacaciones, permisos y certificados en tarjetas, con filtro por estado y Aprobar / Rechazar (con confirmación).
+
+## Documentación
+
+- [CLAUDE](CLAUDE.md) — Contrato completo en `AGENTS.md`. Estándar común de las apps iswc:
+- [README](README.md) — Plataforma de comunicación y gestión para equipos empresariales (tipo Teams / Odoo): empresas, equipos, canales de chat,
+
+## Excepciones
+
+- `scripts/` no se mueve: scripts/ es el build, el gate y el vendor del PRODUCTO (build, gate, vendor, assets, bench): importan ../src/ y los invocan las tareas de deno.json. El estándar (ESTANDAR-AGENTES.md §1) deja los scripts de build/deploy del producto donde estaban.
+
+<!-- FIN ÍNDICE GENERADO POR migrar-agents.mjs -->
+
 ## Antes de tocar código
 
-1. [`specs/README.md`](specs/README.md) → [`specs/especificar-what.md`](specs/especificar-what.md).
-   Componentes del kit disponibles: [`specs/iswc/kit/catalog.md`](specs/iswc/kit/catalog.md) (no reinventes ninguno).
-2. La spec fundación del área (`specs/foundation/NN-*.md`).
-3. La skill de la tarea en [`specs/iswc/`](specs/iswc/README.md) (componente, demo, vista, pin).
+1. [`agents/specs/README.md`](agents/specs/README.md) → [`agents/specs/especificar-what.md`](agents/specs/especificar-what.md).
+   Componentes del kit disponibles: [`agents/specs/iswc/kit/catalog.md`](agents/specs/iswc/kit/catalog.md) (no reinventes ninguno).
+2. La spec fundación del área (`agents/specs/foundation/NN-*.md`).
+3. La skill de la tarea en [`agents/specs/iswc/`](agents/specs/iswc/README.md) (componente, demo, vista, pin).
 
 ## Comandos
 
@@ -81,6 +238,6 @@ av-tmp/
 ├── view/demo/                  ← galería de componentes (manifest.json)
 ├── scripts/{build,gate,vendor}/
 ├── tests/<area>/*.test.ts      ← pruebas (formato común del kit)
-├── specs/                      ← FOUNDATION, W2H, especificar-what, foundation/, iswc/
+├── agents/specs/               ← FOUNDATION, W2H, especificar-what, foundation/, iswc/
 └── dist/cdn/                   ← artefactos del build (se versionan: es lo que se sirve)
 ```

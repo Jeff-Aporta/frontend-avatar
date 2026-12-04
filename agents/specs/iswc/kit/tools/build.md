@@ -14,7 +14,7 @@ CDN (o por copia local si la app ya corrió [`/iswc-base:local`](local.md)).
 ## Pasos
 
 1. **Leer antes de escribir código:**
-   - [`../../is-cdn-install/SKILL.md`](../../is-cdn-install/SKILL.md) — bootstrap, espejos, pin.
+   - [`../../is-cdn-install/SKILL.md`](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/bc9e0f9146b261671af6d739f8e6ba4679ba8015c/skills/is-cdn-install/SKILL.md) — bootstrap, espejos, pin.
    - [`../SKILL.md`](../SKILL.md) — arquitectura de capas (kit / dominio / shell).
    - `specs/componentes.md` — índice de categorías.
 2. **Scaffold del HTML** con bootstrap CDN mínimo:

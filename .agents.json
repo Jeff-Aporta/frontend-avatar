@@ -1,0 +1,4 @@
+{
+  "excepciones": ["scripts"],
+  "nota": "scripts/ es el build, el gate y el vendor del PRODUCTO (build, gate, vendor, assets, bench): importan ../src/ y los invocan las tareas de deno.json. El estándar (ESTANDAR-AGENTES.md §1) deja los scripts de build/deploy del producto donde estaban."
+}

@@ -1,6 +1,6 @@
 /**
  * calibracion.ts — único lugar con los parámetros de las búsquedas aplanadas. Valores medidos con
- * `deno task bench:embeddings`; el porqué y cómo cambiarlos, en `specs/foundation/15-busqueda-semantica.md`.
+ * `deno task bench:embeddings`; el porqué y cómo cambiarlos, en `agents/specs/foundation/15-busqueda-semantica.md`.
  * Cambiar `aplanado` o `frases` pide volver a hornear (`deno task embeddings`); `orden` no.
  */
 import type { Cuantizacion } from './aplanado.js';

@@ -1,6 +1,6 @@
 # Vista `admin` — Usuarios, roles y mi cuenta
 
-Shell: `<av-admin>`. Ruta: `#/admin`. Página aislada: `/view/admin/`. Demo: `/view/admin/demo/`. Spec: `specs/foundation/65-admin.md`.
+Shell: `<av-admin>`. Ruta: `#/admin`. Página aislada: `/view/admin/`. Demo: `/view/admin/demo/`. Spec: `agents/specs/foundation/65-admin.md`.
 
 ## Alcance
 

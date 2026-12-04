@@ -1,7 +1,7 @@
 # Vista `crm` — CRM
 
 Shell: `<av-crm>`. Ruta: `#/crm[/<icliente>]`. Página aislada: `/view/crm/`. Demo: `/view/crm/demo/`.
-Spec: [`specs/foundation/55-crm.md`](../../specs/foundation/55-crm.md).
+Spec: [`agents/specs/foundation/55-crm.md`](../../agents/specs/foundation/55-crm.md).
 
 ## Alcance
 

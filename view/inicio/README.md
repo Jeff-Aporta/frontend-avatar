@@ -4,7 +4,7 @@ Shell: `<av-inicio>`. Ruta: `#/inicio`. Página aislada: `/view/inicio/`. Demo: 
 
 ## Alcance
 
-- Dentro: lo que describe la spec `specs/foundation/` de esta vista.
+- Dentro: lo que describe la spec `agents/specs/foundation/` de esta vista.
 - Fuera: lo que pertenece a otras vistas (una vista no importa componentes de otra; lo compartido sube a `src/js/`).
 
 ## Contrato

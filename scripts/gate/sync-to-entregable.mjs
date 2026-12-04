@@ -31,7 +31,7 @@ export const CONFIG = {
   origen: MIRROR,
   destino: ENTREGABLE,
   entradas: [
-    { desde: 'src', accion: 'replace', excluir: ['**/specs/**'] },
+    { desde: 'src', accion: 'replace', excluir: ['**/agents/specs/**'] },
     { desde: 'dist', accion: 'replace' },
     { desde: 'index.html', accion: 'replace' },
     // Las demos y los e2e de cada vista solo viven en el mirror.

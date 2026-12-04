@@ -1,7 +1,7 @@
 # Vista `canales` — Canales de comunicación
 
 Shell: `<av-canales>`. Ruta: `#/canales/<icanal>`. Página aislada: `/view/canales/`. Demo: `/view/canales/demo/`.
-Spec: [`specs/foundation/40-canales.md`](../../specs/foundation/40-canales.md).
+Spec: [`agents/specs/foundation/40-canales.md`](../../agents/specs/foundation/40-canales.md).
 
 ## Alcance
 

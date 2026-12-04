@@ -81,19 +81,27 @@ for (const [rel, kit] of ARCHIVOS) {
   mkdirSync(dirname(destino), { recursive: true });
   writeFileSync(destino, `${JSON.stringify(deps)}\n`);
 }
-// Skill general del kit (índice de todos los componentes) en specs/iswc/kit/, fijada al pin.
+// Skill general del kit (índice de todos los componentes) en agents/specs/iswc/kit/, fijada al pin.
 const SKILL_KIT = ['SKILL.md', 'catalog.md', 'reference.md', 'PROMPT.md', 'tools/build.md', 'tools/local.md', 'tools/migrate.md', 'tools/runtime.md'];
-const fijar = (md) => md
+// El frontmatter con `description: >-` (plegado) deja la descripción ilegible para el índice maestro
+// (AGENTS.md): se normaliza a una línea entre comillas al vendorizar.
+const descUnaLinea = (t) => t.replace(/^description:[ \t]*>-?[ \t]*\r?\n((?:[ \t]+[^\n]*\r?\n?)+)/m, (_m, bloque) => {
+  const txt = bloque.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).join(' ').replace(/"/g, '\\"');
+  return `description: "${txt}"\n`;
+});
+const fijar = (md) => descUnaLinea(md)
   .replaceAll('Jeff-Aporta/is-webcomponents', REPO)
   .replace(new RegExp(`(github\.com/${REPO}/(?:blob|tree))/main/`, 'g'), `$1/${pin}/`)
   .replace(new RegExp(`(raw\.githubusercontent\.com/${REPO})/main/`, 'g'), `$1/${pin}/`)
-  .replace(/\]\(\.\.\/((?!catalog\.md|reference\.md|SKILL\.md|PROMPT\.md)[a-z0-9-]+\/[^)]*)\)/g, `](https://raw.githubusercontent.com/${REPO}/${pin}/skills/$1)`);
+  .replace(/\]\(\.\.\/((?!catalog\.md|reference\.md|SKILL\.md|PROMPT\.md)[a-z0-9-]+\/[^)]*)\)/g, `](https://raw.githubusercontent.com/${REPO}/${pin}/skills/$1)`)
+  // Los enlaces que salen del subárbol copiado (../../otra-skill/x.md) no existen aquí: van al kit.
+  .replace(/\]\(\.\.\/\.\.\/([a-z0-9-]+\/[^)]*)\)/g, `](https://raw.githubusercontent.com/${REPO}/${pin}/skills/$1)`);
 for (const rel of SKILL_KIT) {
   let texto;
   const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${pin}/skills/iswc-base/${rel}`);
   if (!r.ok) { console.warn(`[vendor:iswc] sin skills/iswc-base/${rel} en ${pin.slice(0, 12)} (${r.status})`); continue; }
   texto = await r.text();
-  const destino = join(ROOT, 'specs', 'iswc', 'kit', rel);
+  const destino = join(ROOT, 'agents', 'specs', 'iswc', 'kit', rel);
   mkdirSync(dirname(destino), { recursive: true });
   writeFileSync(destino, `<!-- Copia de skills/iswc-base/${rel} del kit ${REPO}@${pin}. No editar: se refresca con \`deno task vendor:iswc\`. -->\n${fijar(texto)}`);
 }

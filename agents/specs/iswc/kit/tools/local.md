@@ -131,5 +131,5 @@ Cuando el usuario pida "actualiza a la última versión" / "trae el último SHA"
 
 ## Ver también
 
-- [`../../is-cdn-install/SKILL.md`](../../is-cdn-install/SKILL.md) — mecánica de espejos y resolución de `<ref>` cuando se usa CDN puro (sin local).
+- [`../../is-cdn-install/SKILL.md`](https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/bc9e0f9146b261671af6d739f8e6ba4679ba8015c/skills/is-cdn-install/SKILL.md) — mecánica de espejos y resolución de `<ref>` cuando se usa CDN puro (sin local).
 - [`build.md`](build.md) — bootstrap general de una app nueva.

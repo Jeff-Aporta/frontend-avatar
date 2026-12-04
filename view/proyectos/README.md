@@ -1,7 +1,7 @@
 # Vista `proyectos` — Proyectos kanban y tickets
 
 Shell: `<av-proyectos>`. Ruta: `#/proyectos/<iproyecto>`. Página aislada: `/view/proyectos/`. Demo: `/view/proyectos/demo/`.
-Spec: [`specs/foundation/50-proyectos.md`](../../specs/foundation/50-proyectos.md).
+Spec: [`agents/specs/foundation/50-proyectos.md`](../../agents/specs/foundation/50-proyectos.md).
 
 ## Alcance
 

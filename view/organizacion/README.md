@@ -1,6 +1,6 @@
 # Vista `organizacion` — Empresa, miembros y equipos
 
-Shell: `<av-organizacion>`. Ruta: `#/organizacion`. Página aislada: `/view/organizacion/`. Demo: `/view/organizacion/demo/`. Spec: `specs/foundation/60-organizacion.md`.
+Shell: `<av-organizacion>`. Ruta: `#/organizacion`. Página aislada: `/view/organizacion/`. Demo: `/view/organizacion/demo/`. Spec: `agents/specs/foundation/60-organizacion.md`.
 
 ## Alcance
 

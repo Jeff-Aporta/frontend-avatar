@@ -20,4 +20,4 @@ deno task test:all     # build + check + pin + pruebas de dominio + e2e
 - Cuentas de prueba: `ana` (gestora), `beto`, `carla`, con la contraseña `avatar-demo-2026`.
 - API local: `?api=http://localhost:8788/api` (queda en localStorage; `?api=` vuelve a la publicada).
 - Galería de componentes: `/view/demo/`. Cada vista aislada: `/view/<vista>/`.
-- Agentes: [`AGENTS.md`](AGENTS.md). Specs: [`specs/`](specs/README.md).
+- Agentes: [`AGENTS.md`](AGENTS.md). Specs: [`specs/`](agents/specs/README.md).
