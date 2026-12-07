@@ -21,14 +21,23 @@ export default definirPruebas([
     async correr({ expect }) {
       const errores = s.errores();
       expect('sin errores de consola', errores.length === 0, errores.join(' | '));
-      // el API publicó sus controllers: el front los carga desde ahí (no desde una copia local)
-      const modulos = await s.page.evaluate(async () => {
+      // el front carga los modulos que sirve el API (no una copia local): quedan marcados al cargarlos.
+      // se espera: los modulos son imports dinamicos (la red tarda) y la app ya esta lista antes.
+      let cargados: string[] = [];
+      for (let i = 0; i < 40; i++) {
+        cargados = await s.page.evaluate(() => (globalThis as { __avatarModulos?: string[] }).__avatarModulos ?? []);
+        if (cargados.includes('dominio')) break;
+        await new Promise((r) => setTimeout(r, 250));
+      }
+      expect('el front cargo los modulos del API', cargados.includes('dominio'), JSON.stringify(cargados));
+      // el API publico los modulos del dominio
+      const publicados = await s.page.evaluate(async () => {
         const r = await fetch('https://api-avatar.jeffaporta.workers.dev/api/public-controllers');
         if (!r.ok) return [];
         const m = await r.json();
         return m.modulos.map((x: { nombre: string }) => x.nombre);
       });
-      expect('el API publica los módulos', modulos.includes('dominio'), JSON.stringify(modulos));
+      expect('el API publica los modulos', publicados.includes('dominio'), JSON.stringify(publicados));
     },
   },
   {

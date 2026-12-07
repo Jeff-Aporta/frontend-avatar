@@ -1,0 +1,21 @@
+{
+  "version": "5",
+  "specifiers": {
+    "npm:zod@4.6.7": "4.6.7"
+  },
+  "npm": {
+    "zod@4.6.7": {
+      "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg=="
+    }
+  },
+  "remote": {
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@66caa75281b8a268adc352b2d497fa8b52afc90b/src/02-controllers/contratos/schemas.ts": "872174e2e98a3d9837895bdd730b64b293f2297ea598515d1b024b5a17ad02d6",
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@66caa75281b8a268adc352b2d497fa8b52afc90b/src/02-controllers/public-controllers/schemas.ts": "0cdb4aa8aec20c9f829fec4910f41074456349bab1d79131348e2b49554a50bd",
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@66caa75281b8a268adc352b2d497fa8b52afc90b/tools/detectar-vendor-controllers.ts": "8bd92ed4fc2f6dea5cf5ee632aea3159b5cdb968de4da4659fb9ff395a13436a"
+  },
+  "workspace": {
+    "dependencies": [
+      "npm:zod@4.6.7"
+    ]
+  }
+}

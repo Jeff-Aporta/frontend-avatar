@@ -3,9 +3,10 @@
 // Pasos, todos con el cooldown del kit (x600: un verde reciente no se repite, un rojo corre siempre):
 //   1. build       - `deno task build`. Cooldown por tiempo Y huella de sus entradas: si cambio
 //                    src/, view/, deno.json o el build de estilos, corre aunque este en cooldown.
-//   2. check       - typecheck (`deno task check`). Mismo criterio de huella.
-//   3. pin         - inventario de pines: un solo SHA de 40 hex, sin refs mutables.
-//   3b. controllers- los pines de los controllers que sirve el API y el detector de vendor de DER.
+//   2. controllers- los pines de los modulos que sirve el API (los .d.ts con los que TIPA el front).
+//   3. check       - typecheck (`deno task check`). Mismo criterio de huella.
+//   4. pin         - inventario de pines: un solo SHA de 40 hex, sin refs mutables.
+//   5. controllers- el detector de vendor de DER (que el front no vuelva a traer su copia).
 //   4. test:health - tests/ sin e2e; el cooldown es por prueba (runner del kit).
 //   5. test:e2e    - tests/e2e en navegador (Stagehand); cooldown por prueba.
 //
@@ -22,6 +23,9 @@ const ENTRADAS = ['src', 'view', 'deno.json', 'scripts/build'];
 
 const pasos = [
   { id: 'build', label: 'build', cmd: 'deno', args: ['task', 'build'], entradas: ENTRADAS },
+  // Los pines de los modulos que sirve el API (los .d.ts que TIPA el front) se actualizan ANTES de check: si el API
+  // desplego una version nueva, sus archivos viejos ya no estan y el typecheck fallaria.
+  { id: 'controllers-pin', label: 'controllers-pin', cmd: 'deno', args: ['task', 'controllers:pin'], cooldown: false },
   { id: 'check', label: 'check', cmd: 'deno', args: ['task', 'check'], entradas: [...ENTRADAS, 'tests'] },
   { id: 'pin', label: 'pin', cmd: 'deno', args: ['task', 'pin'], entradas: ['index.html', 'src', 'view', 'deno.json'] },
   { id: 'controllers', label: 'controllers', cmd: 'deno', args: ['task', 'controllers:check'], cooldown: false },

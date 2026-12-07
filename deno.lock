@@ -1011,7 +1011,10 @@
   },
   "remote": {
     "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/archivos.3bc0830a6e748d4f.js": "3bc0830a6e748d4feb2d6e2a27063db9a5ddf697fd2060ecd30dd890565b37c1",
+    "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/archivos.d683df6c59c3ea3e.js": "d683df6c59c3ea3e321f49911540c7c8e7a2768598d62a2829de3417f3a661dd",
     "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/dominio.209f642d40a693af.js": "209f642d40a693af1e433586fb91679ca4fbb9f9e134db5b7c53a1788c1828d5",
+    "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/dominio.50bc483fc8c1eb66.js": "50bc483fc8c1eb664b74b057b2821cd4ea27bad8acc09bea439d40fafe9f7e04",
+    "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/errores.69976217b657953c.js": "69976217b657953ca2ba222a438a143b5fb6a362c30cf0ab12eec3bc7cfd4f9e",
     "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/errores.aa7c9c7753eed4a5.js": "aa7c9c7753eed4a58af0036e31a9b8d8679aa5f5993f56d1ea653e7d724d5b49",
     "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/identity.0bb6026276baa355.js": "0bb6026276baa355a727aafe339d8df92dad7f4363812a2100f3dd20d6ec866d",
     "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/permissions.bc88d7f9c737cb09.js": "bc88d7f9c737cb0953c668a00b7c1b3c9ebbcaa03e4e4c9faaa9ffa49ea68c46",

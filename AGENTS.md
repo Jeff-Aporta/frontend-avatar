@@ -235,7 +235,8 @@ Medir: recursos y tiempos con `performance.getEntriesByType` en el sitio publica
 **Tipos del API:** los controllers de cliente los sirve el API: `GET {api}/public-controllers` publica el manifiesto, el núcleo y un módulo ESM por plugin y por las entidades del API, cada uno con su `.d.ts` (los tipos). El front importa esos módulos por su URL (los pines `@avatar/*` de `deno.json`) y NO lleva copia (vendor) de DER ni importa `@Jeff-Aporta/DER`.
 
 - `deno task controllers:pin` actualiza los pines con el manifiesto que sirve el API (la URL ES la versión).
-- `deno task controllers:check` verifica los pines y corre el detector de vendor de DER: sale con 1 si el front vuelve a traer una copia de DER, a importarla o a redeclarar las entidades del contrato en sus `*.schemas.ts`. Lo corre el gate (`deno task test:all`, paso `controllers`).
+- `deno task controllers:check` corre el detector de vendor de DER: sale con 1 si el front vuelve a traer una copia de DER, a importarla o a redeclarar las entidades del contrato en sus `*.schemas.ts`. Lo corre el gate (`deno task test:all`, paso `controllers`).
+- Los pines de `@avatar/*` son la versión contra la que TIPA el front; el runtime importa siempre la URL que dice el manifiesto del API. Si el API despliega una versión nueva, `deno task controllers:pin` los deja al día (el aviso sale en `deno task controllers:pin --verificar`).
 
 ## Layout
 

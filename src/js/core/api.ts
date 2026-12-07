@@ -39,7 +39,8 @@ let clientes: {
 export async function conectar(baseUrl = apiUrl()): Promise<void> {
   const token = tokenActivo();
   fijar({ token });
-  if (!token) return;
+  // Los modulos que sirve el API son PUBLICOS: se cargan siempre (tambien en reposo, sin sesion), asi que el front
+  // consume el API desde el arranque y no lleva su propia copia (vendor) de DER.
   const [dominio, identity, permisos, archivos, errores] = await Promise.all([
     modulo(baseUrl, 'dominio', ZModuloDominio.parse),
     modulo(baseUrl, 'identity', ZModuloIdentity.parse),
@@ -54,6 +55,7 @@ export async function conectar(baseUrl = apiUrl()): Promise<void> {
     archivos: archivos.crear({ baseUrl, headers: cabeceras }),
     reportes: errores.crear({ baseUrl, headers: cabeceras }),
   };
+  (globalThis as { __avatarModulos?: string[] }).__avatarModulos = ['dominio', 'identity', 'permissions', 'archivos', 'errores'];
   // Búsqueda por significado: las consultas las vectoriza el API (`ia/embeber`, bge-m3); sin sesión, búsqueda léxica.
   usarVectorizador(async (textos) => {
     if (!estado.token) throw new Error('sin sesión');
