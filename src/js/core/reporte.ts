@@ -2,6 +2,7 @@
  * reporte.ts — lo que un reporte de error lleva además del texto: el HTML de la página (con el contenido de los shadow roots y sin
  * secretos), el contexto del navegador, capturas de pantalla y notas de voz. El envío va por el plugin `errores` de `core/api.ts`.
  */
+import { z } from '../base/zod.js';
 import { reportes } from './api.js';
 import { leerBitacora } from './bitacora.js';
 import { empresaActiva, estado } from './estado.js';
@@ -152,10 +153,16 @@ export async function grabarVoz(): Promise<() => Promise<File>> {
 
 export type Enviado = { ierror: number; token: string; estado: string };
 
+/** La fila que devuelve el API al mandar un reporte. */
+const ZEnviado = z.object({ ierror: z.number(), token: z.string(), estado: z.string() });
+
+/** El estado y la bitácora de lo que el agente lleva hecho. */
+const ZSeguimiento = z.object({ estado: z.string(), avance: z.array(z.object({ fh: z.string(), texto: z.string() })) });
+
 /** Manda el reporte: la fila con todo el contexto y luego cada adjunto. */
 export async function enviarReporte(descripcion: string, adjuntos: File[], codigo: string): Promise<Enviado> {
   const api = reportes();
-  const creado = await api['reportarError']!({
+  const bruto = await api['reportarError']({
     descripcion,
     ruta: location.pathname,
     url: location.href,
@@ -164,13 +171,14 @@ export async function enviarReporte(descripcion: string, adjuntos: File[], codig
     apporigin: 'avatar-front',
     adjuntos: adjuntos.length,
     ...(codigo ? { codigo } : {}),
-  }) as Enviado;
+  });
+  const creado = ZEnviado.parse(bruto);
   for (const a of adjuntos) await api['adjuntarError']!(creado.ierror, creado.token, a, a.name);
   if (adjuntos.length) await api['errorListo']!(creado.ierror, creado.token);
   return { ...creado, estado: 'pendiente' };
 }
 
 /** Estado y bitácora de lo que el agente lleva hecho. */
-export function seguimiento(r: Enviado): Promise<{ estado: string; avance: { fh: string; texto: string }[] }> {
-  return reportes()['seguimientoError']!(r.ierror, r.token) as Promise<{ estado: string; avance: { fh: string; texto: string }[] }>;
+export async function seguimiento(r: Enviado): Promise<{ estado: string; avance: { fh: string; texto: string }[] }> {
+  return ZSeguimiento.parse(await reportes()['seguimientoError'](r.ierror, r.token));
 }

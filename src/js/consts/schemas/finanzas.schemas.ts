@@ -15,7 +15,7 @@ export const ESTADOS_FACTURA = ['borrador', 'emitida', 'pagada', 'vencida', 'anu
 
 const fecha = z.union([z.string(), z.date()]).nullable().optional();
 
-/** Transacción (fila de `transacciones`). */
+/** Transacción (la fila que devuelve el API). */
 export const TransaccionSchema = z.object({
   itransaccion: z.number(),
   iempresa: z.number(),
@@ -37,7 +37,7 @@ export type Transaccion = z.infer<typeof TransaccionSchema>;
 export const ItemFacturaSchema = z.object({ descripcion: z.string(), cantidad: z.coerce.number(), precio: z.coerce.number() });
 export type ItemFactura = z.infer<typeof ItemFacturaSchema>;
 
-/** Factura (fila de `facturas`). */
+/** Factura (la fila que devuelve el API). */
 export const FacturaSchema = z.object({
   ifactura: z.number(),
   numero: z.string().nullable().optional(),

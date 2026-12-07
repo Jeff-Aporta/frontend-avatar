@@ -1,5 +1,5 @@
 /**
- * <av-asistente> — shell del chat con AVO (`/asistente/`): carga el historial (`controller('consultas').query`), pinta los
+ * <av-asistente> — shell del chat con AVO (`/asistente/`): carga el historial (`controller('avatar.consulta').query`), pinta los
  * turnos con `av-avo-mensaje`, envía la pregunta con `dominio()['preguntar']({ pregunta, iempresa })` y ofrece las
  * sugerencias de la última respuesta como chips que envían esa pregunta.
  */
@@ -8,6 +8,7 @@ import { z } from '../../../src/js/base/zod.js';
 import { RespuestaAsistenteSchema } from '../../../src/js/consts/schemas/api.schemas.js';
 import { type AvAsistenteProps, ConsultaSchema } from '../../../src/js/consts/schemas/asistente.schemas.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
+import { filas } from '../../../src/js/core/datos.js';
 import { empresaActiva, estado } from '../../../src/js/core/estado.js';
 import { idLocal, preguntaValida, SUGERENCIAS_INICIALES, turnosDe } from '../utils/avo.js';
 import './av-avo-mensaje.js';
@@ -90,9 +91,8 @@ const AvAsistente = crearComponente<AvAsistenteProps>(
     if (!props.cargando) return;
     void (async () => {
       try {
-        const filas = await controller('consultas').query({ orderBy: '-creado', pageSize: 20 }, { include: {} });
-        const r = z.array(ConsultaSchema).safeParse(filas.map((f: { toJSON?: () => unknown }) => (typeof f.toJSON === 'function' ? f.toJSON() : f)));
-        h.props = { turnos: r.success ? turnosDe(r.data) : [], cargando: false };
+        const consultadas = await controller('avatar.consulta').query({ orderBy: '-creado', pageSize: 20 });
+        h.props = { turnos: turnosDe(filas(ConsultaSchema, consultadas)), cargando: false };
       } catch {
         h.props = { turnos: [], cargando: false };
       }

@@ -217,7 +217,7 @@ const AvCorreos = crearComponente<AvCorreosProps>(import.meta.url, 'av-correos',
   void cargarResumen();
   void (async () => {
     try {
-      miembros = filas(MiembroCorreoSchema, await controller('miembros').query({ where: { iempresa }, include: { usuario: true }, pageSize: 200 }));
+      miembros = filas(MiembroCorreoSchema, await controller('avatar.miembro').query({ where: { iempresa }, include: { usuario: true }, pageSize: 200 }));
     } catch {
       miembros = [];
     }

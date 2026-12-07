@@ -5,7 +5,6 @@
  * el lote del armazón (`kit-lote.min.mjs`, SHELL_KIT_TAGS desde el pin), el registrador `avLoader.min.mjs` y el bloque
  * `<!-- iswc:precarga -->` de cada página (cierre del kit de la vista y de sus componentes).
  */
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bc9e0f9146b261671af6d739f8e6ba4679ba8015/dist/cdn/build/construir-app.ts';
@@ -13,7 +12,6 @@ import { APP_TAGS, mapaRutas, PREFIJO, SHELL_KIT_TAGS, tagsDeVista, VIEW_KIT_TAG
 import { generarPaginas } from '../../scripts/build/paginas.ts';
 
 const raiz = join(import.meta.dirname!, '..', '..');
-const vendor = (JSON.parse(readFileSync(join(raiz, 'deno.json'), 'utf8')) as { avatar: { vendor: string } }).avatar.vendor;
 const fuente = (rel: string) => (rel.startsWith('js/') ? `src/${rel}` : rel).replace(/\.js$/, '.ts');
 const html = () => generarPaginas().map((p) => p.explorador
   ? { archivo: p.archivo, app: ['view/demo/components/av-galeria.ts'] }
@@ -22,9 +20,6 @@ const opts = {
   raiz,
   prefijo: PREFIJO,
   planos: ['src/js/boot.ts'],
-  externos: ['@avatar/vendor'],
-  importMap: { '@avatar/vendor': vendor },
-  precargas: [vendor],
   lote: { tags: [...SHELL_KIT_TAGS] },
   tags: Object.fromEntries(Object.entries(mapaRutas()).map(([t, r]) => [t, fuente(r)])),
   html: html(),

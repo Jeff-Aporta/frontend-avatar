@@ -1,16 +1,17 @@
 /**
  * organizacion.schemas.ts — props de los componentes de la vista `organizacion` (`view/organizacion/components/`) y
- * la forma de lo que llega del API para esta vista (empresa, miembro, equipo, integrante, usuario). Lo externo se
+ * la forma de lo que llega del API para esta vista (la empresa, sus personas, los equipos y sus integrantes). Lo externo se
  * parsea con `safeParse`; el mapa `ORGANIZACION_PROPS` (tag → schema) lo lee `props-registro.ts`.
  */
 import { z } from '../../base/zod.js';
+import { PESTANAS_ORGANIZACION, ROL_EMPRESA_INICIAL, ROLES_EMPRESA } from '../valores.js';
 
-/** Roles de un miembro dentro de la empresa (los del DER). */
-export const ROLES_EMPRESA = ['propietario', 'admin', 'miembro', 'invitado'] as const;
+/** Roles de una persona dentro de la empresa (los del API): los declara `consts/valores.ts`. */
+export { ROLES_EMPRESA } from '../valores.js';
 /** Roles dentro de un equipo. */
-export const ROLES_EQUIPO = ['lider', 'integrante'] as const;
+export { ROLES_EQUIPO } from '../valores.js';
 
-/** Usuario mínimo (de la relación `usuario` o de `identity.usuarios`). */
+/** Usuario mínimo (de la relación con la persona o del módulo de identidad). */
 export const UsuarioMinSchema = z.object({ iusuario: z.string(), nombre: z.string().nullable().optional(), email: z.string().nullable().optional(), bactivo: z.boolean().nullable().optional() });
 export type UsuarioMin = z.infer<typeof UsuarioMinSchema>;
 
@@ -35,11 +36,11 @@ export const EmpresaFormSchema = z.object({ iempresa: z.number().nullable().defa
 export type EmpresaForm = z.infer<typeof EmpresaFormSchema>;
 
 /** Datos del formulario de invitación. */
-export const InvitarFormSchema = z.object({ iusuario: z.string().default(''), rol: z.enum(ROLES_EMPRESA).default('miembro'), cargo: z.string().default('') });
+export const InvitarFormSchema = z.object({ iusuario: z.string().default(''), rol: z.enum(ROLES_EMPRESA).default(ROL_EMPRESA_INICIAL), cargo: z.string().default('') });
 export type InvitarForm = z.infer<typeof InvitarFormSchema>;
 
 /** `<av-organizacion>` (shell): id de la ruta, pestaña activa y versión para recargar. */
-export const AvOrganizacionPropsSchema = z.object({ id: z.string().nullable().default(null), pestana: z.enum(['empresa', 'miembros', 'equipos']).default('empresa'), version: z.number().default(0) });
+export const AvOrganizacionPropsSchema = z.object({ id: z.string().nullable().default(null), pestana: z.enum(PESTANAS_ORGANIZACION).default(PESTANAS_ORGANIZACION[0]), version: z.number().default(0) });
 export type AvOrganizacionProps = z.infer<typeof AvOrganizacionPropsSchema>;
 
 /** `<av-empresa-form>`: diálogo crear/editar empresa. Emite `av-empresa-guardar { datos }` y `av-empresa-cerrar`. */

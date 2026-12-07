@@ -10,6 +10,7 @@ import type { AvAdminProps, Rol, RolUsuario, Usuario, UsuarioForm } from '../../
 import { AccionRolSchema, CatalogoEntradaSchema, RolSchema, RolUsuarioSchema, SesionSchema, UsuarioSchema } from '../../../src/js/consts/schemas/admin.schemas.js';
 import { sinPermiso as estadoSinPermiso } from '../../../src/js/consts/estados.js';
 import { auth, cerrarSesion, dominio, mensajeDe, permisos, refrescarPermisos } from '../../../src/js/core/api.js';
+import { type ClienteIdentity, type ClientePermisos, type Controlador } from '../../../src/js/consts/schemas/controllers.schemas.js';
 import { estado } from '../../../src/js/core/estado.js';
 import { ACCION, puede } from '../../../src/js/core/permisos.js';
 import { ir } from '../../../src/js/core/router.js';
@@ -32,10 +33,15 @@ const AvAdmin = crearComponente<AvAdminProps>(import.meta.url, 'av-admin', { id:
   const admin = puede(estado.perfil, ACCION.seguridad, 'PUT');
   const q = <T extends HTMLElement>(sel: string) => root.querySelector(sel) as T | null;
   const fallo = (err: unknown) => avisar(mensajeDe(err), 'danger');
-  const ctl = (plugin: 'auth' | 'permisos', clave: string) => {
-    const c = (plugin === 'auth' ? auth() : permisos()).controllers[clave];
+  const ctlAuth = <K extends keyof ClienteIdentity['controllers']>(clave: K): Controlador<ClienteIdentity['controllers'][K]> => {
+    const c = auth().controllers[clave];
     if (!c) throw new Error(`No hay controller ${clave}`);
-    return c;
+    return c as Controlador<ClienteIdentity['controllers'][K]>;
+  };
+  const ctlPermisos = <K extends keyof ClientePermisos['controllers']>(clave: K): Controlador<ClientePermisos['controllers'][K]> => {
+    const c = permisos().controllers[clave];
+    if (!c) throw new Error(`No hay controller ${clave}`);
+    return c as Controlador<ClientePermisos['controllers'][K]>;
   };
 
   // ---- usuarios
@@ -47,7 +53,7 @@ const AvAdmin = crearComponente<AvAdminProps>(import.meta.url, 'av-admin', { id:
     if (!u) return;
     u.props = { cargando: true };
     try {
-      const [lu, lr, la] = await Promise.all([ctl('auth', 'usuarios').list(), ctl('permisos', 'roles').query({ where: { igrupo: GRUPO } }), ctl('permisos', 'rolesUsuario').list()]);
+      const [lu, lr, la] = await Promise.all([ctlAuth('usuarios').list(), ctlPermisos('roles').query({ where: { igrupo: GRUPO } }), ctlPermisos('rolesUsuario').list()]);
       const ru = z.array(UsuarioSchema).safeParse(planos(lu));
       const rr = z.array(RolSchema).safeParse(planos(lr));
       const ra = z.array(RolUsuarioSchema).safeParse(planos(la));
@@ -65,7 +71,7 @@ const AvAdmin = crearComponente<AvAdminProps>(import.meta.url, 'av-admin', { id:
     const form = q<ConProps>('#usuario-form')!;
     form.props = { ocupado: true, error: '' };
     try {
-      const c = ctl('auth', 'usuarios');
+      const c = ctlAuth('usuarios');
       if (datos.nuevo) await c.post(c.pojo(cuerpoUsuario(datos)));
       else await c.put(c.pojo(cuerpoUsuario(datos)));
       form.props = { abierto: false, ocupado: false };
@@ -84,7 +90,7 @@ const AvAdmin = crearComponente<AvAdminProps>(import.meta.url, 'av-admin', { id:
     const { iusuario } = (e as CustomEvent<{ iusuario: string }>).detail;
     if (iusuario === estado.yo?.iusuario) return avisar('No puedes eliminar tu propio usuario', 'warning');
     try {
-      const c = ctl('auth', 'usuarios');
+      const c = ctlAuth('usuarios');
       await c.delete(c.pojo({ iusuario }));
       avisar(`Usuario ${iusuario} eliminado`, 'neutral');
       await cargarUsuarios();
@@ -95,7 +101,7 @@ const AvAdmin = crearComponente<AvAdminProps>(import.meta.url, 'av-admin', { id:
   const cambiarRol = async (e: Event) => {
     const { iusuario, irol } = (e as CustomEvent<{ iusuario: string; irol: string }>).detail;
     try {
-      const c = ctl('permisos', 'rolesUsuario');
+      const c = ctlPermisos('rolesUsuario');
       for (const a of asignaciones.filter((x) => x.iusuario === iusuario && x.irol !== irol)) await c.delete(c.pojo({ iusuario, irol: a.irol }));
       if (irol && !asignaciones.some((x) => x.iusuario === iusuario && x.irol === irol)) await c.post(c.pojo({ iusuario, irol, bprincipal: true }));
       avisar(`Rol de ${iusuario} actualizado`, 'success');
@@ -112,7 +118,7 @@ const AvAdmin = crearComponente<AvAdminProps>(import.meta.url, 'av-admin', { id:
     if (!r) return;
     r.props = { cargando: true, error: '' };
     try {
-      const [lr, la, cat] = await Promise.all([ctl('permisos', 'roles').query({ where: { igrupo: GRUPO } }), ctl('permisos', 'acciones').list(), permisos()['catalog']()]);
+      const [lr, la, cat] = await Promise.all([ctlPermisos('roles').query({ where: { igrupo: GRUPO } }), ctlPermisos('acciones').list(), permisos()['call']('profile', { catalogo: '1' })]);
       const rr = z.array(RolSchema).safeParse(planos(lr));
       const ra = z.array(AccionRolSchema).safeParse(planos(la));
       const rc = z.array(CatalogoEntradaSchema).safeParse(cat);
@@ -137,16 +143,16 @@ const AvAdmin = crearComponente<AvAdminProps>(import.meta.url, 'av-admin', { id:
   };
   const crearRol = (e: Event) => {
     const { irol, nombre } = (e as CustomEvent<{ irol: string; nombre: string }>).detail;
-    const c = ctl('permisos', 'roles');
+    const c = ctlPermisos('roles');
     void conRoles(() => c.post(c.pojo({ irol, igrupo: GRUPO, nombre, bactivo: true })), `Rol ${irol} creado`);
   };
   const ponerAccion = (e: Event) => {
     const { irol, iaccion, valor } = (e as CustomEvent<{ irol: string; iaccion: string; valor: boolean }>).detail;
-    void conRoles(() => permisos()['load']({ acciones: [{ irol, iaccion, valor }] }), `${iaccion} → ${irol}`);
+    void conRoles(() => permisos()['call']('load', { acciones: [{ irol, iaccion, valor }] }), `${iaccion} → ${irol}`);
   };
   const quitarAccion = (e: Event) => {
     const { irol, iaccion } = (e as CustomEvent<{ irol: string; iaccion: string }>).detail;
-    const c = ctl('permisos', 'acciones');
+    const c = ctlPermisos('acciones');
     void conRoles(() => c.delete(c.pojo({ irol, iaccion })), `Acción ${iaccion} quitada de ${irol}`);
   };
 

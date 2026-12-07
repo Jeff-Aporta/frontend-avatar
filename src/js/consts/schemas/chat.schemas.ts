@@ -1,9 +1,10 @@
 /**
  * chat.schemas.ts — props de la familia de componentes del chat (`src/js/components/chat/`). Los datos del dominio
- * (mensajes, chats, adjuntos) salen de `src/js/chat/tipos.ts`; aquí van las formas que cada pieza pinta (modelos de
+ * (lo que se envía, los chats y los adjuntos) salen de `src/js/chat/tipos.ts`; aquí van las formas que cada pieza pinta (modelos de
  * vista) y el mapa `CHAT_PROPS` que lee `props-registro.ts`.
  */
 import { z } from '../../base/zod.js';
+import { MODOS_CHAT } from '../valores.js';
 import { AdjuntoSchema, ChatSchema, ConexionSchema, MensajeChatSchema, TemaChatSchema, TipoChatSchema } from '../../chat/tipos.js';
 
 export const MarcaEnvioSchema = z.enum(['pendiente', 'fallido', 'enviado', 'entregado', 'leido']);
@@ -182,7 +183,7 @@ export type AvChatTemaProps = z.infer<typeof AvChatTemaPropsSchema>;
 export const AvChatInfoPropsSchema = z.object({
   tema: TemaChatSchema.nullable().default(null),
   abierto: z.boolean().default(false),
-  modo: z.enum(['chat', 'mensaje']).default('chat'),
+  modo: z.enum(MODOS_CHAT).default('chat'),
   id: z.string().nullable().default(null),
   tipo: TipoChatSchema.default('directo'),
   nombre: z.string().default(''),

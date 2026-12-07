@@ -4,11 +4,12 @@
  * formularios y las props de los componentes de la vista. Lo externo se parsea con `safeParse`.
  */
 import { z } from '../../base/zod.js';
+import { TIPO_AJUSTE, TIPOS_MOVIMIENTO, TIPOS_PEDIDO } from '../valores.js';
 
-/** Tipos de movimiento (`ajuste` fija el stock al conteo físico). */
-export const TIPOS_MOVIMIENTO = ['entrada', 'salida', 'ajuste'] as const;
+/** Los tipos de movimiento (los declara `consts/valores.ts`). */
+export { TIPOS_MOVIMIENTO } from '../valores.js';
 /** Tipos y estados de pedido. */
-export const TIPOS_PEDIDO = ['proveedor', 'cliente'] as const;
+export { TIPOS_PEDIDO } from '../valores.js';
 export const ESTADOS_PEDIDO = ['pendiente', 'procesando', 'enviado', 'entregado', 'cancelado'] as const;
 
 const fecha = z.union([z.string(), z.date()]).nullable().optional();
@@ -41,7 +42,7 @@ export type Producto = z.infer<typeof ProductoSchema>;
 export const MovimientoSchema = z.object({ imovimiento: z.number(), iempresa: z.number(), iproducto: z.number(), tipo: z.string(), cantidad: z.coerce.number(), stock_anterior: z.coerce.number().nullable().optional(), stock_resultante: z.coerce.number().nullable().optional(), motivo: z.string().nullable().optional(), iusuario: z.string().nullable().optional(), creado: fecha });
 export type Movimiento = z.infer<typeof MovimientoSchema>;
 
-/** Pedido (a proveedor o de cliente). */
+/** Pedido (a proveedor o a cliente). */
 export const PedidoSchema = z.object({ ipedido: z.number(), codigo: z.string().nullable().optional(), iempresa: z.number(), tipo: z.string(), iproveedor: z.number().nullable().optional(), icliente: z.number().nullable().optional(), estado: z.string(), total: z.coerce.number().nullable().optional(), fpedido: fecha, fenvio: fecha, fentrega: fecha, notas: z.string().nullable().optional(), creado: fecha });
 export type Pedido = z.infer<typeof PedidoSchema>;
 
@@ -49,7 +50,7 @@ export type Pedido = z.infer<typeof PedidoSchema>;
 export const ItemPedidoSchema = z.object({ ipedido: z.number(), iproducto: z.number(), cantidad: z.coerce.number(), precio: z.coerce.number().nullable().optional() });
 export type ItemPedido = z.infer<typeof ItemPedidoSchema>;
 
-/** Cliente (para pedidos de cliente). */
+/** Cliente (para pedidos a cliente). */
 export const ClientePedidoSchema = z.object({ icliente: z.number(), nombre: z.string(), organizacion: z.string().nullable().optional() });
 export type ClientePedido = z.infer<typeof ClientePedidoSchema>;
 
@@ -78,7 +79,7 @@ export const ProductoDatosSchema = z.object({
 export type ProductoDatos = z.infer<typeof ProductoDatosSchema>;
 
 /** Datos del formulario de movimiento (lo que va a `producto/{id}/movimiento`). */
-export const MovimientoDatosSchema = z.object({ iproducto: z.number(), tipo: z.enum(TIPOS_MOVIMIENTO), cantidad: z.number().int().min(0), motivo: z.string().max(300).nullable().default(null) }).refine((v) => v.tipo === 'ajuste' || v.cantidad > 0, 'La cantidad debe ser mayor que 0');
+export const MovimientoDatosSchema = z.object({ iproducto: z.number(), tipo: z.enum(TIPOS_MOVIMIENTO), cantidad: z.number().int().min(0), motivo: z.string().max(300).nullable().default(null) }).refine((v) => v.tipo === TIPO_AJUSTE || v.cantidad > 0, 'La cantidad debe ser mayor que 0');
 export type MovimientoDatos = z.infer<typeof MovimientoDatosSchema>;
 
 /** Datos del formulario de pedido (con sus ítems). */
@@ -113,7 +114,7 @@ export type AvStockAlertasProps = z.infer<typeof AvStockAlertasPropsSchema>;
 export const AvProductoFormPropsSchema = z.object({ abierto: z.boolean().default(false), producto: ProductoSchema.nullable().default(null), proveedores: z.array(ProveedorSchema).default([]), relacionados: z.array(ProductoSchema).default([]), puedeEscribir: z.boolean().default(false), ocupado: z.boolean().default(false), error: z.string().default('') });
 export type AvProductoFormProps = z.infer<typeof AvProductoFormPropsSchema>;
 
-/** `<av-movimiento-form>`: diálogo de entrada / salida / ajuste. */
+/** `<av-movimiento-form>`: diálogo de entrada, salida o regularización de stock. */
 export const AvMovimientoFormPropsSchema = z.object({ abierto: z.boolean().default(false), productos: z.array(ProductoSchema).default([]), iproducto: z.number().nullable().default(null), tipo: z.enum(TIPOS_MOVIMIENTO).default('entrada'), ocupado: z.boolean().default(false), error: z.string().default('') });
 export type AvMovimientoFormProps = z.infer<typeof AvMovimientoFormPropsSchema>;
 

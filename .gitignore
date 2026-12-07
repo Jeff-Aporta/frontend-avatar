@@ -18,6 +18,8 @@ view/**/*.css
 # Memoria de pruebas (cooldown, huellas del gate, reportes).
 .tmp/
 tests/e2e/.artifacts/
+# Tiras PNG del e2e (artefacto de la prueba en reposo: se regeneran al correrla).
+tests/e2e/tiras/
 tests/e2e/.cobertura/
 
 # Config temporal de `deno task check`.

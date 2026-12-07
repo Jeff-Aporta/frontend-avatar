@@ -1,5 +1,5 @@
 /**
- * canales.schemas.ts — props de los componentes de la vista `canales` (`view/canales/components/`): el shell (que monta
+ * canales.schemas.ts — props de los componentes de la vista de canales (`view/canales/components/`): el shell (que monta
  * el chat de `src/js/components/chat/`) y el diálogo de canal nuevo. Un schema por tag y el mapa `CANALES_PROPS` que lee
  * `props-registro.ts`. Lo externo se parsea con `safeParse`.
  */

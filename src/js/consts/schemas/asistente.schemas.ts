@@ -8,7 +8,7 @@ import { z } from '../../base/zod.js';
 export const TurnoSchema = z.object({ id: z.string(), quien: z.enum(['yo', 'avo']), texto: z.string(), creado: z.string().nullable().default(null) });
 export type Turno = z.infer<typeof TurnoSchema>;
 
-/** Consulta guardada (historial de `consultas`). */
+/** Consulta guardada (el historial del asistente). */
 export const ConsultaSchema = z.object({ iconsulta: z.number(), iusuario: z.string(), iempresa: z.number().nullable().optional(), pregunta: z.string(), respuesta: z.string().nullable().optional(), creado: z.union([z.string(), z.date()]).nullable().optional() });
 export type Consulta = z.infer<typeof ConsultaSchema>;
 

@@ -26,8 +26,11 @@
     "@std/http/file-server": "jsr:@std/http@1/file-server",
     "@iswc/component-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/bc9e0f9146b261671af6d739f8e6ba4679ba8015/src/previews/_kit/schemas/component.schemas.ts",
     "@iswc/loader-schemas": "https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/bc9e0f9146b261671af6d739f8e6ba4679ba8015/src/cdn/schemas/loader.schemas.ts",
-    "@avatar/vendor": "https://api-avatar.jeffaporta.workers.dev/src/vendor.ts",
-    "@Jeff-Aporta/DER/": "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@22eaf81a711394008e53ec97c3b9af3c525ff625/",
+    "@avatar/identity": "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/identity.0bb6026276baa355.js",
+    "@avatar/permissions": "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/permissions.bc88d7f9c737cb09.js",
+    "@avatar/archivos": "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/archivos.3bc0830a6e748d4f.js",
+    "@avatar/errores": "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/errores.aa7c9c7753eed4a5.js",
+    "@avatar/dominio": "https://api-avatar.jeffaporta.workers.dev/api/public-controllers/dominio.209f642d40a693af.js",
     "sharp": "npm:sharp@0.34.4"
   },
   "tasks": {
@@ -40,6 +43,8 @@
     "dev": "deno run -A src/utils/build.ts --watch",
     "serve": "deno run -A scripts/build/servir.ts",
     "check": "deno run -A scripts/gate/check.mjs",
+    "controllers:pin": "deno run -A scripts/gate/controllers-pin.mjs",
+    "controllers:check": "deno run -A scripts/gate/controllers-pin.mjs --verificar && deno run -A scripts/gate/detectar-vendor.mjs",
     "pin": "deno run -A src/vendor/iswc-base/tools/pin-update.mjs --repo=Jeff-Aporta/is-webcomponents --raices=index.html,assets/dl.js,src,view,deno.json",
     "vendor:iswc": "deno run -A scripts/vendor/vendor-iswc-tools.mjs",
     "test": "deno task build && deno run -A scripts/gate/test-health.mjs",
@@ -53,7 +58,6 @@
     "fuentes": "deno run -A scripts/assets/fuentes.ts"
   },
   "avatar": {
-    "api": "https://api-avatar.jeffaporta.workers.dev/api",
-    "vendor": "https://api-avatar.jeffaporta.workers.dev/avatar.js?v=3a8185c3"
+    "api": "https://api-avatar.jeffaporta.workers.dev/api"
   }
 }

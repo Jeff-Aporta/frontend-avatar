@@ -81,11 +81,11 @@ const AvInventario = crearComponente<AvInventarioProps>(import.meta.url, 'av-inv
   const cargar = async (entidad: Entidad | 'clientes') => {
     if (!iempresa) return;
     try {
-      if (entidad === 'productos') productos = filas(ProductoSchema, await controller('productos').query({ where: { iempresa }, orderBy: 'nombre', pageSize: 500 }));
-      else if (entidad === 'movimientos') movimientos = filas(MovimientoSchema, await controller('movimientos').query({ where: { iempresa }, orderBy: '-creado', pageSize: 300 }));
-      else if (entidad === 'pedidos') pedidos = filas(PedidoSchema, await controller('pedidos').query({ where: { iempresa }, orderBy: '-creado', pageSize: 300 }));
-      else if (entidad === 'proveedores') proveedores = filas(ProveedorSchema, await controller('proveedores').query({ where: { iempresa }, orderBy: 'nombre', pageSize: 300 }));
-      else clientes = filas(ClientePedidoSchema, await controller('clientes').query({ where: { iempresa }, pageSize: 500 }));
+      if (entidad === 'productos') productos = filas(ProductoSchema, await controller('avatar.producto').query({ where: { iempresa }, orderBy: 'nombre', pageSize: 500 }));
+      else if (entidad === 'movimientos') movimientos = filas(MovimientoSchema, await controller('avatar.movimiento').query({ where: { iempresa }, orderBy: '-creado', pageSize: 300 }));
+      else if (entidad === 'pedidos') pedidos = filas(PedidoSchema, await controller('avatar.pedido').query({ where: { iempresa }, orderBy: '-creado', pageSize: 300 }));
+      else if (entidad === 'proveedores') proveedores = filas(ProveedorSchema, await controller('avatar.proveedor').query({ where: { iempresa }, orderBy: 'nombre', pageSize: 300 }));
+      else clientes = filas(ClientePedidoSchema, await controller('avatar.cliente').query({ where: { iempresa }, pageSize: 500 }));
     } catch (err) {
       avisar(mensajeDe(err), 'danger');
     }
@@ -112,7 +112,7 @@ const AvInventario = crearComponente<AvInventarioProps>(import.meta.url, 'av-inv
   };
   const guardarProducto = async (e: Event) => {
     const { datos } = (e as Detalle<{ datos: ProductoDatos }>).detail;
-    const ctrl = controller('productos');
+    const ctrl = controller('avatar.producto');
     $('form-producto').props = { ocupado: true, error: '' };
     try {
       const { iproducto, ...resto } = datos;
@@ -150,7 +150,7 @@ const AvInventario = crearComponente<AvInventarioProps>(import.meta.url, 'av-inv
     let items: ItemPedido[] = [];
     if (p) {
       try {
-        items = filas(ItemPedidoSchema, await controller('itemspedido').query({ where: { ipedido: p.ipedido }, pageSize: 200 }));
+        items = filas(ItemPedidoSchema, await controller('avatar.itempedido').query({ where: { ipedido: p.ipedido }, pageSize: 200 }));
       } catch (err) {
         avisar(mensajeDe(err), 'warning');
       }
@@ -159,8 +159,8 @@ const AvInventario = crearComponente<AvInventarioProps>(import.meta.url, 'av-inv
   };
   const guardarPedido = async (e: Event) => {
     const { datos } = (e as Detalle<{ datos: PedidoDatos }>).detail;
-    const cp = controller('pedidos');
-    const ci = controller('itemspedido');
+    const cp = controller('avatar.pedido');
+    const ci = controller('avatar.itempedido');
     $('form-pedido').props = { ocupado: true, error: '' };
     try {
       const { ipedido, items, ...resto } = datos;
@@ -187,8 +187,8 @@ const AvInventario = crearComponente<AvInventarioProps>(import.meta.url, 'av-inv
   };
   const eliminarPedido = async (e: Event) => {
     const { ipedido } = (e as Detalle<{ ipedido: number }>).detail;
-    const cp = controller('pedidos');
-    const ci = controller('itemspedido');
+    const cp = controller('avatar.pedido');
+    const ci = controller('avatar.itempedido');
     try {
       const viejos = filas(ItemPedidoSchema, await ci.query({ where: { ipedido }, pageSize: 200 }));
       for (const v of viejos) await ci.delete(ci.pojo({ ipedido, iproducto: v.iproducto }));
@@ -207,7 +207,7 @@ const AvInventario = crearComponente<AvInventarioProps>(import.meta.url, 'av-inv
   };
   const guardarProveedor = async (e: Event) => {
     const { datos } = (e as Detalle<{ datos: ProveedorDatos }>).detail;
-    const ctrl = controller('proveedores');
+    const ctrl = controller('avatar.proveedor');
     $('form-proveedor').props = { ocupado: true, error: '' };
     try {
       const { iproveedor, ...resto } = datos;
@@ -222,7 +222,7 @@ const AvInventario = crearComponente<AvInventarioProps>(import.meta.url, 'av-inv
   };
   const eliminarProveedor = async (e: Event) => {
     const { iproveedor } = (e as Detalle<{ iproveedor: number }>).detail;
-    const ctrl = controller('proveedores');
+    const ctrl = controller('avatar.proveedor');
     try {
       await ctrl.delete(ctrl.pojo({ iproveedor }));
       $('form-proveedor').props = { abierto: false };

@@ -1,9 +1,10 @@
 /**
  * admin.schemas.ts — props de los componentes de la vista `admin` (`view/admin/components/`) y la forma de lo que
- * llega de los plugins de identidad y permisos de DER (usuarios, roles, acciones, catálogo, sesiones). Lo externo se
+ * llega de los módulos de identidad y permisos que sirve el API (las personas, los roles, las acciones, el catálogo y las sesiones). Lo externo se
  * parsea con `safeParse`; el mapa `ADMIN_PROPS` (tag → schema) lo lee `props-registro.ts`.
  */
 import { z } from '../../base/zod.js';
+import { PESTANA_ADMIN_INICIAL, PESTANAS_ADMIN } from '../valores.js';
 
 /** Usuario del plugin de identidad (POJO plano, sin hash). */
 export const UsuarioSchema = z.object({ iusuario: z.string(), nombre: z.string().nullable().optional(), email: z.string().nullable().optional(), bactivo: z.boolean().nullable().optional(), creado: z.union([z.string(), z.date()]).nullable().optional() });
@@ -34,7 +35,7 @@ export const UsuarioFormSchema = z.object({ nuevo: z.boolean().default(true), iu
 export type UsuarioForm = z.infer<typeof UsuarioFormSchema>;
 
 /** `<av-admin>` (shell): id de la ruta, pestaña y versión para recargar. */
-export const AvAdminPropsSchema = z.object({ id: z.string().nullable().default(null), pestana: z.enum(['usuarios', 'roles', 'almacenamiento', 'cuenta']).default('usuarios'), version: z.number().default(0) });
+export const AvAdminPropsSchema = z.object({ id: z.string().nullable().default(null), pestana: z.enum(PESTANAS_ADMIN).default(PESTANA_ADMIN_INICIAL), version: z.number().default(0) });
 export type AvAdminProps = z.infer<typeof AvAdminPropsSchema>;
 
 /** `<av-usuario-form>`: diálogo crear/editar usuario. Emite `av-usuario-guardar { datos }` y `av-usuario-cerrar`. */

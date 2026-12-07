@@ -1,11 +1,11 @@
 /**
- * proyectos.schemas.ts — props de los componentes de la vista `proyectos` (`view/proyectos/components/`) y las formas de
+ * proyectos.schemas.ts — props de los componentes de la vista de proyectos (`view/proyectos/components/`) y las formas de
  * los datos que llegan del API para esta vista (proyectos, miembros, comentarios). Lo externo se parsea con `safeParse`.
  */
 import { z } from '../../base/zod.js';
 import { TableroSchema, TareaTableroSchema } from './api.schemas.js';
 
-/** Proyecto (fila de `proyectos`). */
+/** Proyecto (la fila que devuelve el API). */
 export const ProyectoSchema = z.object({ iproyecto: z.number(), iempresa: z.number(), iequipo: z.number().nullable().optional(), nombre: z.string(), descripcion: z.string().nullable().optional(), estado: z.string(), finicio: z.string().nullable().optional(), ffin: z.string().nullable().optional() });
 export type Proyecto = z.infer<typeof ProyectoSchema>;
 
@@ -25,7 +25,7 @@ export type Columna = z.infer<typeof ColumnaSchema>;
 export const ComentarioSchema = z.object({ icomentario: z.number(), itarea: z.number(), iusuario: z.string(), contenido: z.string(), creado: z.union([z.string(), z.date()]).nullable().optional(), autor: z.object({ iusuario: z.string(), nombre: z.string().nullable().optional() }).nullable().optional() });
 export type Comentario = z.infer<typeof ComentarioSchema>;
 
-/** Datos del formulario de tarea (lo que se envía a `tareas`). */
+/** Datos del formulario de tarea (lo que se envía al API). */
 export const TareaDatosSchema = z.object({ itarea: z.number().nullable().default(null), iproyecto: z.number(), icolumna: z.number(), titulo: z.string().min(1), descripcion: z.string().nullable().default(null), prioridad: z.string().default('media'), asignado_a: z.string().nullable().default(null), fvence: z.string().nullable().default(null), etiquetas: z.array(z.string()).default([]) });
 export type TareaDatos = z.infer<typeof TareaDatosSchema>;
 

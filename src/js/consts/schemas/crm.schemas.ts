@@ -7,7 +7,7 @@ import { z } from '../../base/zod.js';
 /** Etapas del embudo, en orden. */
 export const ETAPAS_CRM = ['contacto', 'propuesta', 'negociacion', 'cerrado', 'perdido'] as const;
 
-/** Cliente (fila de `clientes`). */
+/** Cliente (la fila que devuelve el API). */
 export const ClienteSchema = z.object({
   icliente: z.number(),
   iempresa: z.number(),

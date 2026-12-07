@@ -53,7 +53,7 @@ const AvOrganizacion = crearComponente<AvOrganizacionProps>(import.meta.url, 'av
   const cargarEmpresa = async () => {
     if (!iempresa) return;
     try {
-      const r = EmpresaSchema.safeParse(plano(await controller('empresas').get({ iempresa }, { include: {} })));
+      const r = EmpresaSchema.safeParse(plano(await controller('avatar.empresa').get({ iempresa })));
       empresa = r.success ? r.data : null;
     } catch (err) {
       fallo(err);
@@ -66,11 +66,11 @@ const AvOrganizacion = crearComponente<AvOrganizacionProps>(import.meta.url, 'av
     const form = q<ConProps>('#empresa-form')!;
     form.props = { ocupado: true, error: '' };
     try {
-      const empresas = controller('empresas');
+      const empresas = controller('avatar.empresa');
       if (datos.iempresa === null) {
         const creada = EmpresaSchema.safeParse(plano(await empresas.post(empresas.pojo(cuerpoEmpresa(datos)))));
         if (!creada.success) throw new Error('La empresa creada tiene una forma inesperada');
-        const miembros = controller('miembros');
+        const miembros = controller('avatar.miembro');
         await miembros.post(miembros.pojo({ iempresa: creada.data.iempresa, iusuario, rol: 'propietario' }));
         await cargarPerfil();
         fijar({ empresa: creada.data.iempresa });
@@ -94,7 +94,7 @@ const AvOrganizacion = crearComponente<AvOrganizacionProps>(import.meta.url, 'av
     if (!lista || !iempresa) return;
     lista.props = { cargando: true, puedeGestionar: gestiona };
     try {
-      const r = z.array(MiembroSchema).safeParse(planos(await controller('miembros').query({ where: { iempresa }, include: { usuario: true } })));
+      const r = z.array(MiembroSchema).safeParse(planos(await controller('avatar.miembro').query({ where: { iempresa }, include: { usuario: true } })));
       miembros = r.success ? r.data : [];
     } catch (err) {
       fallo(err);
@@ -131,7 +131,7 @@ const AvOrganizacion = crearComponente<AvOrganizacionProps>(import.meta.url, 'av
   const quitarMiembro = async (e: Event) => {
     const { iusuario: quien } = (e as CustomEvent<{ iusuario: string }>).detail;
     try {
-      const c = controller('miembros');
+      const c = controller('avatar.miembro');
       await c.delete(c.pojo({ iempresa, iusuario: quien }));
       avisar(`${quien} ya no es miembro`, 'neutral');
       await cargarMiembros();
@@ -146,10 +146,10 @@ const AvOrganizacion = crearComponente<AvOrganizacionProps>(import.meta.url, 'av
     if (!eq || !iempresa) return;
     eq.props = { cargando: true, puedeGestionar: gestiona, miembros };
     try {
-      const base = z.array(EquipoSchema).safeParse(planos(await controller('equipos').query({ where: { iempresa } })));
+      const base = z.array(EquipoSchema).safeParse(planos(await controller('avatar.equipo').query({ where: { iempresa } })));
       const lista: Equipo[] = base.success ? base.data : [];
       const ids = lista.map((x) => x.iequipo);
-      const integrantes = ids.length ? z.array(IntegranteSchema).safeParse(planos(await controller('integrantes').query({ where: { iequipo: { in: ids } }, include: { usuario: true } }))) : null;
+      const integrantes = ids.length ? z.array(IntegranteSchema).safeParse(planos(await controller('avatar.integrante').query({ where: { iequipo: { in: ids } }, include: { usuario: true } }))) : null;
       for (const equipo of lista) equipo.integrantes = integrantes?.success ? integrantes.data.filter((i) => i.iequipo === equipo.iequipo) : [];
       eq.props = { items: lista, cargando: false, error: '' };
     } catch (err) {
@@ -161,7 +161,7 @@ const AvOrganizacion = crearComponente<AvOrganizacionProps>(import.meta.url, 'av
     const eq = q<ConProps>('#equipos')!;
     eq.props = { ocupado: true };
     try {
-      const c = controller('equipos');
+      const c = controller('avatar.equipo');
       if (d.iequipo === null) await c.post(c.pojo({ iempresa, nombre: d.nombre, descripcion: d.descripcion, color: d.color }));
       else await c.put(c.pojo({ iequipo: d.iequipo, nombre: d.nombre, descripcion: d.descripcion, color: d.color }));
       (eq.shadowRoot?.querySelector('#form') as (HTMLElement & { hide(): void }) | null)?.hide();
@@ -174,7 +174,7 @@ const AvOrganizacion = crearComponente<AvOrganizacionProps>(import.meta.url, 'av
   const eliminarEquipo = async (e: Event) => {
     const { iequipo } = (e as CustomEvent<{ iequipo: number }>).detail;
     try {
-      const c = controller('equipos');
+      const c = controller('avatar.equipo');
       await c.delete(c.pojo({ iequipo }));
       avisar('Equipo eliminado', 'neutral');
       await cargarEquipos();
@@ -185,7 +185,7 @@ const AvOrganizacion = crearComponente<AvOrganizacionProps>(import.meta.url, 'av
   const agregarIntegrante = async (e: Event) => {
     const d = (e as CustomEvent<{ iequipo: number; iusuario: string; rol: string }>).detail;
     try {
-      const c = controller('integrantes');
+      const c = controller('avatar.integrante');
       await c.post(c.pojo({ iequipo: d.iequipo, iusuario: d.iusuario, rol: d.rol }));
       await cargarEquipos();
     } catch (err) {
@@ -195,7 +195,7 @@ const AvOrganizacion = crearComponente<AvOrganizacionProps>(import.meta.url, 'av
   const quitarIntegrante = async (e: Event) => {
     const d = (e as CustomEvent<{ iequipo: number; iusuario: string }>).detail;
     try {
-      const c = controller('integrantes');
+      const c = controller('avatar.integrante');
       await c.delete(c.pojo({ iequipo: d.iequipo, iusuario: d.iusuario }));
       await cargarEquipos();
     } catch (err) {

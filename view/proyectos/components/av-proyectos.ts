@@ -68,7 +68,7 @@ const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proye
   };
   const cargarComentarios = async (itarea: number): Promise<Comentario[]> => {
     try {
-      return filas(ComentarioSchema, await controller('comentarios').query({ where: { itarea }, orderBy: 'creado', include: { autor: true }, pageSize: 100 }));
+      return filas(ComentarioSchema, await controller('avatar.comentario').query({ where: { itarea }, orderBy: 'creado', include: { autor: true }, pageSize: 100 }));
     } catch {
       return [];
     }
@@ -101,7 +101,7 @@ const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proye
   };
   const alGuardarTarea = async (e: Event) => {
     const { datos } = (e as CustomEvent<{ datos: TareaDatos }>).detail;
-    const tareas = controller('tareas');
+    const tareas = controller('avatar.tarea');
     $('tarea-form').props = { ocupado: true, error: '' };
     try {
       const { itarea, ...resto } = datos;
@@ -116,7 +116,7 @@ const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proye
   };
   const alComentar = async (e: Event) => {
     const { itarea, contenido } = (e as CustomEvent<{ itarea: number; contenido: string }>).detail;
-    const comentarios = controller('comentarios');
+    const comentarios = controller('avatar.comentario');
     $('detalle').props = { ocupado: true };
     try {
       await comentarios.post(comentarios.pojo({ itarea, iusuario: estado.yo?.iusuario ?? '', contenido }));
@@ -128,7 +128,7 @@ const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proye
   };
   const alEliminar = async (e: Event) => {
     const { itarea } = (e as CustomEvent<{ itarea: number }>).detail;
-    const tareas = controller('tareas');
+    const tareas = controller('avatar.tarea');
     try {
       await tareas.delete(tareas.pojo({ itarea }));
       $('detalle').props = { abierto: false };
@@ -141,13 +141,13 @@ const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proye
   const alGuardarProyecto = async (e: Event) => {
     const { datos } = (e as CustomEvent<{ datos: ProyectoDatos }>).detail;
     if (!iempresa) return;
-    const proys = controller('proyectos');
-    const cols = controller('columnas');
+    const proys = controller('avatar.proyecto');
+    const cols = controller('avatar.columna');
     $('proyecto-form').props = { ocupado: true, error: '' };
     try {
       const creado = await proys.post(proys.pojo({ ...datos, iempresa }));
-      const nuevo = ProyectoSchema.safeParse(typeof creado.toJSON === 'function' ? creado.toJSON() : creado);
-      const id = nuevo.success ? nuevo.data.iproyecto : Number((creado as Record<string, unknown>)['iproyecto']);
+      const nuevo = filas(ProyectoSchema, [creado])[0];
+      const id = nuevo?.iproyecto ?? Number(creado.iproyecto ?? 0);
       for (const c of columnasPorDefecto(id)) await cols.post(cols.pojo(c));
       $('proyecto-form').props = { abierto: false, ocupado: false };
       avisar('Proyecto creado', 'success');
@@ -193,9 +193,9 @@ const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proye
   void (async () => {
     try {
       const [p, m, q] = await Promise.all([
-        controller('proyectos').query({ where: { iempresa }, orderBy: 'nombre', pageSize: 100 }),
-        controller('miembros').query({ where: { iempresa }, include: { usuario: true }, pageSize: 200 }),
-        controller('equipos').query({ where: { iempresa }, pageSize: 100 }),
+        controller('avatar.proyecto').query({ where: { iempresa }, orderBy: 'nombre', pageSize: 100 }),
+        controller('avatar.miembro').query({ where: { iempresa }, include: { usuario: true }, pageSize: 200 }),
+        controller('avatar.equipo').query({ where: { iempresa }, pageSize: 100 }),
       ]);
       proyectos = filas(ProyectoSchema, p);
       miembros = filas(MiembroSchema, m);
@@ -225,7 +225,7 @@ const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proye
     await cargarTablero();
     // columnas con `cierra` para preseleccionar la primera abierta en el formulario
     try {
-      columnas = filas(ColumnaSchema, await controller('columnas').query({ where: { iproyecto }, orderBy: 'orden', pageSize: 50 }));
+      columnas = filas(ColumnaSchema, await controller('avatar.columna').query({ where: { iproyecto }, orderBy: 'orden', pageSize: 50 }));
       $('tarea-form').props = { columnas };
     } catch {
       /* el tablero ya trajo las columnas */

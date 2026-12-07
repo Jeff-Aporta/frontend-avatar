@@ -4,7 +4,7 @@
  *
  *   - Sin empresa activa o sin permiso `avatar.chat`, lo explica y no consulta (W-CAN-14, W-CHAT-41).
  *   - El chat abierto se refleja en la ruta (`ir('canales', icanal)`) y la ruta abre el chat (`props.id`).
- *   - Con `avatar.gestionar`, «Nuevo canal» crea un canal público o privado (`controller('canales').post`).
+ *   - Con `avatar.gestionar`, «Nuevo canal» crea un canal público o privado (`controller('avatar.canal').post`).
  *   - Si el API aún no publica las rutas del chat, cae al demo local y lo avisa.
  * Cambiar de chat o abrir el formulario nunca rehace el chat (repintado parcial).
  */
@@ -45,7 +45,7 @@ const AvCanales = crearComponente<AvCanalesProps>(
       const f = formulario();
       if (f) f.props = { guardando: true, error: '' };
       try {
-        const canales = controller('canales');
+        const canales = controller('avatar.canal');
         const creado = await canales.post(canales.pojo({ iempresa, nombre: d.nombre, tipo: d.tipo, descripcion: d.descripcion, iequipo: d.iequipo, creado_por: estado.yo?.iusuario ?? '' }));
         h.props = { formulario: false };
         const id = String(creado['icanal']);
@@ -59,7 +59,7 @@ const AvCanales = crearComponente<AvCanalesProps>(
       const f = formulario();
       if (!f || !iempresa) return;
       try {
-        const filas = await controller('equipos').query({ where: { iempresa }, pageSize: 100 }, { include: {} });
+        const filas = await controller('avatar.equipo').query({ where: { iempresa }, pageSize: 100 });
         const r = z.array(EquipoOpcionSchema).safeParse(filas);
         f.props = { equipos: r.success ? r.data : [] };
       } catch {

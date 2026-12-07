@@ -70,7 +70,7 @@ const AvFinanzas = crearComponente<AvFinanzasProps>(import.meta.url, 'av-finanza
   const cargarTransacciones = async () => {
     if (!iempresa) return;
     try {
-      transacciones = filas(TransaccionSchema, await controller('transacciones').query({ where: { iempresa }, orderBy: '-fecha', pageSize: 500 }));
+      transacciones = filas(TransaccionSchema, await controller('avatar.transaccion').query({ where: { iempresa }, orderBy: '-fecha', pageSize: 500 }));
     } catch (err) {
       avisar(mensajeDe(err), 'danger');
     }
@@ -81,7 +81,7 @@ const AvFinanzas = crearComponente<AvFinanzasProps>(import.meta.url, 'av-finanza
   const cargarFacturas = async () => {
     if (!iempresa) return;
     try {
-      facturas = filas(FacturaSchema, await controller('facturas').query({ where: { iempresa }, orderBy: '-creado', pageSize: 500 }));
+      facturas = filas(FacturaSchema, await controller('avatar.factura').query({ where: { iempresa }, orderBy: '-creado', pageSize: 500 }));
     } catch (err) {
       avisar(mensajeDe(err), 'danger');
     }
@@ -103,7 +103,7 @@ const AvFinanzas = crearComponente<AvFinanzasProps>(import.meta.url, 'av-finanza
   const cargarTasas = async () => {
     if (!iempresa) return;
     try {
-      tasas = filas(TasaSchema, await controller('tasas').query({ where: { iempresa }, pageSize: 50 }));
+      tasas = filas(TasaSchema, await controller('avatar.tasa').query({ where: { iempresa }, pageSize: 50 }));
     } catch {
       tasas = [];
     }
@@ -122,7 +122,7 @@ const AvFinanzas = crearComponente<AvFinanzasProps>(import.meta.url, 'av-finanza
 
   const guardarTransaccion = async (e: Event) => {
     const { datos } = (e as Detalle<{ datos: TransaccionDatos }>).detail;
-    const ctrl = controller('transacciones');
+    const ctrl = controller('avatar.transaccion');
     $('form-transaccion').props = { ocupado: true, error: '' };
     try {
       const { itransaccion, ...resto } = datos;
@@ -138,7 +138,7 @@ const AvFinanzas = crearComponente<AvFinanzasProps>(import.meta.url, 'av-finanza
   };
   const eliminarTransaccion = async (e: Event) => {
     const { itransaccion } = (e as Detalle<{ itransaccion: number }>).detail;
-    const ctrl = controller('transacciones');
+    const ctrl = controller('avatar.transaccion');
     try {
       await ctrl.delete(ctrl.pojo({ itransaccion }));
       $('form-transaccion').props = { abierto: false };
@@ -151,7 +151,7 @@ const AvFinanzas = crearComponente<AvFinanzasProps>(import.meta.url, 'av-finanza
   };
   const guardarFactura = async (e: Event) => {
     const { datos } = (e as Detalle<{ datos: FacturaDatos }>).detail;
-    const ctrl = controller('facturas');
+    const ctrl = controller('avatar.factura');
     $('form-factura').props = { ocupado: true, error: '' };
     try {
       const { ifactura, ...resto } = datos;
@@ -166,7 +166,7 @@ const AvFinanzas = crearComponente<AvFinanzasProps>(import.meta.url, 'av-finanza
   };
   const eliminarFactura = async (e: Event) => {
     const { ifactura } = (e as Detalle<{ ifactura: number }>).detail;
-    const ctrl = controller('facturas');
+    const ctrl = controller('avatar.factura');
     try {
       await ctrl.delete(ctrl.pojo({ ifactura }));
       $('form-factura').props = { abierto: false };
@@ -261,7 +261,7 @@ const AvFinanzas = crearComponente<AvFinanzasProps>(import.meta.url, 'av-finanza
   void cargarTasas();
   void (async () => {
     try {
-      clientes = filas(ClienteRefSchema, await controller('clientes').query({ where: { iempresa }, pageSize: 500 }));
+      clientes = filas(ClienteRefSchema, await controller('avatar.cliente').query({ where: { iempresa }, pageSize: 500 }));
     } catch {
       clientes = [];
     }

@@ -94,7 +94,7 @@ function montar(root: ShadowRoot, props: AvChatDemoProps, hostEl: HTMLElement): 
       const { conectar, cargarPerfil } = await import('../../../src/js/core/api.js');
       const { empresaActiva } = await import('../../../src/js/core/estado.js');
       const { crearBackendAvatar } = await import('../../../src/js/chat/backend-avatar.js');
-      conectar();
+      await conectar();
       await cargarPerfil();
       const iempresa = empresaActiva();
       if (!iempresa) throw new Error('Sin empresa activa');

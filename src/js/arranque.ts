@@ -57,7 +57,7 @@ async function arrancar(): Promise<void> {
     if (!aislada) document.body.append(document.createElement('av-reporte'));
     if (aislada) {
       const { conectar, cargarPerfil } = await import('./core/api.js');
-      conectar();
+      await conectar();
       await cargarPerfil().catch(() => undefined);
     }
     clearTimeout(watchdog);

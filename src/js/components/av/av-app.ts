@@ -238,7 +238,7 @@ const AvApp = crearComponente<AvAppProps>(
     if (!props.listo) {
       root.append(html`<div class="arranque" part="arranque"><iswc-spinner></iswc-spinner><span>Cargando Avatar…</span></div>`);
       void (async () => {
-        conectar();
+        await conectar();
         try {
           await cargarPerfil();
         } catch (err) {

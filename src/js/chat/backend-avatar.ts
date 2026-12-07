@@ -1,6 +1,6 @@
 /**
  * backend-avatar.ts — `ChatBackend` contra `api-avatar` (HS-CHAT-04..09): las ops del plugin `avatar` de DER (vendor
- * `@avatar/vendor`) para leer y escribir, y la sala `SalaRT` por WebSocket para el tiempo real.
+ * los controllers que sirve el API) para leer y escribir, y la sala `SalaRT` por WebSocket para el tiempo real.
  *
  *   - El servidor ya difunde por la sala `mensaje.nuevo`, `mensaje.editado`, `mensaje.eliminado`, `reaccion`, `leido`,
  *     `entregado` y `canal.actualizado` (con `de` = quien actuó): aquí solo se traducen; aplicarlos es idempotente
@@ -156,13 +156,22 @@ type Plugin = Record<string, unknown>;
 
 export type OpcionesAvatar = { iempresa: number; plugin?: Plugin; crearSocket?: ConstructorParameters<typeof Sala>[0]['crearSocket'] };
 
+/** Las ops del módulo del dominio, por nombre: el chat las llama por su nombre. */
+function opsDelDominio(): Plugin {
+  const salida: Plugin = {};
+  for (const [nombre, f] of Object.entries(dominio())) {
+    if (typeof f === 'function') salida[nombre] = f;
+  }
+  return salida;
+}
+
 /** Ops que el API debe publicar para el chat (si falta alguna, el host cae al demo con un mensaje reconocible). */
 export const OPS_CHAT = ['mios', 'historial', 'enviar', 'ticketSala', 'lecturas', 'leido', 'entregado'] as const;
 
 export function crearBackendAvatar(o: OpcionesAvatar): ChatBackend {
   const yo = estado.yo?.iusuario ?? '';
   const front = nuevaClave('f');
-  const plugin = o.plugin ?? (dominio() as unknown as Plugin);
+  const plugin = o.plugin ?? opsDelDominio();
   const op = <R = unknown>(nombre: string, ...args: unknown[]): Promise<R> => {
     const f = plugin[nombre];
     if (typeof f !== 'function') return Promise.reject(new Error(`El plugin "avatar" no define el path "${nombre}"`));
@@ -237,7 +246,7 @@ export function crearBackendAvatar(o: OpcionesAvatar): ChatBackend {
     }
     // personas de la empresa (para «Nuevo chat»): miembros con su usuario
     try {
-      const filas = await controller('miembros').query({ where: { iempresa: o.iempresa }, pageSize: 200, include: { usuario: true } });
+      const filas = await controller('avatar.miembro').query({ where: { iempresa: o.iempresa }, pageSize: 200, include: { usuario: true } });
       for (const f of filas as unknown[]) {
         const crudo = typeof (f as { toJSON?: () => unknown }).toJSON === 'function' ? (f as { toJSON: () => unknown }).toJSON() : f;
         const p = MiembroEmpresaApi.safeParse(crudo);

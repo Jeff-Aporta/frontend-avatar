@@ -85,7 +85,7 @@ const AvRrhh = crearComponente<AvRrhhProps>(import.meta.url, 'av-rrhh', { id: nu
   const cargarEmpleados = async () => {
     if (!iempresa) return;
     try {
-      empleados = filas(EmpleadoSchema, await controller('empleados').query({ where: { iempresa }, orderBy: 'nombre', pageSize: 500 }));
+      empleados = filas(EmpleadoSchema, await controller('avatar.empleado').query({ where: { iempresa }, orderBy: 'nombre', pageSize: 500 }));
     } catch (err) {
       avisar(mensajeDe(err), 'danger');
     }
@@ -115,10 +115,10 @@ const AvRrhh = crearComponente<AvRrhhProps>(import.meta.url, 'av-rrhh', { id: nu
     if (!iempresa) return;
     try {
       if (soloFecha) {
-        const delDia = filas(AsistenciaSchema, await controller('asistencias').query({ where: { iempresa, fecha }, pageSize: 500 }));
+        const delDia = filas(AsistenciaSchema, await controller('avatar.asistencia').query({ where: { iempresa, fecha }, pageSize: 500 }));
         asistencias = [...asistencias.filter((a) => fechaISO(a.fecha) !== fecha), ...delDia];
       } else {
-        asistencias = filas(AsistenciaSchema, await controller('asistencias').query({ where: { iempresa }, orderBy: '-fecha', pageSize: 500 }));
+        asistencias = filas(AsistenciaSchema, await controller('avatar.asistencia').query({ where: { iempresa }, orderBy: '-fecha', pageSize: 500 }));
       }
     } catch (err) {
       avisar(mensajeDe(err), 'danger');
@@ -129,7 +129,7 @@ const AvRrhh = crearComponente<AvRrhhProps>(import.meta.url, 'av-rrhh', { id: nu
   const cargarSolicitudes = async () => {
     if (!iempresa) return;
     try {
-      solicitudes = filas(SolicitudSchema, await controller('solicitudes').query({ where: { iempresa }, orderBy: '-creado', pageSize: 500 }));
+      solicitudes = filas(SolicitudSchema, await controller('avatar.solicitud').query({ where: { iempresa }, orderBy: '-creado', pageSize: 500 }));
     } catch (err) {
       solicitudes = solicitudes ?? [];
       avisar(mensajeDe(err), 'danger');
@@ -186,7 +186,7 @@ const AvRrhh = crearComponente<AvRrhhProps>(import.meta.url, 'av-rrhh', { id: nu
   };
   const guardarSolicitud = async (e: Event) => {
     const { datos } = (e as Detalle<{ datos: SolicitudDatos }>).detail;
-    const ctrl = controller('solicitudes');
+    const ctrl = controller('avatar.solicitud');
     $('form-solicitud').props = { ocupado: true, error: '' };
     try {
       await ctrl.post(ctrl.pojo({ ...datos, iempresa, estado: 'pendiente' }));
@@ -202,7 +202,7 @@ const AvRrhh = crearComponente<AvRrhhProps>(import.meta.url, 'av-rrhh', { id: nu
   const abrirEmpleado = (emp: Empleado | null) => ($('form-empleado').props = { abierto: true, empleado: emp, miembros, puedeEscribir, ocupado: false, error: '' });
   const guardarEmpleado = async (e: Event) => {
     const { datos } = (e as Detalle<{ datos: EmpleadoDatos }>).detail;
-    const ctrl = controller('empleados');
+    const ctrl = controller('avatar.empleado');
     $('form-empleado').props = { ocupado: true, error: '' };
     try {
       const { iempleado, ...resto } = datos;
@@ -217,7 +217,7 @@ const AvRrhh = crearComponente<AvRrhhProps>(import.meta.url, 'av-rrhh', { id: nu
   };
   const eliminarEmpleado = async (e: Event) => {
     const { iempleado } = (e as Detalle<{ iempleado: number }>).detail;
-    const ctrl = controller('empleados');
+    const ctrl = controller('avatar.empleado');
     try {
       await ctrl.delete(ctrl.pojo({ iempleado }));
       $('form-empleado').props = { abierto: false };
@@ -297,7 +297,7 @@ const AvRrhh = crearComponente<AvRrhhProps>(import.meta.url, 'av-rrhh', { id: nu
   });
   void (async () => {
     try {
-      miembros = filas(MiembroRrhhSchema, await controller('miembros').query({ where: { iempresa }, include: { usuario: true }, pageSize: 200 }));
+      miembros = filas(MiembroRrhhSchema, await controller('avatar.miembro').query({ where: { iempresa }, include: { usuario: true }, pageSize: 200 }));
     } catch {
       miembros = [];
     }

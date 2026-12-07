@@ -193,8 +193,10 @@ deno task icons              # íconos usados (+ extra de dl.js) → assets/icon
 deno task build              # icons + src/ + view/ → dist/cdn/ (SCSS, ?v=<hash>, registrador)
 deno task dev                # build en vigilancia
 deno task serve              # http://127.0.0.1:4300/
-deno task check              # typecheck
-deno task test:all           # build → check → pin → test:health → test:e2e (cooldown x600)
+deno task check              # typecheck (los tipos del API son los .d.ts que publica)
+deno task controllers:pin    # pines de los modulos que sirve el API
+deno task controllers:check  # pines al dia + detector de vendor de DER
+deno task test:all           # build → check → pin → controllers → test:health → test:e2e (cooldown x600)
 deno task pin                # inventario de pines (un SHA, sin refs mutables)
 deno task pin --nuevo=<sha40|ultimo> && deno task vendor:iswc   # subir el kit
 deno task sync:entregable    # solo si existe el par _entregable: gate en verde → copia
@@ -230,7 +232,10 @@ Medir: recursos y tiempos con `performance.getEntriesByType` en el sitio publica
 
 `<av-reporte>` (`src/js/components/av/av-reporte.*`) lo monta `arranque.ts` fuera de `<av-app>`. Lo que lleva cada reporte está en `src/js/core/reporte.ts`, los errores del navegador en `core/bitacora.ts`. Mapa de todo el sistema y qué tocar para cada ajuste: [atencion-reportes.md](https://github.com/Jeff-Aporta/dsh-dev-vps/blob/main/docs/atencion-reportes.md).
 
-**Tipos del API:** `deno task check` (`scripts/gate/check.mjs`) agrega en una config temporal los alias `@Jeff-Aporta/wc-*` que usa el código remoto de DER. Parecen sin uso, pero sin caché hacen falta; no van en `deno.json` porque `deno task pin` exige un solo SHA del kit.
+**Tipos del API:** los controllers de cliente los sirve el API: `GET {api}/public-controllers` publica el manifiesto, el núcleo y un módulo ESM por plugin y por las entidades del API, cada uno con su `.d.ts` (los tipos). El front importa esos módulos por su URL (los pines `@avatar/*` de `deno.json`) y NO lleva copia (vendor) de DER ni importa `@Jeff-Aporta/DER`.
+
+- `deno task controllers:pin` actualiza los pines con el manifiesto que sirve el API (la URL ES la versión).
+- `deno task controllers:check` verifica los pines y corre el detector de vendor de DER: sale con 1 si el front vuelve a traer una copia de DER, a importarla o a redeclarar las entidades del contrato en sus `*.schemas.ts`. Lo corre el gate (`deno task test:all`, paso `controllers`).
 
 ## Layout
 

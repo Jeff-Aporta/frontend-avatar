@@ -134,7 +134,7 @@ export const AvTablaPropsSchema = z.object({
 });
 export type AvTablaProps = z.infer<typeof AvTablaPropsSchema>;
 /** Configuración fija de una tabla: lo que cada vista declara en sus `utils`. */
-export type ConfigTabla = Pick<AvTablaProps, 'prefijo' | 'entidad' | 'columnas' | 'idCampo' | 'buscador' | 'vacio'> & { porPagina?: number };
+export type ConfigTabla = Omit<AvTablaProps, 'filas' | 'cargando' | 'texto' | 'puedeEscribir' | 'porPagina'> & { porPagina?: number };
 
 /** Props de los transversales, por tag (lo lee `props-registro.ts`). */
 export const APP_PROPS = {

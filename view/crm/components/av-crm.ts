@@ -49,7 +49,7 @@ const AvCrm = crearComponente<AvCrmProps>(import.meta.url, 'av-crm', { id: null,
     if (!iempresa) return;
     $('grid').props = { cargando: true };
     try {
-      clientes = filas(ClienteSchema, await controller('clientes').query({ where: { iempresa }, orderBy: '-creado', pageSize: 200 }));
+      clientes = filas(ClienteSchema, await controller('avatar.cliente').query({ where: { iempresa }, orderBy: '-creado', pageSize: 200 }));
     } catch (err) {
       avisar(mensajeDe(err), 'danger');
     }
@@ -60,7 +60,7 @@ const AvCrm = crearComponente<AvCrmProps>(import.meta.url, 'av-crm', { id: null,
   };
   const alGuardar = async (e: Event) => {
     const { datos } = (e as CustomEvent<{ datos: ClienteDatos }>).detail;
-    const ctrl = controller('clientes');
+    const ctrl = controller('avatar.cliente');
     $('form').props = { ocupado: true, error: '' };
     try {
       const { icliente, ...resto } = datos;
@@ -76,7 +76,7 @@ const AvCrm = crearComponente<AvCrmProps>(import.meta.url, 'av-crm', { id: null,
   };
   const alEliminar = async (e: Event) => {
     const { icliente } = (e as CustomEvent<{ icliente: number }>).detail;
-    const ctrl = controller('clientes');
+    const ctrl = controller('avatar.cliente');
     try {
       await ctrl.delete(ctrl.pojo({ icliente }));
       $('form').props = { abierto: false };
@@ -115,7 +115,7 @@ const AvCrm = crearComponente<AvCrmProps>(import.meta.url, 'av-crm', { id: null,
     // miembros (para el formulario) y clientes no dependen entre sí: en paralelo
     const cargarMiembros = async () => {
       try {
-        miembros = filas(MiembroCrmSchema, await controller('miembros').query({ where: { iempresa }, include: { usuario: true }, pageSize: 200 }));
+        miembros = filas(MiembroCrmSchema, await controller('avatar.miembro').query({ where: { iempresa }, include: { usuario: true }, pageSize: 200 }));
       } catch {
         miembros = [];
       }

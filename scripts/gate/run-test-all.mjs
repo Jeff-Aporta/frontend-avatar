@@ -5,6 +5,7 @@
 //                    src/, view/, deno.json o el build de estilos, corre aunque este en cooldown.
 //   2. check       - typecheck (`deno task check`). Mismo criterio de huella.
 //   3. pin         - inventario de pines: un solo SHA de 40 hex, sin refs mutables.
+//   3b. controllers- los pines de los controllers que sirve el API y el detector de vendor de DER.
 //   4. test:health - tests/ sin e2e; el cooldown es por prueba (runner del kit).
 //   5. test:e2e    - tests/e2e en navegador (Stagehand); cooldown por prueba.
 //
@@ -23,6 +24,7 @@ const pasos = [
   { id: 'build', label: 'build', cmd: 'deno', args: ['task', 'build'], entradas: ENTRADAS },
   { id: 'check', label: 'check', cmd: 'deno', args: ['task', 'check'], entradas: [...ENTRADAS, 'tests'] },
   { id: 'pin', label: 'pin', cmd: 'deno', args: ['task', 'pin'], entradas: ['index.html', 'src', 'view', 'deno.json'] },
+  { id: 'controllers', label: 'controllers', cmd: 'deno', args: ['task', 'controllers:check'], cooldown: false },
   { id: 'test:health', label: 'test:health', cmd: 'deno', args: ['run', '-A', 'scripts/gate/test-health.mjs'], cooldown: false },
   { id: 'test:e2e', label: 'test:e2e', cmd: 'deno', args: ['run', '-A', 'scripts/gate/e2e/run.ts'], cooldown: false },
 ];
