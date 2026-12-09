@@ -3,12 +3,11 @@
  * de gastos por categoría. Con `resumen: null` ambas muestran carga.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes.schemas.js';
-import type { AvFinanzasGraficaProps } from '../../../src/js/consts/schemas/finanzas.schemas.js';
+import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes/schemas.js';
+import type { AvFinanzasGraficaProps } from '../../../src/js/consts/schemas/finanzas/schemas.js';
 import '../../../src/js/components/av/av-grafica.js';
 import { nombreMes, serieCategorias, serieComparativa } from '../utils/finanzas.js';
-
-type Grafica = HTMLElement & { props: Partial<AvGraficaProps> };
+import type { Grafica } from './schemas.js';
 
 const barras = ({ resumen: r }: AvFinanzasGraficaProps): Partial<AvGraficaProps> => ({
   tipo: 'barras',

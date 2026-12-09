@@ -7,13 +7,11 @@
  * `av-chat-panel-cerrar { panel: 'grupo' }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatGrupoFormProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatGrupoFormProps } from '../../consts/schemas/chat/schemas.js';
 import { iniciales, normalizar } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import { filaPersona } from './av-chat-nuevo.js';
-
-type Dialogo = HTMLElement & { open: boolean };
-type Campo = HTMLElement & { value: string; focus(): void };
+import type { Dialogo, CampoChatGrupoForm } from './schemas.js';
 
 /** Reduce una imagen a `lado` px máximo y la devuelve como data URL (JPEG). */
 async function reducir(archivo: File, lado = 256): Promise<string> {
@@ -64,11 +62,11 @@ function montar(root: ShadowRoot, inicial: AvChatGrupoFormProps, host: HTMLEleme
     </iswc-dialog>
   `);
   const dialogo = root.querySelector('.dialogo') as Dialogo;
-  const q = root.querySelector('.q') as Campo;
+  const q = root.querySelector('.q') as CampoChatGrupoForm;
   const lista = root.querySelector('.personas') as HTMLElement;
   const fichas = root.querySelector('.fichas') as HTMLElement;
-  const nombre = root.querySelector('.nombre') as Campo;
-  const descripcion = root.querySelector('.descripcion') as Campo;
+  const nombre = root.querySelector('.nombre') as CampoChatGrupoForm;
+  const descripcion = root.querySelector('.descripcion') as CampoChatGrupoForm;
   const error = root.querySelector('.error') as HTMLElement;
   const seguir = root.querySelector('.seguir') as HTMLElement;
   const avatar = root.querySelector('.foto-avatar') as HTMLElement;

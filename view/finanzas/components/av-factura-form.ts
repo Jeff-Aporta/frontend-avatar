@@ -7,12 +7,10 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { oNulo } from '../../../src/js/base/campos.js';
-import { type AvFacturaFormProps, FacturaDatosSchema, type ItemFactura, MONEDAS } from '../../../src/js/consts/schemas/finanzas.schemas.js';
+import { type AvFacturaFormProps, FacturaDatosSchema, type ItemFactura, MONEDAS } from '../../../src/js/consts/schemas/finanzas/schemas.js';
 import { fechaISO, formatoMoneda } from '../../../src/js/core/datos.js';
 import { colorEstado, ETIQUETA, estadoFactura, nombreCliente, totalesFactura } from '../utils/finanzas.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
-type Campo = HTMLElement & { value: string };
+import type { DialogoEl, CampoFacturaForm } from './schemas.js';
 
 const AvFacturaForm = crearComponente<AvFacturaFormProps>(
   import.meta.url,
@@ -23,9 +21,9 @@ const AvFacturaForm = crearComponente<AvFacturaFormProps>(
     const estado = f ? estadoFactura(f) : 'borrador';
     const editable = props.puedeEscribir && estado === 'borrador';
     let items: ItemFactura[] = f?.items?.length ? f.items.map((i) => ({ ...i })) : [{ descripcion: '', cantidad: 1, precio: 0 }];
-    const moneda = () => (root.querySelector('#moneda') as Campo | null)?.value || f?.moneda || 'COP';
-    const impuesto = () => Number((root.querySelector('#impuesto') as Campo | null)?.value ?? f?.impuesto ?? 19);
-    const valor = (el: Element | null) => (el as Campo | null)?.value ?? '';
+    const moneda = () => (root.querySelector('#moneda') as CampoFacturaForm | null)?.value || f?.moneda || 'COP';
+    const impuesto = () => Number((root.querySelector('#impuesto') as CampoFacturaForm | null)?.value ?? f?.impuesto ?? 19);
+    const valor = (el: Element | null) => (el as CampoFacturaForm | null)?.value ?? '';
 
     /** Lee los ítems de las filas pintadas. */
     const leerItems = (): ItemFactura[] =>

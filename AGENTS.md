@@ -8,6 +8,7 @@ todas las apps iswc.
 ## Runbooks
 
 - [README](agents/runbooks/README.md) — Los runbooks (el CÓMO)
+- [tipar-fuerte](agents/runbooks/tipar-fuerte.md) — Tipar fuerte el repo (el CÓMO)
 
 ## Especificaciones
 
@@ -167,7 +168,6 @@ todas las apps iswc.
 
 ## Documentación
 
-- [CLAUDE](CLAUDE.md) — Contrato completo en `AGENTS.md`. Estándar común de las apps iswc:
 - [README](README.md) — Plataforma de comunicación y gestión para equipos empresariales (tipo Teams / Odoo): empresas, equipos, canales de chat,
 
 ## Excepciones
@@ -194,9 +194,10 @@ deno task build              # icons + src/ + view/ → dist/cdn/ (SCSS, ?v=<has
 deno task dev                # build en vigilancia
 deno task serve              # http://127.0.0.1:4300/
 deno task check              # typecheck (los tipos del API son los .d.ts que publica)
+deno task tipado             # detector de tipado fuerte (tipos solo en schemas.ts, sin any/as unknown/return await)
 deno task controllers:pin    # pines de los modulos que sirve el API
 deno task controllers:check  # pines al dia + detector de vendor de DER
-deno task test:all           # build → check → pin → controllers → test:health → test:e2e (cooldown x600)
+deno task test:all           # build → check → pin → controllers → tipado → test:health → test:e2e (cooldown x600)
 deno task pin                # inventario de pines (un SHA, sin refs mutables)
 deno task pin --nuevo=<sha40|ultimo> && deno task vendor:iswc   # subir el kit
 deno task sync:entregable    # solo si existe el par _entregable: gate en verde → copia
@@ -209,7 +210,7 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 3. Colores solo por tokens `--iswc-*`; estilos en `.scss` hermano del componente.
 4. Cada componente: `.ts` + `.scss` + `.md` + `.json`, registrado UNA vez en `src/js/kit-tags.ts` y en
    `view/demo/manifest.json`.
-5. Tipos con Zod en `src/js/consts/schemas/*.schemas.ts`; datos externos se parsean, nunca `as`.
+5. Tipos con Zod en el `schemas.ts` de su carpeta (`src/js/consts/schemas/<dominio>/schemas.ts`); datos externos se parsean, nunca `as`.
 6. Pines fijos: un SHA de 40 hex del kit en toda la app; tools vendorizadas al mismo SHA. Nunca `@main`.
 7. `src/vendor/` no se edita: se cambia en el kit y se re-vendoriza (`deno task vendor:iswc`).
 8. Specs WHAT primero; pruebas de caja negra en `tests/` con el formato común del kit.
@@ -235,7 +236,7 @@ Medir: recursos y tiempos con `performance.getEntriesByType` en el sitio publica
 **Tipos del API:** los controllers de cliente los sirve el API: `GET {api}/public-controllers` publica el manifiesto, el núcleo y un módulo ESM por plugin y por las entidades del API, cada uno con su `.d.ts` (los tipos). El front importa esos módulos por su URL (los pines `@avatar/*` de `deno.json`) y NO lleva copia (vendor) de DER ni importa `@Jeff-Aporta/DER`.
 
 - `deno task controllers:pin` actualiza los pines con el manifiesto que sirve el API (la URL ES la versión).
-- `deno task controllers:check` corre el detector de vendor de DER: sale con 1 si el front vuelve a traer una copia de DER, a importarla o a redeclarar las entidades del contrato en sus `*.schemas.ts`. Lo corre el gate (`deno task test:all`, paso `controllers`).
+- `deno task controllers:check` corre el detector de vendor de DER: sale con 1 si el front vuelve a traer una copia de DER, a importarla o a redeclarar las entidades del contrato en sus `schemas.ts`. Lo corre el gate (`deno task test:all`, paso `controllers`).
 - Los pines de `@avatar/*` son la versión contra la que TIPA el front; el runtime importa siempre la URL que dice el manifiesto del API. Si el API despliega una versión nueva, `deno task controllers:pin` los deja al día (el aviso sale en `deno task controllers:pin --verificar`).
 
 ## Layout
@@ -251,7 +252,7 @@ av-tmp/
 │   │   ├── kit-tags.ts         ← REGISTRO ÚNICO de tags (kit, app, vistas)
 │   │   ├── boot.ts             ← tema antes del primer pintado (script plano)
 │   │   ├── base/               ← componente.ts, zod.ts, props-registro.ts
-│   │   ├── consts/schemas/     ← *.schemas.ts (Zod; los tipos salen de aquí)
+│   │   ├── consts/schemas/     ← <dominio>/schemas.ts (Zod; los tipos salen de aquí)
 │   │   ├── core/ · dominio/    ← lógica compartida sin DOM
 │   │   └── components/av/    ← componentes transversales + all.ts
 │   ├── styles/                 ← _tokens.scss, _mixins.scss, app.scss

@@ -4,13 +4,12 @@
  * Emite `av-rol-crear { irol, nombre }`, `av-accion-poner { irol, iaccion, valor }` y `av-accion-quitar { irol, iaccion }`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvRolesProps } from '../../../src/js/consts/schemas/admin.schemas.js';
+import type { AvRolesProps } from '../../../src/js/consts/schemas/admin/schemas.js';
 import { accionesDe, colorValor, etiquetaRol, normalizarIrol, valorLegible } from '../utils/admin.js';
-
-type Campo = HTMLElement & { value: string };
+import type { CampoRoles } from './schemas.js';
 
 const AvRoles = crearComponente<AvRolesProps>(import.meta.url, 'av-roles', { roles: [], acciones: [], catalogo: [], cargando: false, ocupado: false, error: '' }, (root, props, host) => {
-  const v = (sel: string) => (root.querySelector(sel) as Campo | null)?.value ?? '';
+  const v = (sel: string) => (root.querySelector(sel) as CampoRoles | null)?.value ?? '';
   const crear = () => {
     const irol = normalizarIrol(v('#nuevo-irol'));
     if (!irol) return;

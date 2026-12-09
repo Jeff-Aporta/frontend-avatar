@@ -1,3 +1,7 @@
+import type { Textos } from './schemas.js';
+import type { Pendiente } from '../components/chat/schemas.js';
+import type { Llamada } from '../components/chat/schemas.js';
+
 /**
  * textos.ts — diccionario de la interfaz del chat (HW-CHAT-04). Los componentes nunca escriben un texto suelto: lo
  * piden aquí. Otra app (u otro idioma) reemplaza lo que quiera con `fijarTextos({ … })` antes de montar el chat.
@@ -171,8 +175,6 @@ export const TEXTOS_ES = {
   cambioGrupo: (quien: string) => `${quien} cambió la info del grupo`,
   anuncioNuevo: (autor: string, texto: string) => `Nuevo mensaje de ${autor}: ${texto}`,
 };
-
-export type Textos = typeof TEXTOS_ES;
 
 let actuales: Textos = { ...TEXTOS_ES };
 

@@ -5,11 +5,9 @@
  * `av-correo-redactar-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import { type AvCorreoRedactarProps, CorreoDatosSchema } from '../../../src/js/consts/schemas/correos.schemas.js';
+import { type AvCorreoRedactarProps, CorreoDatosSchema } from '../../../src/js/consts/schemas/correos/schemas.js';
 import { etiquetasDe } from '../utils/correos.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
-type Campo = HTMLElement & { value: string; values?: string[] };
+import type { DialogoEl, CampoCorreoRedactar } from './schemas.js';
 
 const AvCorreoRedactar = crearComponente<AvCorreoRedactarProps>(
   import.meta.url,
@@ -18,7 +16,7 @@ const AvCorreoRedactar = crearComponente<AvCorreoRedactarProps>(
   (root, props, host) => {
     const b = props.borrador;
     const otros = props.miembros.filter((m) => m.iusuario !== props.yo);
-    const campo = (id: string) => root.querySelector(`#${id}`) as Campo;
+    const campo = (id: string) => root.querySelector(`#${id}`) as CampoCorreoRedactar;
     const lista = (id: string) => campo(id).values ?? (campo(id).value ? campo(id).value.split(',') : []);
     const cerrar = () => emitir(host, 'av-correo-redactar-cerrar', {});
     const enviar = () => {

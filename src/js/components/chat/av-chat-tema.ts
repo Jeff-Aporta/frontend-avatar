@@ -3,16 +3,15 @@
  * todos los integrantes. Emite `av-chat-tema { tema }` (`null` vuelve al de la app).
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatTemaProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatTemaProps } from '../../consts/schemas/chat/schemas.js';
 import { coloresDe, degradado, TEMAS } from '../../chat/temas.js';
-
-type Campo = HTMLElement & { value: string };
+import type { CampoChatTema } from './schemas.js';
 
 const AvChatTema = crearComponente<AvChatTemaProps>(import.meta.url, 'av-chat-tema', { tema: null }, (root, props, host) => {
   const actual = props.tema?.id ?? '';
   const propio = coloresDe(props.tema) ?? TEMAS[0]!;
   const elegir = (tema: AvChatTemaProps['tema']) => emitir(host, 'av-chat-tema', { tema });
-  const leer = (id: string) => (root.querySelector(`#${id}`) as Campo).value;
+  const leer = (id: string) => (root.querySelector(`#${id}`) as CampoChatTema).value;
   const aplicarPropio = () => elegir({ id: 'propio', color1: leer('color1'), color2: leer('color2'), angulo: Number(leer('angulo')) || 135 });
   root.append(html`
     <section class="tema" part="tema">

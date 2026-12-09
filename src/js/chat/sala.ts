@@ -11,30 +11,9 @@
  * Protocolo de la sala: JSON `{ tipo, para?, icanal?, … }`; el servidor sella `de` y `ts` y difunde. El latido es el texto
  * plano `ping` (la sala responde `pong` sin despertarse ni difundirlo).
  */
-import type { Conexion } from './tipos.js';
-
-type SocketLike = {
-  readyState: number;
-  send(data: string): void;
-  close(code?: number, reason?: string): void;
-  onopen: ((ev: unknown) => void) | null;
-  onclose: ((ev: unknown) => void) | null;
-  onerror: ((ev: unknown) => void) | null;
-  onmessage: ((ev: { data: unknown }) => void) | null;
-};
-
-export type OpcionesSala = {
-  url: () => Promise<string>;
-  alMensaje: (datos: unknown) => void;
-  alEstado?: (estado: Conexion, intento: number) => void;
-  /** Al reconectar tras una caída (para pedir lo que faltó). */
-  alReconectar?: () => void;
-  crearSocket?: (url: string) => SocketLike;
-  retardoBase?: number;
-  retardoMax?: number;
-  latidoMs?: number;
-  azar?: () => number;
-};
+import type { Conexion } from './schemas.js';
+import type { SocketLike, OpcionesSala } from './schemas.js';
+import type { Socket } from '../../../tests/vistas/schemas.js';
 
 /** Retardo del intento `n` (0, 1, 2…): base·2ⁿ con tope, más hasta un 20 % de azar. */
 export function retardo(n: number, base = 500, tope = 15000, azar: () => number = Math.random): number {
@@ -137,7 +116,9 @@ export class Sala {
     if (this.#cerrada) return;
     let ws: SocketLike;
     try {
-      ws = this.#o.crearSocket ? this.#o.crearSocket(url) : (new WebSocket(url) as unknown as SocketLike);
+      const socket = this.#o.crearSocket ? this.#o.crearSocket(url) : new WebSocket(url);
+      if (!esSocket(socket)) throw new Error('sala: el socket no cumple el contrato');
+      ws = socket;
     } catch {
       this.#programar();
       return;
@@ -210,4 +191,9 @@ export class Sala {
     this.#intento = 0;
     void this.#abrir();
   }
+}
+
+/** El socket cumple el contrato `SocketLike` (send, close, onmessage, onopen, onclose, onerror). */
+function esSocket(x: unknown): x is SocketLike {
+  return typeof x === 'object' && x !== null && 'send' in x && 'close' in x && 'onmessage' in x;
 }

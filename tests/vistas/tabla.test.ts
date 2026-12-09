@@ -6,6 +6,7 @@
 //   W-EST-01   los presets «sin empresa» y «sin permiso» salen de `consts/estados`
 //   W-EST-02   ninguna vista repite a mano los presets
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import type { Config } from './schemas.js';
 
 const rrhh = await import('../../dist/cdn/view/rrhh/utils/rrhh.min.mjs');
 const finanzas = await import('../../dist/cdn/view/finanzas/utils/finanzas.min.mjs');
@@ -15,8 +16,6 @@ const estados = await import('../../dist/cdn/js/consts/estados.min.mjs');
 
 const raiz = new URL('../../', import.meta.url);
 const VISTAS = ['rrhh', 'finanzas', 'inventario', 'crm', 'correos', 'proyectos', 'canales', 'panel', 'organizacion', 'admin'];
-
-type Config = { prefijo: string; entidad: string; idCampo: string; buscador: string; vacio: { titulo: string }; columnas: { field: string }[] };
 
 export default definirPruebas([
   {

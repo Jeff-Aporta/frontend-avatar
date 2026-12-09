@@ -1,11 +1,10 @@
 /**
  * panel.ts — dominio del dashboard (sin DOM): tarjetas KPI a partir del resumen y series para las gráficas.
  */
-import type { Resumen } from '../../../src/js/consts/schemas/api.schemas.js';
+import type { Resumen } from '../../../src/js/consts/schemas/api/schemas.js';
+import type { Kpi } from './schemas.js';
 
 /** Una tarjeta KPI. */
-export type Kpi = { id: string; label: string; value: string; helper: string; icon: string; color: 'brand' | 'neutral' | 'success' | 'warning' | 'danger' };
-
 /** Formato de moneda (COP sin decimales por defecto). */
 export const moneda = (n: number): string => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
 

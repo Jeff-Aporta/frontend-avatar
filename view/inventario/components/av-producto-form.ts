@@ -8,11 +8,10 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvProductoFormProps, ProductoDatosSchema } from '../../../src/js/consts/schemas/inventario.schemas.js';
+import { type AvProductoFormProps, ProductoDatosSchema } from '../../../src/js/consts/schemas/inventario/schemas.js';
 import { colorDe, ETIQUETA, formatoPrecio, nivelStock } from '../utils/inventario.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
-type Interruptor = HTMLElement & { checked: boolean };
+import type { DialogoElProductoForm, Interruptor } from './schemas.js';
+import type { Entrada } from '../../../src/js/core/schemas.js';
 
 const AvProductoForm = crearComponente<AvProductoFormProps>(
   import.meta.url,
@@ -91,7 +90,7 @@ const AvProductoForm = crearComponente<AvProductoFormProps>(
   },
   (root, props, previos) => {
     if (props.producto !== previos.producto || props.proveedores !== previos.proveedores || props.relacionados !== previos.relacionados || props.error !== previos.error || props.puedeEscribir !== previos.puedeEscribir) return false;
-    const d = root.querySelector('#dialogo') as DialogoEl | null;
+    const d = root.querySelector('#dialogo') as DialogoElProductoForm | null;
     if (!d) return false;
     d.open = props.abierto;
     root.querySelector('#guardar')?.toggleAttribute('loading', props.ocupado);

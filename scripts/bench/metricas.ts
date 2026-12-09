@@ -1,11 +1,11 @@
+import type { Marcada, Metricas } from './schemas.js';
+
 /**
  * metricas.ts — recall@5, MRR y nDCG@10 con relevancia graduada, más acuerdo con el vector completo. Sin imports: lo
  * usa también `tests/vistas/emojis-calidad.test.ts`, que debe correr sin modelo ni paquetes npm.
  */
 
 /** Lo mínimo de una consulta marcada: emojis muy relevantes y algo relevantes. */
-export type Marcada = { muy: string[]; algo: string[] };
-export type Metricas = { recall: number; mrr: number; ndcg: number };
 const sinVs = (e: string): string => e.replace('️', '');
 const GANANCIA = { muy: 3, algo: 1 };
 

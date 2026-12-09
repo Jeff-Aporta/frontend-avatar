@@ -8,11 +8,10 @@
  * se reinicia al cambiar el estado. Emite `av-chat-llamada-accion { accion }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatLlamadaProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatLlamadaProps } from '../../consts/schemas/chat/schemas.js';
 import { duracionTexto } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
-
-type Host = HTMLElement & { flujos?: Map<string, MediaStream>; local?: MediaStream | null; pantallaLocal?: MediaStream | null; __reloj?: ReturnType<typeof setInterval> };
+import type { HostChatLlamada } from './schemas.js';
 
 function asignar(video: HTMLVideoElement, flujo: MediaStream | null | undefined): void {
   if (video.srcObject !== (flujo ?? null)) {
@@ -22,7 +21,7 @@ function asignar(video: HTMLVideoElement, flujo: MediaStream | null | undefined)
 }
 
 function montar(root: ShadowRoot, inicial: AvChatLlamadaProps, hostEl: HTMLElement) {
-  const host = hostEl as Host;
+  const host = hostEl as HostChatLlamada;
   const t = textos();
   const accion = (a: string) => emitir(host, 'av-chat-llamada-accion', { accion: a });
   root.append(html`

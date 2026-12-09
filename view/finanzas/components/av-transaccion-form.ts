@@ -6,11 +6,11 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvTransaccionFormProps, ESTADOS_TRANSACCION, MONEDAS, TIPOS_TRANSACCION, TransaccionDatosSchema } from '../../../src/js/consts/schemas/finanzas.schemas.js';
+import { type AvTransaccionFormProps, ESTADOS_TRANSACCION, MONEDAS, TIPOS_TRANSACCION, TransaccionDatosSchema } from '../../../src/js/consts/schemas/finanzas/schemas.js';
 import { fechaISO, hoyISO } from '../../../src/js/core/datos.js';
 import { ETIQUETA } from '../utils/finanzas.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
+import type { DialogoElTransaccionForm } from './schemas.js';
+import type { Estado } from '../../../src/js/schemas.js';
 
 const AvTransaccionForm = crearComponente<AvTransaccionFormProps>(
   import.meta.url,
@@ -66,7 +66,7 @@ const AvTransaccionForm = crearComponente<AvTransaccionFormProps>(
   },
   (root, props, previos) => {
     if (props.transaccion !== previos.transaccion || props.error !== previos.error || props.puedeEscribir !== previos.puedeEscribir || props.categorias !== previos.categorias) return false;
-    const d = root.querySelector('#dialogo') as DialogoEl | null;
+    const d = root.querySelector('#dialogo') as DialogoElTransaccionForm | null;
     if (!d) return false;
     d.open = props.abierto;
     root.querySelector('#guardar')?.toggleAttribute('loading', props.ocupado);

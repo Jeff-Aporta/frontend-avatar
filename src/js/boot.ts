@@ -1,3 +1,5 @@
+import type { Estado } from './schemas.js';
+
 /**
  * boot.ts — tema y paleta ANTES del primer pintado. Script plano (IIFE), síncrono en <head>.
  *
@@ -11,7 +13,6 @@
  * las migró en este navegador; no escribe nada (la migración es de `core/app-cfg.ts`).
  */
 (function () {
-  type Estado = { theme?: unknown; palette?: unknown };
   const raiz = document.documentElement;
   const leer = (k: string): string | null => {
     try {

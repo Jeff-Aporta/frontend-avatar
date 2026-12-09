@@ -4,10 +4,10 @@
  */
 import { crearComponente, define, html } from '../../base/componente.js';
 import { PAGINAS, paginaDe } from '../../consts/paginas.js';
-import type { AvOutletProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvOutletProps } from '../../consts/schemas/componentes/schemas.js';
 import { precargar, VISTA_404 } from '../../core/router.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
+import type { ConPropsOutlet } from './schemas.js';
+import type { Vista } from '../../schemas.js';
 
 /** Vista → tag de su shell. */
 const SHELLS: Record<string, string> = Object.fromEntries(PAGINAS.map((p) => [p.vista, p.shell]));
@@ -16,7 +16,7 @@ function montar(host: HTMLElement, p: AvOutletProps): void {
   const pie = [...host.querySelectorAll(':scope > [slot="pie"], :scope > av-perfiles-tabla')];
   host.dataset['layout'] = paginaDe(p.vista)?.layout ?? 'normal';
   if (p.vista === VISTA_404) {
-    const nada = document.createElement('iswc-empty-state') as ConProps;
+    const nada = document.createElement('iswc-empty-state') as ConPropsOutlet;
     nada.props = { icono: 'mdi:map-marker-question-outline', titulo: 'Página no encontrada', texto: 'Esta dirección no existe en Avatar.' };
     const volver = document.createElement('av-boton-enlace');
     volver.setAttribute('vista', 'inicio');
@@ -27,12 +27,12 @@ function montar(host: HTMLElement, p: AvOutletProps): void {
   }
   const tag = SHELLS[p.vista] ?? SHELLS['inicio']!;
   void precargar(p.vista);
-  const shell = document.createElement(tag) as ConProps;
+  const shell = document.createElement(tag) as ConPropsOutlet;
   if (p.vista === 'inicio') shell.props = { sesion: p.sesion };
   else if (p.id != null) shell.props = { id: p.id };
   host.replaceChildren(shell, ...pie);
   if (customElements.get(tag)) return;
-  const esqueleto = document.createElement('iswc-empty-state') as ConProps;
+  const esqueleto = document.createElement('iswc-empty-state') as ConPropsOutlet;
   esqueleto.props = { estado: 'cargando' };
   esqueleto.classList.add('esqueleto');
   host.insertBefore(esqueleto, shell.nextSibling);
@@ -49,7 +49,7 @@ const AvOutlet = crearComponente<AvOutletProps>(
   },
   (_root, props, previos, host) => {
     if (props.vista === previos.vista && props.version === previos.version && props.sesion === previos.sesion) {
-      if (props.id !== previos.id) (host.firstElementChild as ConProps | null)!.props = { id: props.id };
+      if (props.id !== previos.id) (host.firstElementChild as ConPropsOutlet | null)!.props = { id: props.id };
       return true;
     }
     montar(host, props);

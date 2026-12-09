@@ -6,9 +6,8 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo } from '../../../src/js/base/campos.js';
-import { type AvProveedorFormProps, ProveedorDatosSchema } from '../../../src/js/consts/schemas/inventario.schemas.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
+import { type AvProveedorFormProps, ProveedorDatosSchema } from '../../../src/js/consts/schemas/inventario/schemas.js';
+import type { DialogoElProveedorForm } from './schemas.js';
 
 const AvProveedorForm = crearComponente<AvProveedorFormProps>(
   import.meta.url,
@@ -48,7 +47,7 @@ const AvProveedorForm = crearComponente<AvProveedorFormProps>(
   },
   (root, props, previos) => {
     if (props.proveedor !== previos.proveedor || props.productos !== previos.productos || props.error !== previos.error || props.puedeEscribir !== previos.puedeEscribir) return false;
-    const d = root.querySelector('#dialogo') as DialogoEl | null;
+    const d = root.querySelector('#dialogo') as DialogoElProveedorForm | null;
     if (!d) return false;
     d.open = props.abierto;
     root.querySelector('#guardar')?.toggleAttribute('loading', props.ocupado);

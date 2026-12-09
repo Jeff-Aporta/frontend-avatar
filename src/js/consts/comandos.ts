@@ -1,3 +1,7 @@
+import type { Modulo, Comando } from './schemas.js';
+import type { Entrada } from '../core/schemas.js';
+import type { Preferencias } from '../notificaciones/schemas.js';
+
 /**
  * comandos.ts — módulos del menú y comandos de la paleta global (Ctrl+K) de Avatar (sin DOM). Es también el corpus
  * `comandos` que se hornea con embeddings en el build (`scripts/build/embeddings.ts`): cada ítem se vectoriza con su
@@ -5,10 +9,7 @@
  */
 
 /** Ítem del lateral (forma de `iswc-doc-index`). */
-export type Modulo = { id: string; title: string; group: string; icon: string; keywords: string[]; hint: string };
 /** Comando de la paleta: va a una vista (con una intención opcional) o ejecuta una acción global. */
-export type Comando = { id: string; title: string; group: string; icon: string; hint: string; keywords: string[]; vista?: string; intencion?: string; global?: 'tema' | 'salir' | 'paleta' };
-
 /** Todos los módulos del área privada, en el orden y los grupos del menú (como el menú del React original). */
 export const MODULOS: Modulo[] = [
   { id: 'panel', title: 'Panel', group: 'Trabajo', icon: 'mdi:view-dashboard-outline', keywords: ['dashboard', 'inicio', 'kpi', 'resumen'], hint: 'Cifras de la empresa' },

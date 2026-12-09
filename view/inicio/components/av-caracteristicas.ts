@@ -5,7 +5,7 @@
  * collage de la identidad (`av-escena`) acompaña a la rejilla del `lado` indicado; en celular va arriba.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvCaracteristicasProps } from '../../../src/js/consts/schemas/inicio.schemas.js';
+import type { AvCaracteristicasProps } from '../../../src/js/consts/schemas/inicio/schemas.js';
 
 const AvCaracteristicas = crearComponente<AvCaracteristicasProps>(
   import.meta.url,

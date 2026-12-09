@@ -4,12 +4,10 @@
  * y `av-chat-panel-cerrar { panel: 'nuevo' }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatNuevoProps, PersonaVista } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatNuevoProps, PersonaVista } from '../../consts/schemas/chat/schemas.js';
 import { iniciales, normalizar } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
-
-type Dialogo = HTMLElement & { open: boolean };
-type Campo = HTMLElement & { value: string; focus(): void };
+import type { DialogoChatNuevo, CampoChatNuevo } from './schemas.js';
 
 /** Fila de persona (también la usa el formulario de grupo). */
 export function filaPersona(pe: PersonaVista, extra: Node | null = null) {
@@ -31,8 +29,8 @@ function montar(root: ShadowRoot, inicial: AvChatNuevoProps, host: HTMLElement) 
       </div>
     </iswc-dialog>
   `);
-  const dialogo = root.querySelector('.dialogo') as Dialogo;
-  const q = root.querySelector('.q') as Campo;
+  const dialogo = root.querySelector('.dialogo') as DialogoChatNuevo;
+  const q = root.querySelector('.q') as CampoChatNuevo;
   const lista = root.querySelector('.personas') as HTMLElement;
   const pintar = () => {
     const f = normalizar((q.value ?? '').trim());

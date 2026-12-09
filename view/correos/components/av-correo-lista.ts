@@ -5,12 +5,10 @@
  * filas: el buscador conserva foco y texto.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvCorreoListaProps, CorreoBandeja } from '../../../src/js/consts/schemas/correos.schemas.js';
+import type { AvCorreoListaProps, CorreoBandeja } from '../../../src/js/consts/schemas/correos/schemas.js';
 import { iniciales } from '../../../src/js/core/datos.js';
 import { CARPETA_INFO, vistaPrevia } from '../utils/correos.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Campo = HTMLElement & { value: string };
+import type { ConProps, Campo } from './schemas.js';
 
 /** Persona que se muestra en la fila: en enviados, los destinatarios. */
 function quien(c: CorreoBandeja, carpeta: string, nombres: Record<string, string>): string {

@@ -4,6 +4,7 @@
  * `YYYY-MM-DD` y moneda.
  */
 import type { z } from '../base/zod.js';
+import type { Celda } from '../components/av/schemas.js';
 
 /** Filas de un `query` de DER como JSON plano validado (las que no cumplen el schema se descartan). */
 export function filas<T>(schema: z.ZodType<T>, rows: unknown[]): T[] {

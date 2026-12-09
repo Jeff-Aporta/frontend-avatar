@@ -2,12 +2,10 @@
  * estado.ts — el estado compartido de la app (sin DOM): sesión, perfil, permisos, empresa activa y ruta.
  * Un store mínimo: `estado` (lectura), `fijar(parcial)` (escritura) y `alCambiar(clave, fn)` (suscripción).
  */
-import type { Perfil, Yo } from '../consts/schemas/api.schemas.js';
-import type { Ruta } from '../consts/schemas/componentes.schemas.js';
+
+import type { Estado } from './schemas.js';
 
 /** Forma del estado global. */
-export type Estado = { token: string | null; yo: Yo | null; perfil: Perfil | null; empresa: number | null; ruta: Ruta; cargando: boolean };
-
 const CLAVE_EMPRESA = 'avatar:empresa';
 
 function leerEmpresa(): number | null {

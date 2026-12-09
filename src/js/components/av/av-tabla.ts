@@ -10,13 +10,9 @@
  */
 import { crearComponente, define, emitir, html, raw } from '../../base/componente.js';
 import { escHtml } from '../../core/datos.js';
-import type { AvTablaProps, FilaTabla } from '../../consts/schemas/componentes.schemas.js';
+import type { AvTablaProps, FilaTabla } from '../../consts/schemas/componentes/schemas.js';
 import { GRID_TAG } from '../../kit-tags.js';
-
-type GridEl = HTMLElement & { columns: unknown[]; rows: unknown[] };
-type Celda = { value: unknown; data: FilaTabla };
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Campo = HTMLElement & { value: string };
+import type { GridEl, Celda, ConPropsTabla, CampoTabla } from './schemas.js';
 
 /** Lo que devuelve `renderCell` → HTML de la celda: el motor del grid pinta texto, no nodos. */
 function htmlDeCelda(valor: Node | string | { html: string }): string {
@@ -48,12 +44,12 @@ function refrescar(root: ShadowRoot, p: AvTablaProps): void {
   grid.toggleAttribute('loading', p.cargando);
   const vacio = !p.cargando && p.filas.length === 0;
   grid.hidden = vacio;
-  const caja = root.querySelector('.vacio') as ConProps;
+  const caja = root.querySelector('.vacio') as ConPropsTabla;
   caja.hidden = !vacio;
   const buscado = p.texto.trim();
   if (vacio) caja.props = buscado ? { icono: 'mdi:magnify-close', titulo: 'Sin resultados', texto: `Nada coincide con «${buscado}».` } : { ...p.vacio };
   (root.querySelector('.conteo') as HTMLElement).textContent = p.cargando ? '' : `${p.filas.length} ${p.filas.length === 1 ? 'registro' : 'registros'}`;
-  const campo = root.querySelector('.buscador') as Campo;
+  const campo = root.querySelector('.buscador') as CampoTabla;
   if (campo.value !== p.texto && root.activeElement !== campo) campo.value = p.texto;
 }
 
@@ -65,7 +61,7 @@ const AvTabla = crearComponente<AvTablaProps>(
   'av-tabla',
   { prefijo: 'av-tabla', entidad: '', columnas: [], idCampo: 'id', buscador: 'Buscar…', vacio: { icono: 'mdi:inbox-outline', titulo: 'Nada por aquí', texto: '' }, porPagina: 10, filas: [], cargando: false, texto: '', puedeEscribir: false },
   (root, props, host) => {
-    const buscar = (e: Event) => emitir(host, `${props.prefijo}-buscar`, { entidad: props.entidad, texto: (e.target as Campo).value ?? '' });
+    const buscar = (e: Event) => emitir(host, `${props.prefijo}-buscar`, { entidad: props.entidad, texto: (e.target as CampoTabla).value ?? '' });
     const abrir = (e: Event) => {
       const { row } = (e as CustomEvent<{ row: FilaTabla | null }>).detail;
       const id = row?.[props.idCampo];

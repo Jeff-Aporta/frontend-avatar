@@ -15,44 +15,8 @@
  */
 import { MAX_LLAMADA } from './formato.js';
 import { STUN_CLOUDFLARE } from './backend.js';
-import type { RegistroLlamada, SenalLlamada } from './tipos.js';
-
-export type FaseLlamada = 'entrante' | 'saliente' | 'activa' | 'terminada';
-export type Medio = 'voz' | 'video';
-
-export type ParticipanteLlamada = { front: string; usuario: string; video: boolean; silenciado: boolean; hablando: boolean; conectado: boolean };
-
-export type EstadoLlamada = {
-  id: string;
-  chat: string;
-  medio: Medio;
-  fase: FaseLlamada;
-  iniciador: string;
-  /** Quién invita (para la llamada entrante). */
-  de: string;
-  participantes: ParticipanteLlamada[];
-  inicio: number | null;
-  local: { mic: boolean; cam: boolean; pantalla: boolean; hablando: boolean };
-  aviso: string;
-  simulado: boolean;
-};
-
-type Par = { pc: RTCPeerConnection; cortes: boolean; haciendoOferta: boolean; ignorarOferta: boolean; flujo: MediaStream; usuario: string };
-
-export type OpcionesLlamadas = {
-  yo: string;
-  front: string;
-  enviar: (s: SenalLlamada) => void;
-  iceServers: () => Promise<RTCIceServer[]>;
-  alCambio: (e: EstadoLlamada | null) => void;
-  registrar?: (r: RegistroLlamada) => void;
-  /** Abre el registro al empezar (quien llama); el id vuelve en `registrar`. */
-  iniciar?: (chat: string, medio: Medio) => Promise<string | null>;
-  /** Medio sintético si no hay dispositivos (demo). */
-  simular?: boolean;
-  textos?: { sinMicrofono: string; sinCamara: string; medioSimulado: string; maxLlamada: (n: number) => string };
-  esperaMs?: number;
-};
+import type { RegistroLlamada, SenalLlamada } from './schemas.js';
+import type { FaseLlamada, Medio, ParticipanteLlamada, EstadoLlamada, Par, OpcionesLlamadas } from './schemas.js';
 
 const ESPERA_MS = 35000;
 
@@ -105,7 +69,8 @@ export class GestorLlamadas {
     const t = this.#o.textos;
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('sin mediaDevices');
-      return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: video ? { width: { ideal: 1280 }, height: { ideal: 720 } } : false });
+      const medio = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: video ? { width: { ideal: 1280 }, height: { ideal: 720 } } : false });
+      return medio;
     } catch (err) {
       if (video) {
         // sin cámara: al menos la voz

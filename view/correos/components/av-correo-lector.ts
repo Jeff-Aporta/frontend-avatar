@@ -6,7 +6,7 @@
  * `av-correo-abrir { ibuzon }` (un relacionado) y `av-correo-cerrar` (volver a la lista en pantallas angostas).
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvCorreoLectorProps } from '../../../src/js/consts/schemas/correos.schemas.js';
+import type { AvCorreoLectorProps } from '../../../src/js/consts/schemas/correos/schemas.js';
 import { movimientosDesde } from '../utils/correos.js';
 
 const AvCorreoLector = crearComponente<AvCorreoLectorProps>(import.meta.url, 'av-correo-lector', { correo: null, nombres: {}, puedeMarcar: false, relacionados: [] }, (root, props, host) => {

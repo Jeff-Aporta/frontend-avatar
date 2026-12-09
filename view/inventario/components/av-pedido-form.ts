@@ -6,13 +6,12 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvPedidoFormProps, ESTADOS_PEDIDO, PedidoDatosSchema, TIPOS_PEDIDO } from '../../../src/js/consts/schemas/inventario.schemas.js';
+import { type AvPedidoFormProps, ESTADOS_PEDIDO, PedidoDatosSchema, TIPOS_PEDIDO } from '../../../src/js/consts/schemas/inventario/schemas.js';
 import { fechaISO, hoyISO } from '../../../src/js/core/datos.js';
 import { ETIQUETA, formatoPrecio, totalPedido } from '../utils/inventario.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
-type Campo = HTMLElement & { value: string };
-type ItemLocal = { iproducto: number; cantidad: number; precio: number };
+import type { DialogoElPedidoForm, Campo, ItemLocal } from './schemas.js';
+import type { Estado } from '../../../src/js/schemas.js';
+import type { Pedido } from '../../../src/js/components/av/schemas.js';
 
 const AvPedidoForm = crearComponente<AvPedidoFormProps>(
   import.meta.url,
@@ -108,7 +107,7 @@ const AvPedidoForm = crearComponente<AvPedidoFormProps>(
   },
   (root, props, previos) => {
     if (props.pedido !== previos.pedido || props.items !== previos.items || props.productos !== previos.productos || props.error !== previos.error || props.puedeEscribir !== previos.puedeEscribir) return false;
-    const d = root.querySelector('#dialogo') as DialogoEl | null;
+    const d = root.querySelector('#dialogo') as DialogoElPedidoForm | null;
     if (!d) return false;
     d.open = props.abierto;
     root.querySelector('#guardar')?.toggleAttribute('loading', props.ocupado);

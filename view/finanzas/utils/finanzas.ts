@@ -3,9 +3,11 @@
  * filas de las tablas, totales de factura, estado efectivo (vencida), categorías y equivalencias de tasas. Los
  * componentes solo pintan lo que esto devuelve.
  */
-import type { ColumnaTabla, ConfigTabla, EstadoVacio, FilaTabla, Indicador } from '../../../src/js/consts/schemas/componentes.schemas.js';
-import type { ClienteRef, Factura, ItemFactura, ResumenFinanzas, Tasa, Transaccion } from '../../../src/js/consts/schemas/finanzas.schemas.js';
+import type { ColumnaTabla, ConfigTabla, EstadoVacio, FilaTabla, Indicador } from '../../../src/js/consts/schemas/componentes/schemas.js';
+import type { ClienteRef, Factura, ItemFactura, ResumenFinanzas, Tasa, Transaccion } from '../../../src/js/consts/schemas/finanzas/schemas.js';
 import { celdaTag, fechaISO, formatoMoneda, hoyISO, tendencia } from '../../../src/js/core/datos.js';
+import type { Estado } from '../../../src/js/schemas.js';
+import type { Pendiente } from '../../../src/js/components/chat/schemas.js';
 
 /** Etiqueta legible por estado o tipo. */
 export const ETIQUETA: Record<string, string> = {

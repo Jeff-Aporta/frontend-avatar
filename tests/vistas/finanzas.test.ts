@@ -9,10 +9,12 @@
 //   W-FIN-07  totales y validación de factura
 //   W-FIN-08  búsqueda por texto
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import type { Pendiente } from '../../src/js/components/chat/schemas.js';
+import { ColumnaTablaSchema } from '../../src/js/consts/schemas/componentes/schemas.ts';
 
 const f = await import('../../dist/cdn/view/finanzas/utils/finanzas.min.mjs');
 const { filtrarTexto, tendencia } = await import('../../dist/cdn/js/core/datos.min.mjs');
-const { FacturaDatosSchema, TransaccionDatosSchema } = await import('../../dist/cdn/js/consts/schemas/finanzas.schemas.min.mjs');
+const { FacturaDatosSchema, TransaccionDatosSchema } = await import('../../dist/cdn/js/consts/schemas/finanzas/schemas.min.mjs');
 
 const RESUMEN = {
   iempresa: 1, mes: '2026-10', moneda: 'COP',
@@ -104,7 +106,8 @@ export default definirPruebas([
       eq('cliente con organización', filas[0].cliente, 'Tech Titans · Juan Pérez');
       eq('sin cliente', filas[1].cliente, 'Sin cliente');
       eq('estado efectivo', filas.map((x: { estadoClave: string }) => x.estadoClave), ['vencida', 'borrador']);
-      const acciones = (f.columnasFinanzas('facturas').find((c: { field: string }) => c.field === 'acciones') as unknown as { acciones: { accion: string; mostrar?: (x: unknown) => boolean }[] }).acciones;
+      const columna = ColumnaTablaSchema.array().parse(f.columnasFinanzas('facturas')).find((c) => c.field === 'acciones');
+      const acciones = columna?.acciones ?? [];
       const aplican = (fila: Record<string, unknown>) => acciones.filter((a) => !a.mostrar || a.mostrar(fila)).map((a) => a.accion);
       eq('borrador → emitir', aplican(filas[1]), ['emitir']);
       eq('vencida → pagar', aplican(filas[0]), ['pagar']);

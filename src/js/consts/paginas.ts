@@ -1,3 +1,8 @@
+import type { Parte, Pagina, Metas, EnlacePie, ColumnaPie } from './schemas.js';
+import type { Vista } from '../schemas.js';
+import type { Estado } from '../schemas.js';
+import type { Hoja } from '../../../view/finanzas/components/schemas.js';
+
 /**
  * paginas.ts — la tabla única de rutas de Avatar (sin DOM): de aquí salen el router, el HTML estático, los metadatos por
  * URL (title, description, canonical, Open Graph, JSON-LD) y el sitemap. Una URL es determinista: `<vista>/`, `<vista>/<parte>/`
@@ -10,11 +15,7 @@
 
 /** Una página: `ruta` relativa a la raíz del sitio ('' es la portada), con barra final; `shell` es el tag de la vista; `privada` exige sesión. */
 /** Sub-URL estática de una vista: normalmente una pestaña. */
-export type Parte = { id: string; titulo: string; descripcion: string };
-export type Pagina = { vista: string; ruta: string; shell: string; titulo: string; descripcion: string; privada: boolean; indexable: boolean; escena?: string; partes?: Parte[]; registros?: boolean; jsonLd?: Record<string, unknown>; layout?: 'normal' | 'completo' };
 /** Lo que se publica por URL. */
-export type Metas = { ruta: string; titulo: string; descripcion: string; indexable: boolean; jsonLd: Record<string, unknown> | null };
-
 /** Nombre del sitio (sufijo de los títulos y `og:site_name`). */
 export const SITIO = 'Avatar';
 /** URL pública del sitio (GitHub Pages), base de `canonical` y `og:url`. */
@@ -54,9 +55,6 @@ for (const p of PAGINAS) {
 }
 
 /** Una columna del pie: `vista` (y `id`) navega por la SPA; `ruta` es una página fuera de la app (los demos). */
-export type EnlacePie = { titulo: string; vista?: string; id?: string; ruta?: string };
-export type ColumnaPie = { titulo: string; enlaces: EnlacePie[] };
-
 /** Pie generado de la tabla: ninguna página, sección o demo puede faltar. Privadas solo con sesión. */
 export function columnasPie(conSesion: boolean): ColumnaPie[] {
   const visibles = PAGINAS.filter((p) => conSesion || !p.privada);

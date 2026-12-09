@@ -17,8 +17,10 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { metasDe, type Pagina, PAGINAS, SITIO, URL_PUBLICA } from '../../src/js/consts/paginas.ts';
+import { metasDe, PAGINAS, SITIO, URL_PUBLICA } from '../../src/js/consts/paginas.ts';
 import { ISWC_LOADER_HREF } from '../../src/js/iswc.ts';
+import type { Opciones, PaginaEscrita } from './schemas.js';
+import type { Pagina } from '../../src/js/consts/schemas.js';
 
 const ROOT = join(import.meta.dirname!, '..', '..');
 // Pin canónico: la URL del loader de `src/js/iswc.ts` (un SHA de 40 hex; `deno task pin` lo mueve en todo).
@@ -36,8 +38,6 @@ const FUENTES = [
 const BLOQUE = '<!-- iswc:precarga:inicio -->\n<!-- iswc:precarga:fin -->';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-
-type Opciones = { jsonLd?: Record<string, unknown> | null; base: string; vista: string; titulo: string; descripcion: string; canonical: string | null; indexable: boolean; cuerpo: string; atributos?: string; explorador?: boolean };
 
 function documento(o: Opciones): string {
   const robots = o.indexable ? 'index, follow' : 'noindex, nofollow';
@@ -92,8 +92,6 @@ ${o.cuerpo}
 }
 
 /** Una página escrita: su archivo (relativo a la raíz), su vista y si es el explorador de demos. */
-export type PaginaEscrita = { archivo: string; vista: string; explorador: boolean };
-
 /** Escribe todas las páginas y el sitemap; devuelve las páginas para el bloque de precarga de `construirApp`. */
 export function generarPaginas(): PaginaEscrita[] {
   const hechas: PaginaEscrita[] = [];

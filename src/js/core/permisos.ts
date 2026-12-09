@@ -4,7 +4,7 @@
  * partido por verbo (`{ GET: true, POST: false }`) decide por método; sin entrada se mira el comodín `"*"`.
  * El server es quien manda: aquí solo se decide qué botones mostrar.
  */
-import type { Perfil } from '../consts/schemas/api.schemas.js';
+import type { Perfil } from '../consts/schemas/api/schemas.js';
 
 /** Acciones con alias en el API (las mismas de `security.ts` del api-avatar). */
 export const ACCION = {

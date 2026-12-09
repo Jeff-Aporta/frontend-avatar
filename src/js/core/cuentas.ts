@@ -1,3 +1,5 @@
+import type { Claims } from './schemas.js';
+
 /**
  * cuentas.ts — varias cuentas en el mismo navegador. Los JWT se guardan por usuario en `localStorage` (la bóveda,
  * compartida entre pestañas) y el perfil activo es de CADA pestaña (`sessionStorage`): dos pestañas pueden estar con dos
@@ -8,8 +10,6 @@ const CLAVE_BOVEDA = 'avatar:cuentas';
 const CLAVE_ACTIVO = 'avatar:activo';
 const CLAVE_ULTIMO = 'avatar:ultimo';
 const CLAVE_VIEJA = 'avatar:token';
-
-type Claims = { sub?: string; exp?: number };
 
 const guardar = <T>(fn: () => T, porDefecto: T): T => {
   try {

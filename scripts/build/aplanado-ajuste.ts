@@ -8,14 +8,11 @@
  *   truncado   primeras `dims` entradas
  *   ninguno    todas las entradas, centradas
  */
-import type { Aplanado, Cuantizacion } from '../../src/js/core/aplanado.ts';
 import { transformarCorpus } from '../../src/js/core/aplanado.ts';
+import type { Receta, Muestras, Eigen } from './schemas.js';
+import type { Aplanado, Cuantizacion } from '../../src/js/core/schemas.js';
 
-export type Receta = { metodo: 'pca' | 'lda' | 'aleatoria' | 'truncado' | 'ninguno'; dims: number; blanqueo?: number; regularizacion?: number; semilla?: number; cuantizacion: Cuantizacion };
 /** `base` define media y varianza; `extra` son consultas sintéticas; `clases` las frases de cada ítem. */
-export type Muestras = { base: ArrayLike<number>[]; extra?: ArrayLike<number>[]; clases?: ArrayLike<number>[][] };
-type Eigen = { valores: Float64Array; vectores: Float64Array[] };
-
 const media = (filas: ArrayLike<number>[]): Float64Array => {
   const m = new Float64Array(filas[0]!.length);
   for (const f of filas) for (let i = 0; i < m.length; i++) m[i]! += f[i]! / filas.length;
@@ -105,7 +102,7 @@ function aleatorio(semilla: number): () => number {
 const memoPca = new WeakMap<object, Eigen>();
 const memoLda = new WeakMap<object, Map<number, Float64Array[]>>();
 
-function pca(m: Muestras, dims: number, blanqueo: number, centro: Float64Array): Float64Array[] {
+export function pca(m: Muestras, dims: number, blanqueo: number, centro: Float64Array): Float64Array[] {
   const llave = m.extra ?? m.base;
   if (!memoPca.has(llave)) memoPca.set(llave, autodescomponer(dispersion([...m.base, ...(m.extra ?? [])], centro)));
   const e = memoPca.get(llave)!;
@@ -116,7 +113,7 @@ function pca(m: Muestras, dims: number, blanqueo: number, centro: Float64Array):
 }
 
 /** LDA regularizado: blanquea la dispersión dentro de cada ítem y busca los ejes que más separan sus centroides. */
-function lda(m: Muestras, dims: number, regularizacion: number): Float64Array[] {
+export function lda(m: Muestras, dims: number, regularizacion: number): Float64Array[] {
   if (!m.clases) throw new Error('lda requiere clases');
   if (!memoLda.has(m.clases)) memoLda.set(m.clases, new Map());
   const memo = memoLda.get(m.clases)!;

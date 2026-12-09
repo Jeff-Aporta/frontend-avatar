@@ -16,11 +16,10 @@
 import { PAGINAS } from './consts/paginas.js';
 import { APP_TAGS, SHELL_DIFERIDO, shellInicial, tagsDeVista, VIEW_TAGS } from './kit-tags.js';
 import { iniciarBitacora } from './core/bitacora.js';
-import { iniciarParalaje } from './core/paralaje.js';
+
+import type { Loader } from './schemas.js';
 
 iniciarBitacora();
-
-type Loader = { load(...tags: string[]): Promise<unknown>; ensure(tag: string): Promise<unknown> };
 
 const raiz = document.documentElement;
 const listo = () => raiz.setAttribute('data-app-ready', '');

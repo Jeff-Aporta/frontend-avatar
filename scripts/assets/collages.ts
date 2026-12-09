@@ -19,10 +19,7 @@
 import sharp from 'sharp';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-
-type PiezaCfg = { id: string; src: string; base?: boolean; cortar?: string[] };
-type EscenaCfg = { fuente: string; recorte: [number, number, number, number]; piezas: PiezaCfg[] };
-type Posicion = { pieza: string; x: number; y: number; w: number; h: number };
+import type { PiezaCfg, EscenaCfg, Posicion, Retazo, Collage } from './schemas.js';
 
 /**
  * Bordes limpios: erosiona el alfa 1 px (quita la franja mezclada con el fondo blanco del original), lo suaviza con
@@ -120,9 +117,6 @@ writeFileSync(join(RAIZ, 'src/js/consts/collages.ts'), `/**
  * (x, y de la esquina superior izquierda) y tamaño en % del lienzo. \`anchos\`: variantes WebP disponibles en
  * \`assets/img/collage/<escena>/<id>-<ancho>.webp\`, de mayor a menor.
  */
-export type Retazo = { id: string; x: number; y: number; ancho: number; alto: number; anchos: number[] };
-export type Collage = { proporcion: number; recorte: [number, number, number, number]; piezas: Retazo[] };
-
 export const COLLAGES: Record<string, Collage> = {
 ${salidaTs.join('\n')}
 };

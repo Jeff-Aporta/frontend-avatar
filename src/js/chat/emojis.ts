@@ -7,12 +7,9 @@ import { vectorLocal } from '../core/ia-local.js';
 import { calibracionDe } from '../core/calibracion.js';
 import { cargarAplanado, ordenarAplanado } from '../core/semantica.js';
 import { normalizar } from './formato.js';
+import type { Emoji, CategoriaEmoji, CatalogoEmojis } from './schemas.js';
 
-export type Emoji = { e: string; k: string };
-export type CategoriaEmoji = { id: string; nombre: string; icono: string };
 /** Emojis de cada categoría, por id. */
-export type CatalogoEmojis = Record<string, Emoji[]>;
-
 export const CATEGORIAS_EMOJI: CategoriaEmoji[] = [
   { id: 'caras', nombre: 'Caras', icono: 'mdi:emoticon-happy-outline' },
   { id: 'gestos', nombre: 'Gestos', icono: 'mdi:hand-wave-outline' },

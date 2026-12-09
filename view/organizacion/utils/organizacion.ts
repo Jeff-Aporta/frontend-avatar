@@ -2,8 +2,8 @@
  * organizacion.ts — dominio de la vista `organizacion` (sin DOM): etiquetas de rol, validación de formularios,
  * ordenación de miembros y agrupación de integrantes por equipo. Los componentes solo pintan lo que esto devuelve.
  */
-import type { EmpresaForm, Integrante, InvitarForm, Miembro } from '../../../src/js/consts/schemas/organizacion.schemas.js';
-import { ROLES_EMPRESA } from '../../../src/js/consts/schemas/organizacion.schemas.js';
+import type { EmpresaForm, Integrante, InvitarForm, Miembro } from '../../../src/js/consts/schemas/organizacion/schemas.js';
+import { ROLES_EMPRESA } from '../../../src/js/consts/schemas/organizacion/schemas.js';
 
 /** Etiqueta legible de un rol de empresa. */
 export const ROL_LABEL: Record<string, string> = { propietario: 'Propietario', admin: 'Administrador', miembro: 'Miembro', invitado: 'Invitado', lider: 'Líder', integrante: 'Integrante' };

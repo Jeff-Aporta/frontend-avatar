@@ -5,11 +5,10 @@
  * y `av-solicitud-resolver { isolicitud, accion: 'aprobar' | 'rechazar' }`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvSolicitudesProps } from '../../../src/js/consts/schemas/rrhh.schemas.js';
+import type { AvSolicitudesProps } from '../../../src/js/consts/schemas/rrhh/schemas.js';
 import { fechaISO, iniciales } from '../../../src/js/core/datos.js';
 import { colorDe, conteoSolicitudes, diasSolicitud, ETIQUETA, filtrarSolicitudes, ICONO } from '../utils/rrhh.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
+import type { ConPropsSolicitudes } from './schemas.js';
 
 const FILTROS = ['pendiente', 'aprobada', 'rechazada', 'todas'] as const;
 
@@ -61,7 +60,7 @@ const AvSolicitudes = crearComponente<AvSolicitudesProps>(import.meta.url, 'av-s
       </div>
     </section>
   `);
-  const vacio = root.querySelector('.vacio') as ConProps | null;
+  const vacio = root.querySelector('.vacio') as ConPropsSolicitudes | null;
   if (vacio) vacio.props = filtro === 'pendiente' ? { icono: 'mdi:inbox-outline', titulo: 'Nada pendiente', texto: 'No hay solicitudes esperando aprobación.' } : { icono: 'mdi:file-search-outline', titulo: 'Sin solicitudes', texto: 'No hay solicitudes con este filtro.' };
 });
 

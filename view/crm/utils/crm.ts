@@ -2,8 +2,8 @@
  * crm.ts — dominio de la vista `crm` (sin DOM): totales por etapa, filtro, columnas del grid, color por etapa y formato
  * de moneda. Los componentes solo pintan lo que esto devuelve.
  */
-import type { ColumnaTabla, ConfigTabla } from '../../../src/js/consts/schemas/componentes.schemas.js';
-import { type Cliente, ETAPAS_CRM, type EtapaTotal } from '../../../src/js/consts/schemas/crm.schemas.js';
+import type { ColumnaTabla, ConfigTabla } from '../../../src/js/consts/schemas/componentes/schemas.js';
+import { type Cliente, ETAPAS_CRM, type EtapaTotal } from '../../../src/js/consts/schemas/crm/schemas.js';
 
 /** Etiquetas legibles por etapa. */
 export const ETAPA_LABEL: Record<string, string> = { contacto: 'Contacto', propuesta: 'Propuesta', negociacion: 'Negociación', cerrado: 'Cerrado', perdido: 'Perdido' };

@@ -5,7 +5,7 @@
  * `av-tarea-nueva { icolumna }`. No habla con el API: el shell decide.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvTableroProps } from '../../../src/js/consts/schemas/proyectos.schemas.js';
+import type { AvTableroProps } from '../../../src/js/consts/schemas/proyectos/schemas.js';
 import { colorPrioridad, encabezado, estaVencida, etiquetasDe, fechaCorta, ordenarTareas, ordenEnColumna, PRIORIDAD_LABEL } from '../utils/tareas.js';
 
 const AvTablero = crearComponente<AvTableroProps>(import.meta.url, 'av-tablero', { tablero: null, cargando: false, puedeMover: false }, (root, props, host) => {

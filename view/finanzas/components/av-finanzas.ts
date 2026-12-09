@@ -10,7 +10,7 @@
 import { soloPestana } from '../../../src/js/components/av/av-pestanas.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { escucharIntencion } from '../../../src/js/base/intencion.js';
-import { type AvFinanzasProps, type ClienteRef, ClienteRefSchema, ConversionSchema, type Factura, type FacturaDatos, FacturaSchema, ResumenFinanzasSchema, type Tasa, TasaSchema, type Transaccion, type TransaccionDatos, TransaccionSchema } from '../../../src/js/consts/schemas/finanzas.schemas.js';
+import { type AvFinanzasProps, type ClienteRef, ClienteRefSchema, ConversionSchema, type Factura, type FacturaDatos, FacturaSchema, ResumenFinanzasSchema, type Tasa, TasaSchema, type Transaccion, type TransaccionDatos, TransaccionSchema } from '../../../src/js/consts/schemas/finanzas/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { filas, filtrarTexto } from '../../../src/js/core/datos.js';
@@ -23,10 +23,7 @@ import './av-finanzas-hoja.js';
 import '../../../src/js/components/av/av-tabla.js';
 import './av-transaccion-form.js';
 import './av-factura-form.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Detalle<T> = CustomEvent<T>;
-type Entidad = 'transacciones' | 'facturas';
+import type { ConProps, Detalle, Entidad } from './schemas.js';
 
 const PESTANAS = ['general', 'transacciones', 'facturas', 'hoja'] as const;
 

@@ -9,12 +9,11 @@
  * { accion: 'ver', imensaje }` y `av-chat-abrir { icanal, imensaje }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatInfoProps, ElementoInfo } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatInfoProps, ElementoInfo } from '../../consts/schemas/chat/schemas.js';
 import { claveDia, horaCorta, iniciales, rotuloDia } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import { iconoArchivo } from './av-chat-adjunto.js';
-
-type Host = HTMLElement & { __tab?: string };
+import type { HostChatInfo } from './schemas.js';
 
 const AvChatInfo = crearComponente<AvChatInfoProps>(
   import.meta.url,
@@ -24,7 +23,7 @@ const AvChatInfo = crearComponente<AvChatInfoProps>(
     miembros: [], fijado: false, silenciado: false, archivado: false, multimedia: [], archivos: [], enlaces: [], destacados: [], mensaje: null,
   },
   (root, props, hostEl) => {
-    const host = hostEl as Host;
+    const host = hostEl as HostChatInfo;
     if (!props.id) return;
     const t = textos();
     const cerrar = () => emitir(host, 'av-chat-panel-cerrar', { panel: 'info' });

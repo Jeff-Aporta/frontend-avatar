@@ -6,8 +6,8 @@
  */
 import { apiUrl } from '../consts/config.js';
 import { z } from '../base/zod.js';
-import { type Perfil, type PerfilPrueba, PerfilPruebaSchema, PerfilSchema, type Yo, YoSchema } from '../consts/schemas/api.schemas.js';
-import { type ClaveDominio, type ClienteArchivos, type ClienteDominio, type ClienteErrores, type ClienteIdentity, type ClientePermisos, type Controlador, type ControladoresDominio, ZModuloArchivos, ZModuloDominio, ZModuloErrores, ZModuloIdentity, ZModuloPermisos } from '../consts/schemas/controllers.schemas.js';
+import { type Perfil, type PerfilPrueba, PerfilPruebaSchema, PerfilSchema, type Yo, YoSchema } from '../consts/schemas/api/schemas.js';
+import { type ClaveDominio, type ClienteArchivos, type ClienteDominio, type ClienteErrores, type ClienteIdentity, type ClientePermisos, type Controlador, type ControladoresDominio, ZModuloArchivos, ZModuloDominio, ZModuloErrores, ZModuloIdentity, ZModuloPermisos } from '../consts/schemas/controllers/schemas.js';
 import { activar, guardarCuenta, quitarActiva, tokenActivo } from './cuentas.js';
 import { modulo } from './controllers.js';
 import { estado, fijar } from './estado.js';

@@ -2,7 +2,8 @@
  * admin.ts — dominio de la vista `admin` (sin DOM): validación del formulario de usuario, normalización de ids de rol,
  * rol principal por usuario, acciones por rol y valor legible de una acción. Los componentes solo pintan.
  */
-import type { AccionRol, RolUsuario, UsuarioForm } from '../../../src/js/consts/schemas/admin.schemas.js';
+import type { AccionRol, RolUsuario, UsuarioForm } from '../../../src/js/consts/schemas/admin/schemas.js';
+import type { Grupo } from '../../panel/components/schemas.js';
 
 /** Grupo de roles de Avatar (el mismo del API). */
 export const GRUPO = 'AVATAR';

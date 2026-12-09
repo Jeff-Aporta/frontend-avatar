@@ -11,7 +11,8 @@
  */
 import { revisarProps } from './props-registro.js';
 import { rutaComponente } from '../kit-tags.js';
-import type { Atributos, Hijos } from '../consts/schemas/componentes.schemas.js';
+import type { Atributos, Hijos } from '../consts/schemas/componentes/schemas.js';
+import type { HostComponente, ToastEstatico } from './schemas.js';
 
 /* ── CSS ────────────────────────────────────────────────────── */
 
@@ -217,8 +218,8 @@ export function crearComponente<P extends object>(
   moduleUrl: string,
   nombre: string,
   inicial: P,
-  render: (root: ShadowRoot, props: P, host: HTMLElement) => void,
-  parcial?: (root: ShadowRoot, props: P, previos: P, host: HTMLElement) => boolean,
+  render: (root: ShadowRoot, props: P, host: HostComponente<P>) => void,
+  parcial?: (root: ShadowRoot, props: P, previos: P, host: HostComponente<P>) => boolean,
 ): CustomElementConstructor {
   precargarCss(moduleUrl, nombre);
   return class extends HTMLElement {
@@ -254,11 +255,15 @@ export function crearComponente<P extends object>(
   };
 }
 
-type ToastEstatico = { promise?(p: Promise<unknown>, mensajes: object): Promise<unknown> };
+/** El elemento registrado es un toast con `promise` (la API del kit). */
+function esToast(x: unknown): x is ToastEstatico {
+  return typeof x === 'object' && x !== null && 'promise' in x;
+}
 
 /** Un solo toast que acompaña a una promesa: `cargando` mientras corre y `exito` o `error` al terminar, en el mismo aviso. */
 export function avisarPromesa<T>(p: Promise<T>, mensajes: { cargando: string; exito: string; error: string }): Promise<T> {
-  const toast = customElements.get('iswc-toast') as unknown as ToastEstatico | undefined;
+  const elemento = customElements.get('iswc-toast');
+  const toast = esToast(elemento) ? elemento : undefined;
   toast?.promise?.(p, { loading: mensajes.cargando, success: mensajes.exito, error: mensajes.error }).catch(() => {});
   return p;
 }
@@ -273,7 +278,7 @@ export async function avisar(mensaje: string, color: 'brand' | 'success' | 'warn
   const shell = app?.shadowRoot?.querySelector('iswc-app-shell') as (HTMLElement & { toast?(m: string, o?: object): Promise<HTMLElement> | null }) | null;
   if (shell?.toast) return (await shell.toast(mensaje, opciones)) ?? null;
   const t = (app?.shadowRoot?.querySelector('iswc-toast') ?? document.querySelector('iswc-toast')) as (HTMLElement & { create?(m: string, o?: object): Promise<HTMLElement> }) | null;
-  if (t?.create) return await t.create(mensaje, opciones);
+  if (t?.create) return t.create(mensaje, opciones);
   console.info(`[av] ${color}: ${mensaje}`);
   return null;
 }

@@ -2,7 +2,7 @@
  * landing.ts — dominio de la landing pública (sin DOM): el contenido de cada sección, fiel a la web original en React
  * (Hero, Community, Features, Productivity, Pricing, Technology, OpenSoftware). Los componentes solo pintan.
  */
-import type { Caracteristica, Plan, Pilar } from '../../../src/js/consts/schemas/inicio.schemas.js';
+import type { Caracteristica, Plan, Pilar } from '../../../src/js/consts/schemas/inicio/schemas.js';
 
 /** Lema de la portada. */
 export const LEMA = {

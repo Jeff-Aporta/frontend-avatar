@@ -1,3 +1,4 @@
+
 /**
  * config.ts — la URL del API de Avatar (api-avatar en Cloudflare Workers + D1).
  *

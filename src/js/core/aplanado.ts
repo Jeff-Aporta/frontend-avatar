@@ -1,3 +1,6 @@
+import type { Cuantizacion, Aplanado, Empaque, AplanadoJson, ItemBuscable, CorpusAplanadoJson, CorpusAplanado } from './schemas.js';
+import type { M } from '../../../tests/vistas/schemas.js';
+
 /**
  * aplanado.ts — vectores chicos para búsquedas en el navegador (sin DOM ni dependencias). Una transformación lineal
  * guardada en el JSON del corpus se aplica IGUAL al corpus (en el build) y a cada consulta (en el navegador): centrar,
@@ -5,18 +8,10 @@
  * `core/calibracion.ts`. No sabe de emojis: cualquier tabla del front puede hornear su corpus con esto.
  */
 
-export type Cuantizacion = { tipo: 'int8' | 'int16' | 'bits' } | { tipo: 'decimales'; decimales: number };
 /** Transformación lista para usar. `matriz` null: toma las primeras `dims` entradas tal cual. */
-export type Aplanado = { metodo: string; dims: number; media: Float32Array | null; matriz: Float32Array[] | null; cuantizacion: Cuantizacion; escala: number };
 /** Enteros en base64 con su escala: así viajan media, matriz y vectores. */
-export type Empaque = { bits: 8 | 16; escalas: number[]; datos: string };
 /** Forma JSON de `Aplanado`. */
-export type AplanadoJson = Omit<Aplanado, 'media' | 'matriz'> & { media: Empaque | null; matriz: Empaque | null };
 /** Corpus horneado: `clave` son los nombres (pesan más), `texto` el resto de palabras. */
-export type ItemBuscable<M = Record<string, unknown>> = M & { id: string; clave: string; texto: string };
-export type CorpusAplanadoJson<M = Record<string, unknown>> = { modelo: string; aplanado: AplanadoJson; items: ItemBuscable<M>[]; vectores: Empaque | number[][] };
-export type CorpusAplanado<M = Record<string, unknown>> = { modelo: string; aplanado: Aplanado; items: ItemBuscable<M>[]; vectores: Float32Array[] };
-
 const BYTES = { 8: Int8Array, 16: Int16Array } as const;
 const TOPE = { 8: 127, 16: 32767 } as const;
 

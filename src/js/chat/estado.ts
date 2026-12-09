@@ -6,8 +6,9 @@
  * Inmutable: cada evento devuelve objetos nuevos SOLO en lo que cambió (los mensajes intactos conservan su identidad),
  * así los componentes reconcilian por clave sin repintar lo demás.
  */
-import { type Chat, coincide, type EstadoChat, type EventoChat, type InfoLectura, type Lectura, type MensajeChat, type UsuarioChat } from './tipos.js';
+import { type Chat, coincide, type EstadoChat, type EventoChat, type InfoLectura, type Lectura, type MensajeChat, type UsuarioChat } from './schemas.js';
 import { destinatarios, normalizar, ordenCronologico } from './formato.js';
+import type { FiltroChats } from './schemas.js';
 
 export const ESCRIBIENDO_MS = 6000;
 
@@ -246,8 +247,6 @@ export function ordenarChats(chats: Chat[]): Chat[] {
     return a.nombre.localeCompare(b.nombre);
   });
 }
-
-export type FiltroChats = 'todos' | 'noleidos' | 'grupos' | 'directos';
 
 /**
  * Filtros rápidos y búsqueda por nombre del chat o de sus integrantes (W-CHAT-04). Los archivados solo aparecen con

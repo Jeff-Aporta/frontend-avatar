@@ -5,7 +5,7 @@
  * Emite `av-chat-abrir { icanal }` y `av-chat-preferencias { icanal, …preferencia }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatItemProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatItemProps } from '../../consts/schemas/chat/schemas.js';
 import { textos } from '../../chat/textos.js';
 import { ICONO_MARCA } from './marcas.js';
 

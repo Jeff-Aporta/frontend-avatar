@@ -1,3 +1,4 @@
+
 /**
  * paralaje.ts — parallax sutil con el cursor para toda la página (el mismo de la hoja de vida).
  *

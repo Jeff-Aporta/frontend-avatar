@@ -6,11 +6,11 @@
 import { soloPestana } from '../../../src/js/components/av/av-pestanas.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { z } from '../../../src/js/base/zod.js';
-import type { AvAdminProps, Rol, RolUsuario, Usuario, UsuarioForm } from '../../../src/js/consts/schemas/admin.schemas.js';
-import { AccionRolSchema, CatalogoEntradaSchema, RolSchema, RolUsuarioSchema, SesionSchema, UsuarioSchema } from '../../../src/js/consts/schemas/admin.schemas.js';
+import type { AvAdminProps, Rol, RolUsuario, Usuario, UsuarioForm } from '../../../src/js/consts/schemas/admin/schemas.js';
+import { AccionRolSchema, CatalogoEntradaSchema, RolSchema, RolUsuarioSchema, SesionSchema, UsuarioSchema } from '../../../src/js/consts/schemas/admin/schemas.js';
 import { sinPermiso as estadoSinPermiso } from '../../../src/js/consts/estados.js';
 import { auth, cerrarSesion, dominio, mensajeDe, permisos, refrescarPermisos } from '../../../src/js/core/api.js';
-import { type ClienteIdentity, type ClientePermisos, type Controlador } from '../../../src/js/consts/schemas/controllers.schemas.js';
+import { type ClienteIdentity, type ClientePermisos, type Controlador } from '../../../src/js/consts/schemas/controllers/schemas.js';
 import { estado } from '../../../src/js/core/estado.js';
 import { ACCION, puede } from '../../../src/js/core/permisos.js';
 import { ir } from '../../../src/js/core/router.js';
@@ -19,10 +19,7 @@ import './av-usuario-form.js';
 import './av-usuarios.js';
 import './av-roles.js';
 import './av-almacenamiento.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Host = HTMLElement & { props: Partial<AvAdminProps> };
-type Campo = HTMLElement & { value: string };
+import type { ConProps, Host, Campo } from './schemas.js';
 
 const plano = (p: unknown): unknown => (p && typeof p === 'object' && 'toJSON' in p && typeof (p as { toJSON: unknown }).toJSON === 'function' ? (p as { toJSON(): unknown }).toJSON() : p);
 const planos = (lista: unknown): unknown[] => (Array.isArray(lista) ? lista.map(plano) : []);
@@ -88,7 +85,10 @@ const AvAdmin = crearComponente<AvAdminProps>(import.meta.url, 'av-admin', { id:
   };
   const eliminarUsuario = async (e: Event) => {
     const { iusuario } = (e as CustomEvent<{ iusuario: string }>).detail;
-    if (iusuario === estado.yo?.iusuario) return avisar('No puedes eliminar tu propio usuario', 'warning');
+    if (iusuario === estado.yo?.iusuario) {
+      await avisar('No puedes eliminar tu propio usuario', 'warning');
+      return;
+    }
     try {
       const c = ctlAuth('usuarios');
       await c.delete(c.pojo({ iusuario }));
@@ -177,8 +177,14 @@ const AvAdmin = crearComponente<AvAdminProps>(import.meta.url, 'av-admin', { id:
     const actual = q<Campo>('#c-actual')!.value;
     const nueva = q<Campo>('#c-nueva')!.value;
     const repetir = q<Campo>('#c-repetir')!.value;
-    if (nueva.length < 8) return avisar('La nueva contraseña debe tener al menos 8 caracteres', 'warning');
-    if (nueva !== repetir) return avisar('Las contraseñas no coinciden', 'warning');
+    if (nueva.length < 8) {
+      await avisar('La nueva contraseña debe tener al menos 8 caracteres', 'warning');
+      return;
+    }
+    if (nueva !== repetir) {
+      await avisar('Las contraseñas no coinciden', 'warning');
+      return;
+    }
     try {
       await auth()['changePassword']({ actual, nueva });
       for (const id of ['#c-actual', '#c-nueva', '#c-repetir']) q<Campo>(id)!.value = '';

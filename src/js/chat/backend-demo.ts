@@ -15,75 +15,28 @@
  * La búsqueda «por significado» del demo es léxica (raíces + sinónimos): la semántica real (bge-m3 + Vectorize) la
  * resuelve el API (`mensajes/buscar?modo=semantica`). Sin modelos en el navegador.
  */
-import { z } from '../base/zod.js';
-import type { AccionMiembros, ChatBackend, DatosGrupo, FuenteAvisos, OpcionesSubida } from './backend.js';
 import { Sala } from './sala.js';
 import { STUN_CLOUDFLARE } from './backend.js';
 import { normalizar, resumenMensaje, tipoDeMime } from './formato.js';
 import { infoLectura } from './estado.js';
 import { TEXTOS_ES, textos } from './textos.js';
-import {
-  type Adjunto, type Aviso, AvisoSchema, type Borrador, type Chat, ChatSchema, coincide, type EventoChat, type InfoLectura, type MensajeChat, MensajeChatSchema,
-  type ModoEscritura, nuevaClave, type Preferencias, type RegistroLlamada, type ResultadoBusqueda, type SenalLlamada, SenalLlamadaSchema, type UsuarioChat,
-  UsuarioChatSchema,
-} from './tipos.js';
+import { type Adjunto, type Aviso, AvisoSchema, type Borrador, type Chat, ChatSchema, coincide, type EventoChat, type InfoLectura, type MensajeChat, MensajeChatSchema, type ModoEscritura, nuevaClave, type Preferencias, type RegistroLlamada, type ResultadoBusqueda, type SenalLlamada, SenalLlamadaSchema, type UsuarioChat, UsuarioChatSchema } from './schemas.js';
+import type { ChatDemo, MensajeDemo, AvisoDemo, Almacen, OpBackendDemo, Canal, OpcionesDemo, BackendDemo } from './schemas.js';
+import { AlmacenSchema, AvisoDemoSchema, ChatDemoSchema, MensajeDemoSchema, PrefsSchema } from './schemas.js';
+import type { AccionMiembros, ChatBackend, DatosGrupo, FuenteAvisos, OpcionesSubida } from './schemas.js';
+import type { Llamada } from '../components/chat/schemas.js';
 
 /* ── almacén ─────────────────────────────────────────────────── */
 
-const PrefsSchema = z.object({ fijado: z.boolean().default(false), silenciado: z.boolean().default(false), archivado: z.boolean().default(false), marcadoNoLeido: z.boolean().default(false) });
-
 /** Chat compartido (sin preferencias ni conteos: esos son por usuario). */
-const ChatDemoSchema = ChatSchema.omit({ fijado: true, silenciado: true, archivado: true, marcadoNoLeido: true, noLeidos: true, ultimo: true });
-type ChatDemo = z.infer<typeof ChatDemoSchema>;
-
 /** Mensaje compartido: sin `destacado`/`oculto` (son por usuario). */
-const MensajeDemoSchema = MensajeChatSchema.omit({ destacado: true, oculto: true, progreso: true });
-type MensajeDemo = z.infer<typeof MensajeDemoSchema>;
-
 /** Aviso del demo: como los del API, con su destinatario. */
-const AvisoDemoSchema = AvisoSchema.extend({ para: z.string() });
-type AvisoDemo = z.infer<typeof AvisoDemoSchema>;
-
-const AlmacenSchema = z.object({
-  version: z.literal(4),
-  /** Fecha de la semilla (la fija la sala) y última operación de la sala aplicada. */
-  origen: z.number(),
-  seq: z.number(),
-  avisos: z.array(AvisoDemoSchema),
-  usuarios: z.array(UsuarioChatSchema),
-  chats: z.array(ChatDemoSchema),
-  mensajes: z.array(MensajeDemoSchema),
-  prefs: z.record(z.string(), z.record(z.string(), PrefsSchema)),
-  destacados: z.record(z.string(), z.array(z.string())),
-  ocultos: z.record(z.string(), z.array(z.string())),
-  secuencia: z.number(),
-});
-type Almacen = z.infer<typeof AlmacenSchema>;
-
 /** Operaciones que viajan entre pestañas. */
-type Op =
-  | { op: 'mensaje'; m: MensajeDemo; blob?: Blob | null }
-  | { op: 'editar'; chat: string; ref: string; texto: string; editado: string }
-  | { op: 'eliminar'; chat: string; ref: string; paraTodos: boolean; usuario: string }
-  | { op: 'reaccion'; chat: string; ref: string; usuario: string; emoji: string | null }
-  | { op: 'destacar'; chat: string; ref: string; usuario: string; valor: boolean }
-  | { op: 'fijar'; chat: string; ref: string | null }
-  | { op: 'lectura'; campo: 'leido' | 'entregado'; chat: string; usuario: string; hasta: string; cuando: string }
-  | { op: 'chat'; chat: ChatDemo }
-  | { op: 'prefs'; usuario: string; chat: string; p: Preferencias }
-  | { op: 'escribiendo'; chat: string; usuario: string; modo: ModoEscritura | null }
-  | { op: 'presencia'; usuario: string; front: string; enLinea: boolean; ts: string; fijo?: boolean }
-  | { op: 'notif'; n: AvisoDemo }
-  | { op: 'notif.leer'; usuario: string; ids: string[] | null }
-  | { op: 'hola'; front: string }
-  | { op: 'senal'; s: SenalLlamada }
-  | { op: 'reiniciar' };
-
 export const CLAVE_ALMACEN = 'av-chat-demo:almacen';
 export const CANAL_DEMO = 'av-chat-demo';
 /** Lo que la sala guarda y lo que solo reenvía. */
-const OPS_SALA = new Set<Op['op']>(['mensaje', 'editar', 'eliminar', 'reaccion', 'destacar', 'fijar', 'lectura', 'chat', 'prefs', 'notif', 'notif.leer']);
-const OPS_EFIMERAS = new Set<Op['op']>(['escribiendo', 'senal']);
+const OPS_SALA = new Set<OpBackendDemo['op']>(['mensaje', 'editar', 'eliminar', 'reaccion', 'destacar', 'fijar', 'lectura', 'chat', 'prefs', 'notif', 'notif.leer']);
+const OPS_EFIMERAS = new Set<OpBackendDemo['op']>(['escribiendo', 'senal']);
 /** Un adjunto más pesado no cabe en un evento de la sala: viaja solo entre pestañas del mismo navegador. */
 const MAX_ADJUNTO_SALA = 40 * 1024;
 const TOPE_AVISOS = 300;
@@ -239,25 +192,6 @@ function respuestaBot(texto: string): string {
 
 /* ── backend ─────────────────────────────────────────────────── */
 
-type Canal = { postMessage(d: unknown): void; close(): void; onmessage: ((ev: { data: unknown }) => void) | null };
-
-export type OpcionesDemo = {
-  yo: string;
-  /** Nombre del BroadcastChannel (pruebas: uno por caso). */
-  canal?: string;
-  almacen?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null;
-  crearCanal?: (nombre: string) => Canal | null;
-  /** Bot y presencia periódica (en pruebas se apagan). */
-  vivo?: boolean;
-  /** Raíz `ws(s)://` del API para usar la sala pública; sin ella, solo el mismo navegador. */
-  sala?: string;
-  /** Socket propio (pruebas). */
-  crearSocket?: ConstructorParameters<typeof Sala>[0]['crearSocket'];
-  ahora?: () => number;
-};
-
-export type BackendDemo = ChatBackend & { reiniciar(): void; personas(): UsuarioChat[]; enLinea(): string[]; simular(tipo: 'tarea' | 'correo' | 'solicitud', para: string): void };
-
 function almacenLocal(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null {
   try {
     return typeof localStorage === 'undefined' ? null : localStorage;
@@ -268,10 +202,17 @@ function almacenLocal(): Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | n
 
 function canalPorDefecto(nombre: string): Canal | null {
   try {
-    return typeof BroadcastChannel === 'undefined' ? null : (new BroadcastChannel(nombre) as unknown as Canal);
+    if (typeof BroadcastChannel === 'undefined') return null;
+    const canal = new BroadcastChannel(nombre);
+    return esCanal(canal) ? canal : null;
   } catch {
     return null;
   }
+}
+
+/** El `BroadcastChannel` cumple el contrato `Canal` del chat (postMessage, close, onmessage). */
+function esCanal(x: unknown): x is Canal {
+  return typeof x === 'object' && x !== null && 'postMessage' in x && 'close' in x && 'onmessage' in x;
 }
 
 /** Crea el backend de demostración para `yo`. */
@@ -315,9 +256,9 @@ export function crearBackendDemo(o: OpcionesDemo): BackendDemo {
   let A = cargar();
 
   /** Operaciones que la sala aún no confirmó: sobreviven a recargar y se reenvían al volver. */
-  const leerPendientes = (): { oid: string; op: Op }[] => {
+  const leerPendientes = (): { oid: string; op: OpBackendDemo }[] => {
     try {
-      return JSON.parse(persistencia?.getItem(clavePendientes) ?? '[]') as { oid: string; op: Op }[];
+      return JSON.parse(persistencia?.getItem(clavePendientes) ?? '[]') as { oid: string; op: OpBackendDemo }[];
     } catch {
       return [];
     }
@@ -353,14 +294,14 @@ export function crearBackendDemo(o: OpcionesDemo): BackendDemo {
     for (const fn of oyentes) fn(e);
   };
   /** Copia para la sala: sin Blob y sin adjuntos que no caben en un evento. */
-  const paraSala = (op: Op): Op => {
+  const paraSala = (op: OpBackendDemo): OpBackendDemo => {
     if (op.op !== 'mensaje') return op;
     const { blob: _blob, ...resto } = op;
     const url = op.m.adjunto?.url ?? '';
     if (url.startsWith('blob:') || url.length > MAX_ADJUNTO_SALA) return { ...resto, m: { ...op.m, adjunto: { ...op.m.adjunto!, url: '' } } };
     return resto;
   };
-  const difundir = (op: Op) => {
+  const difundir = (op: OpBackendDemo) => {
     const oid = nuevaClave('o');
     if (vistos.size > 5000) vistos.clear();
     vistos.add(oid);
@@ -407,7 +348,7 @@ export function crearBackendDemo(o: OpcionesDemo): BackendDemo {
   };
 
   /** Aplica una operación al almacén y emite lo que corresponde al usuario de esta pestaña. */
-  const aplicar = (op: Op) => {
+  const aplicar = (op: OpBackendDemo) => {
     switch (op.op) {
       case 'mensaje': {
         const c = chatDemo(op.m.chat);
@@ -566,14 +507,14 @@ export function crearBackendDemo(o: OpcionesDemo): BackendDemo {
   };
 
   /** Aplica aquí y en las demás pestañas. */
-  const operar = (op: Op) => {
+  const operar = (op: OpBackendDemo) => {
     aplicar(op);
     difundir(op);
   };
 
   /** Operación que viene de fuera (otra pestaña o la sala): se valida y se aplica una sola vez. */
   const aplicarRemota = (datos: unknown, oid: string | undefined) => {
-    const op = datos as Op;
+    const op = datos as OpBackendDemo;
     if (!op || typeof op !== 'object' || typeof (op as { op?: unknown }).op !== 'string') return;
     if (oid) {
       if (vistos.has(oid)) return;
@@ -622,7 +563,7 @@ export function crearBackendDemo(o: OpcionesDemo): BackendDemo {
         for (const c of (d['conectados'] ?? []) as { usuario: string; front: string }[]) aplicar({ op: 'presencia', usuario: c.usuario, front: c.front, enLinea: true, ts: iso(), fijo: true });
         return;
       case 'demo.lote':
-        for (const fila of (d['ops'] ?? []) as { seq: number; oid: string; op: Op }[]) {
+        for (const fila of (d['ops'] ?? []) as { seq: number; oid: string; op: OpBackendDemo }[]) {
           A.seq = Math.max(A.seq, fila.seq);
           aplicarRemota(fila.op, fila.oid);
         }

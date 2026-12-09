@@ -4,17 +4,16 @@
  * la pestaña «Entrar como…» de `/acceso/`. Con `modo: 'select'` es un select con «Entrar»: el dropdown de la barra y el diálogo del pie.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvPerfilesListaProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvPerfilesListaProps } from '../../consts/schemas/componentes/schemas.js';
 import { mensajeDe, perfilesPrueba } from '../../core/api.js';
-
-type Host = HTMLElement & { props: Partial<AvPerfilesListaProps> };
+import type { HostPerfilesLista } from './schemas.js';
 
 const AvPerfilesLista = crearComponente<AvPerfilesListaProps>(
   import.meta.url,
   'av-perfiles-lista',
   { perfiles: [], activo: '', ocupado: '', error: '', modo: 'lista' },
   (root, props, host) => {
-    const h = host as Host;
+    const h = host as HostPerfilesLista;
     const usar = (usuario: string) => {
       h.props = { ocupado: usuario };
       emitir(host, 'av-perfil-usar', { usuario });

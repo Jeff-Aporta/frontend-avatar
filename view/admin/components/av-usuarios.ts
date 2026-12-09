@@ -4,11 +4,9 @@
  * `av-usuario-editar { iusuario }`, `av-usuario-eliminar { iusuario }` y `av-usuario-rol { iusuario, irol }` (irol '' = quitar).
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvUsuariosProps } from '../../../src/js/consts/schemas/admin.schemas.js';
+import type { AvUsuariosProps } from '../../../src/js/consts/schemas/admin/schemas.js';
 import { etiquetaRol, rolPrincipal } from '../utils/admin.js';
-
-type Grid = HTMLElement & { columns: unknown[]; rows: Record<string, unknown>[] };
-type Campo = HTMLElement & { value: string };
+import type { Grid, CampoUsuarios } from './schemas.js';
 
 const AvUsuarios = crearComponente<AvUsuariosProps>(import.meta.url, 'av-usuarios', { items: [], roles: [], asignaciones: [], cargando: false }, (root, props, host) => {
   let elegido: string | null = null;
@@ -17,7 +15,7 @@ const AvUsuarios = crearComponente<AvUsuariosProps>(import.meta.url, 'av-usuario
     barra.hidden = !elegido;
     if (!elegido) return;
     (root.querySelector('#sel-nombre') as HTMLElement).textContent = elegido;
-    (root.querySelector('#sel-rol') as Campo).value = rolPrincipal(elegido, props.asignaciones) ?? '';
+    (root.querySelector('#sel-rol') as CampoUsuarios).value = rolPrincipal(elegido, props.asignaciones) ?? '';
   };
   const seleccionar = (e: Event) => {
     const fila = (e as CustomEvent<{ row?: Record<string, unknown>; id?: unknown }>).detail;
@@ -33,7 +31,7 @@ const AvUsuarios = crearComponente<AvUsuariosProps>(import.meta.url, 'av-usuario
       </div>
       <div id="seleccion" class="seleccion" part="seleccion" hidden>
         <strong id="sel-nombre"></strong>
-        <iswc-select id="sel-rol" label="Rol principal" placeholder="Rol base (Usuario)" clearable oniswc-change=${(e: Event) => elegido && emitir(host, 'av-usuario-rol', { iusuario: elegido, irol: (e.target as Campo).value ?? '' })}>
+        <iswc-select id="sel-rol" label="Rol principal" placeholder="Rol base (Usuario)" clearable oniswc-change=${(e: Event) => elegido && emitir(host, 'av-usuario-rol', { iusuario: elegido, irol: (e.target as CampoUsuarios).value ?? '' })}>
           ${props.roles.filter((r) => r.irol !== 'USR').map((r) => html`<iswc-option value=${r.irol}>${etiquetaRol(r.irol)}</iswc-option>`)}
         </iswc-select>
         <iswc-button variant="outlined compact" color="neutral" oniswc-click=${() => elegido && emitir(host, 'av-usuario-editar', { iusuario: elegido })}><iswc-icon slot="start" icon="mdi:pencil-outline"></iswc-icon>Editar</iswc-button>

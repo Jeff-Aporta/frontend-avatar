@@ -6,6 +6,7 @@
 //   W-NOTI-05  sin respuesta al latido, reconecta               W-NOTI-06  demo entre navegadores: mensaje, reacción, aviso
 //   W-NOTI-07  demo tras recargar: repone lo que faltó          W-NOTI-08  sin conexión queda pendiente y sale al volver
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import type { Socket } from './schemas.js';
 
 const A = await import('../../dist/cdn/js/notificaciones/avisos.min.mjs');
 const E = await import('../../dist/cdn/js/chat/estado.min.mjs');
@@ -18,8 +19,6 @@ const navegador = () => {
   const d = new Map<string, string>();
   return { getItem: (k: string) => d.get(k) ?? null, setItem: (k: string, v: string) => void d.set(k, v), removeItem: (k: string) => void d.delete(k) };
 };
-
-type Socket = { readyState: number; send(d: string): void; close(): void; onopen: ((e: unknown) => void) | null; onclose: ((e: unknown) => void) | null; onerror: ((e: unknown) => void) | null; onmessage: ((e: { data: unknown }) => void) | null };
 
 /** Sala del demo en memoria: el mismo protocolo que `SalaRT`. */
 function salaFalsa() {

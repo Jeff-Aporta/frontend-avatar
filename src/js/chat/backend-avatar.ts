@@ -12,15 +12,14 @@
 import { z } from '../base/zod.js';
 import { archivos, controller, dominio } from '../core/api.js';
 import { estado } from '../core/estado.js';
-import type { AccionMiembros, ChatBackend, DatosGrupo, FuenteAvisos, OpcionesSubida } from './backend.js';
 import { STUN_CLOUDFLARE } from './backend.js';
 import { Sala } from './sala.js';
-import {
-  type Adjunto, type Aviso, type Borrador, type Chat, type EventoChat, type InfoLectura, type Lectura, type MensajeChat, type ModoEscritura, nuevaClave,
-  type Preferencias, type RegistroLlamada, type ResultadoBusqueda, type SenalLlamada, SenalLlamadaSchema, type UsuarioChat,
-} from './tipos.js';
-import { TemaChatSchema } from './tipos.js';
+import { type Adjunto, type Aviso, type Borrador, type Chat, type EventoChat, type InfoLectura, type Lectura, type MensajeChat, type ModoEscritura, nuevaClave, type Preferencias, type RegistroLlamada, type ResultadoBusqueda, type SenalLlamada, SenalLlamadaSchema, type UsuarioChat } from './schemas.js';
+import { TemaChatSchema } from './schemas.js';
 import { fijarLimiteMb } from './formato.js';
+import type { MensajeApiT, Op, Plugin, OpcionesAvatar } from './schemas.js';
+import type { AccionMiembros, ChatBackend, DatosGrupo, FuenteAvisos, OpcionesSubida } from './schemas.js';
+import type { Grupo } from '../components/av/schemas.js';
 
 /* ── forma de lo que devuelve el API ─────────────────────────── */
 
@@ -73,8 +72,6 @@ export const MensajeApi = z.object({
   destacado: z.boolean().nullable().optional(),
   creado: fecha,
 }).passthrough();
-type MensajeApiT = z.infer<typeof MensajeApi>;
-
 const LecturasApi = z.object({ icanal: n, participantes: z.array(z.object({ iusuario: z.string(), nombre: z.string().nullable().optional(), rol: z.string().nullable().optional(), ultimo_leido: fecha, ultimo_entregado: fecha, conectado: fecha })) });
 const IntegrantesApi = z.object({ icanal: n, integrantes: z.array(z.object({ iusuario: z.string(), nombre: z.string().nullable().optional(), rol: z.string() })) });
 const HistorialApi = z.object({ icanal: n, mensajes: z.array(MensajeApi), hay_mas: z.boolean(), mensaje_fijado: z.union([z.number(), z.string()]).nullable().optional() });
@@ -107,7 +104,7 @@ export function mensajeDe(m: MensajeApiT): MensajeChat {
     meta['perdida'] = meta['estado'] === 'perdida' || meta['estado'] === 'rechazada';
   }
   if (m.cita) meta['cita'] = m.cita;
-  const onda = Array.isArray(meta['onda']) ? (meta['onda'] as unknown[]).filter((x): x is number => typeof x === 'number') : [];
+  const onda = Array.isArray(meta['onda']) ? meta['onda'].filter((x): x is number => typeof x === 'number') : [];
   const adjunto = m.archivo ? { ...adjuntoDe(m.archivo), onda } : null;
   return {
     clave: m.clave_cliente || `m${m.imensaje}`, id: m.imensaje, chat: m.icanal, autor: m.iusuario, tipo: m.tipo, texto: m.contenido ?? '', ts: m.creado ?? new Date().toISOString(),
@@ -150,11 +147,6 @@ export function avisoDe(a: z.infer<typeof AvisoApi>): Aviso {
 }
 
 /* ── backend ─────────────────────────────────────────────────── */
-
-type Op = (...args: unknown[]) => Promise<unknown>;
-type Plugin = Record<string, unknown>;
-
-export type OpcionesAvatar = { iempresa: number; plugin?: Plugin; crearSocket?: ConstructorParameters<typeof Sala>[0]['crearSocket'] };
 
 /** Las ops del módulo del dominio, por nombre: el chat las llama por su nombre. */
 function opsDelDominio(): Plugin {
@@ -247,8 +239,8 @@ export function crearBackendAvatar(o: OpcionesAvatar): ChatBackend {
     // personas de la empresa (para «Nuevo chat»): miembros con su usuario
     try {
       const filas = await controller('avatar.miembro').query({ where: { iempresa: o.iempresa }, pageSize: 200, include: { usuario: true } });
-      for (const f of filas as unknown[]) {
-        const crudo = typeof (f as { toJSON?: () => unknown }).toJSON === 'function' ? (f as { toJSON: () => unknown }).toJSON() : f;
+      for (const f of filas) {
+        const crudo = f && typeof f === 'object' && 'toJSON' in f && typeof f.toJSON === 'function' ? f.toJSON() : f;
         const p = MiembroEmpresaApi.safeParse(crudo);
         if (p.success) conocer(p.data.iusuario, p.data.usuario?.nombre, p.data.cargo ?? p.data.rol ?? '');
       }
@@ -298,12 +290,12 @@ export function crearBackendAvatar(o: OpcionesAvatar): ChatBackend {
         return;
       }
       case 'notificacion.leida': {
-        const ids = Array.isArray(d['ids']) ? (d['ids'] as unknown[]).map(String) : null;
+        const ids = Array.isArray(d['ids']) ? d['ids'].map(String) : null;
         for (const fn of oyentesLeidas) fn(ids);
         return;
       }
       case 'sala.estado': {
-        const conectados = Array.isArray(d['conectados']) ? (d['conectados'] as unknown[]).map(String) : [];
+        const conectados = Array.isArray(d['conectados']) ? d['conectados'].map(String) : [];
         const vistos = (d['vistos'] ?? {}) as Record<string, string>;
         for (const u of new Set([...conectados, ...Object.keys(vistos)])) {
           const c = conocidos.get(u);
@@ -421,7 +413,7 @@ export function crearBackendAvatar(o: OpcionesAvatar): ChatBackend {
         conectada = true;
         sala.conectar();
       }
-      return await iniciar();
+      return iniciar();
     },
     suscribir(fn) {
       oyentes.add(fn);

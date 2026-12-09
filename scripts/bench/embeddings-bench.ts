@@ -10,13 +10,17 @@
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { aplanar, type Cuantizacion, desempacarAplanado, empacarAplanado, empacarVectores } from '../../src/js/core/aplanado.ts';
-import { type AjusteOrden, CALIBRACION } from '../../src/js/core/calibracion.ts';
+import { aplanar, desempacarAplanado, empacarAplanado, empacarVectores } from '../../src/js/core/aplanado.ts';
+import { CALIBRACION } from '../../src/js/core/calibracion.ts';
 import { combinar, coseno, esExacta, indiceDe, lexicoTolerante, normalizar, palabrasConsulta } from '../../src/js/core/semantica.ts';
-import { ajustar, type Muestras, type Receta } from '../build/aplanado-ajuste.ts';
+import { ajustar } from '../build/aplanado-ajuste.ts';
 import { frasesDe, nombreDe, palabrasDe as palabrasEmoji, textoActual, vectorDeFrases } from '../build/corpus-emojis.ts';
-import { cargarConsultas, cargarEmojis, type Consulta, ROOT, Vectores } from './datos.ts';
-import { acuerdo, medir, type Metricas, promedio } from './metricas.ts';
+import { cargarConsultas, cargarEmojis, ROOT, Vectores } from './datos.ts';
+import { acuerdo, medir, promedio } from './metricas.ts';
+import type { Punto, Medida } from './schemas.js';
+import type { AjusteOrden, Cuantizacion } from '../../src/js/core/schemas.js';
+import type { Muestras, Receta } from '../build/schemas.js';
+import type { Consulta, Metricas } from './schemas.js';
 
 const pedidas = Deno.args.find((a) => a.startsWith('--fases='))?.slice(8).split(',') ?? ['2', '3', '4', '4b', '5'];
 const fase = (f: string): boolean => pedidas.includes(f);
@@ -142,13 +146,10 @@ if (fase('2')) {
 
 // ---- fases 3 y 4: método, dims, cuantización ------------------------------------------------------------------------
 const sinteticas = frases.flat();
-const muestras: Muestras = { base: centroides, clases: frases };
+export const muestras: Muestras = { base: centroides, clases: frases };
 const conSinteticas: Muestras = { base: centroides, extra: sinteticas, clases: frases };
 const contenido = { items: items.map((i) => ({ id: i.id, clave: i.clave, texto: i.texto })) };
 const SIN_CUANTIZAR: Cuantizacion = { tipo: 'decimales', decimales: 12 };
-
-type Punto = { nombre: string; receta: Receta; muestras: Muestras; bitsMatriz: 8 | 16; sinMatriz?: boolean };
-type Medida = { nombre: string; m: Metricas; mOrden: Metricas; acuerdo: number; bytes: number; gzip: number; bytesMatriz: number; msAjuste: number; msConsulta: number };
 
 function medirPunto(p: Punto, cs: Consulta[], orden: AjusteOrden): Medida {
   const t0 = performance.now();

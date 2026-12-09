@@ -2,10 +2,9 @@
  * <av-perfiles-tabla> — diálogo «Perfiles de prueba» del pie: `<av-perfiles-lista>` en modo select. Su PIN es público a propósito hasta tener MVP. Emite `av-perfiles-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvPerfilesTablaProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvPerfilesTablaProps } from '../../consts/schemas/componentes/schemas.js';
 import './av-perfiles-lista.js';
-
-type Dialogo = HTMLElement & { open: boolean };
+import type { DialogoPerfilesTabla } from './schemas.js';
 
 const AvPerfilesTabla = crearComponente<AvPerfilesTablaProps>(
   import.meta.url,
@@ -23,7 +22,7 @@ const AvPerfilesTabla = crearComponente<AvPerfilesTablaProps>(
   },
   (root, props) => {
     if (props.abierto) return false;
-    (root.querySelector('#dialogo') as Dialogo).open = false;
+    (root.querySelector('#dialogo') as DialogoPerfilesTabla).open = false;
     return true;
   },
 );

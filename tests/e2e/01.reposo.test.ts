@@ -25,7 +25,7 @@ export default definirPruebas([
       // se espera: los modulos son imports dinamicos (la red tarda) y la app ya esta lista antes.
       let cargados: string[] = [];
       for (let i = 0; i < 40; i++) {
-        cargados = await s.page.evaluate(() => (globalThis as { __avatarModulos?: string[] }).__avatarModulos ?? []);
+        cargados = await s.page.evaluate(() => (globalThis as { __avatarModulos?: string[] }).__avatarModulos ?? [], undefined);
         if (cargados.includes('dominio')) break;
         await new Promise((r) => setTimeout(r, 250));
       }
@@ -36,7 +36,7 @@ export default definirPruebas([
         if (!r.ok) return [];
         const m = await r.json();
         return m.modulos.map((x: { nombre: string }) => x.nombre);
-      });
+      }, undefined);
       expect('el API publica los modulos', publicados.includes('dominio'), JSON.stringify(publicados));
     },
   },

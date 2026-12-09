@@ -3,7 +3,7 @@
  * clic en la activa la desactiva (`etapa: null`).
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvEmbudoProps } from '../../../src/js/consts/schemas/crm.schemas.js';
+import type { AvEmbudoProps } from '../../../src/js/consts/schemas/crm/schemas.js';
 import { colorEtapa, moneda } from '../utils/crm.js';
 
 const AvEmbudo = crearComponente<AvEmbudoProps>(import.meta.url, 'av-embudo', { etapas: [], activa: null }, (root, props, host) => {

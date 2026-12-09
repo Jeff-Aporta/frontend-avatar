@@ -2,7 +2,7 @@
  * estados.ts — presets de `<iswc-empty-state>` que comparten las vistas: sin empresa y sin permiso. Un texto propio de la
  * vista se pasa como argumento; icono y título viven solo aquí. Los vacíos propios de cada dato siguen en su vista.
  */
-import type { EstadoVacio } from './schemas/componentes.schemas.js';
+import type { EstadoVacio } from './schemas/componentes/schemas.js';
 
 /** Hay empresas, pero ninguna activa. `que` completa «Elige una empresa en la barra para ver …». */
 export const sinEmpresa = (que: string): EstadoVacio => ({ icono: 'mdi:domain', titulo: 'Sin empresa activa', texto: `Elige una empresa en la barra para ver ${que}.` });

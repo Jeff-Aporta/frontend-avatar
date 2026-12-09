@@ -3,12 +3,9 @@
  * Valida con `validarUsuario` y emite `av-usuario-guardar { datos }`; cerrar emite `av-usuario-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvUsuarioFormProps, UsuarioForm } from '../../../src/js/consts/schemas/admin.schemas.js';
+import type { AvUsuarioFormProps, UsuarioForm } from '../../../src/js/consts/schemas/admin/schemas.js';
 import { validarUsuario } from '../utils/admin.js';
-
-type Campo = HTMLElement & { value: string };
-type Interruptor = HTMLElement & { checked: boolean };
-type Dialogo = HTMLElement & { open: boolean };
+import type { CampoUsuarioForm, Interruptor, Dialogo } from './schemas.js';
 
 const AvUsuarioForm = crearComponente<AvUsuarioFormProps>(
   import.meta.url,
@@ -18,10 +15,10 @@ const AvUsuarioForm = crearComponente<AvUsuarioFormProps>(
     const guardar = () => {
       const datos: UsuarioForm = {
         nuevo: props.datos.nuevo,
-        iusuario: props.datos.nuevo ? (root.querySelector('#iusuario') as Campo).value : props.datos.iusuario,
-        nombre: (root.querySelector('#nombre') as Campo).value,
-        email: (root.querySelector('#email') as Campo).value,
-        password: (root.querySelector('#password') as Campo).value,
+        iusuario: props.datos.nuevo ? (root.querySelector('#iusuario') as CampoUsuarioForm).value : props.datos.iusuario,
+        nombre: (root.querySelector('#nombre') as CampoUsuarioForm).value,
+        email: (root.querySelector('#email') as CampoUsuarioForm).value,
+        password: (root.querySelector('#password') as CampoUsuarioForm).value,
         bactivo: (root.querySelector('#bactivo') as Interruptor).checked,
       };
       const errores = validarUsuario(datos);

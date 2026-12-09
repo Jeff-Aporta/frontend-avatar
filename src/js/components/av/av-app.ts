@@ -13,15 +13,15 @@
  * pide al navegar (`cargarVista`), se precargan en reposo las probables y, mientras se define, se ve un esqueleto.
  */
 import { avisar, crearComponente, define, html } from '../../base/componente.js';
-import type { AvAppProps, Ruta } from '../../consts/schemas/componentes.schemas.js';
+import type { AvAppProps, Ruta } from '../../consts/schemas/componentes/schemas.js';
 import { cargarPerfil, cerrarSesion, conectar, iniciarSesion, mensajeDe } from '../../core/api.js';
 import { conectarBuscador } from '../../core/buscador.js';
 import { alCambiar, empresaActiva, estado, fijar, haySesion } from '../../core/estado.js';
 import { ACCION, puede, rolDe } from '../../core/permisos.js';
 import { actualizarMetas, activarSpa, destinoTrasAcceso, escuchar, ir, precargar, recordarDestino, reemplazar, resolver, rutaActual, VISTA_SESION, VISTAS_PRIVADAS } from '../../core/router.js';
-import { MODULOS, type Modulo } from '../../consts/comandos.js';
+import { MODULOS } from '../../consts/comandos.js';
 import { columnasPie } from '../../consts/paginas.js';
-import { PAGINAS } from '../../consts/paginas.js';
+
 import { VIEW_TAGS } from '../../kit-tags.js';
 import './av-boton-enlace.js';
 import './av-campana.js';
@@ -33,11 +33,8 @@ import './av-pestanas.js';
 import './av-perfil-selector.js';
 import './av-perfiles-lista.js';
 import './av-perfiles-tabla.js';
-
-type SesionEl = HTMLElement & { logged: boolean; loading: boolean; error: string; reset(): void };
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Loader = { load(...tags: string[]): Promise<unknown> };
-type ConIdle = { requestIdleCallback?(fn: () => void, o?: { timeout: number }): number };
+import type { SesionEl, ConProps, Loader, ConIdle } from './schemas.js';
+import type { Modulo } from '../../consts/schemas.js';
 
 /** Celular para `iswc-doc-layout`: en este ancho el lateral vive en su cajón. */
 const MOVIL = '(max-width: 47.5em)';
@@ -234,7 +231,7 @@ const AvApp = crearComponente<AvAppProps>(
   'av-app',
   { vista: 'inicio', id: null, listo: false, version: 0 },
   (root, props, host) => {
-    const h = host as unknown as ConProps;
+    const h = host;
     if (!props.listo) {
       root.append(html`<div class="arranque" part="arranque"><iswc-spinner></iswc-spinner><span>Cargando Avatar…</span></div>`);
       void (async () => {

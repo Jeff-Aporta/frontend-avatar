@@ -3,14 +3,11 @@
  * por significado y cuadrícula navegable con flechas. Emite `av-chat-emoji { emoji, destino }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatEmojisProps } from '../../consts/schemas/chat.schemas.js';
-import { cargarCatalogoEmojis, CATEGORIAS_EMOJI, type Emoji, ordenarEmojis, ordenarEmojisPorSentido, ordenarEmojisTolerante, recientes, usarEmoji } from '../../chat/emojis.js';
+import type { AvChatEmojisProps } from '../../consts/schemas/chat/schemas.js';
+import { cargarCatalogoEmojis, CATEGORIAS_EMOJI, ordenarEmojis, ordenarEmojisPorSentido, ordenarEmojisTolerante, recientes, usarEmoji } from '../../chat/emojis.js';
 import { textos } from '../../chat/textos.js';
-
-type Campo = HTMLElement & { value: string; focus(): void };
-type Signo = { e: string; k: string };
-type Pendiente = { grupo: HTMLElement; signos: Signo[] };
-type Host = HTMLElement & { enfocar?: () => void };
+import type { CampoChatEmojis, Signo, PendienteChatEmojis, HostChatEmojis } from './schemas.js';
+import type { Emoji } from '../../chat/schemas.js';
 
 const COLUMNAS = 10;
 const ESPERA_MS = 250;
@@ -49,7 +46,7 @@ const AvChatEmojis = crearComponente<AvChatEmojisProps>(import.meta.url, 'av-cha
   const secciones = root.querySelector('.secciones') as HTMLElement;
   const visibles = () => [...(resultados.hidden ? secciones : resultados).querySelectorAll<HTMLElement>('.emoji')];
   const grupos = [...secciones.querySelectorAll<HTMLElement>('.grupo')];
-  const pendientes: Pendiente[] = rec.length ? [{ grupo: grupos[0]!, signos: rec }] : [];
+  const pendientes: PendienteChatEmojis[] = rec.length ? [{ grupo: grupos[0]!, signos: rec }] : [];
   const gruposCategoria = grupos.slice(rec.length ? 1 : 0);
   const itinerante = () => {
     const lista = visibles();
@@ -73,7 +70,9 @@ const AvChatEmojis = crearComponente<AvChatEmojisProps>(import.meta.url, 'av-cha
     // Con tiempo ocioso de sobra se meten varios tramos chicos en la misma vuelta; cada tramo es corto, así nunca se bloquea.
     const siguiente = (ocio?: IdleDeadline) => {
       programado = false;
-      do llenar(TRAMO_FONDO); while (ocio && !ocio.didTimeout && ocio.timeRemaining() > 4 && pendientes.length);
+      do {
+        llenar(TRAMO_FONDO);
+      } while (ocio && !ocio.didTimeout && ocio.timeRemaining() > 4 && pendientes.length);
       seguir();
     };
     if (typeof requestIdleCallback === 'function') requestIdleCallback(siguiente, { timeout: 120 });
@@ -118,7 +117,7 @@ const AvChatEmojis = crearComponente<AvChatEmojisProps>(import.meta.url, 'av-cha
     });
     vigia.observe(rejilla);
   } else empezar();
-  (host as Host).enfocar = () => {
+  (host as HostChatEmojis).enfocar = () => {
     empezar();
     visibles().find((b) => b.tabIndex === 0)?.focus();
   };
@@ -144,8 +143,8 @@ const AvChatEmojis = crearComponente<AvChatEmojisProps>(import.meta.url, 'av-cha
     d.tabIndex = 0;
     d.focus();
   });
-  const buscar = root.querySelector('.buscar') as Campo;
-  let busqueda: Pendiente | null = null;
+  const buscar = root.querySelector('.buscar') as CampoChatEmojis;
+  let busqueda: PendienteChatEmojis | null = null;
   const soltarBusqueda = () => {
     const i = busqueda ? pendientes.indexOf(busqueda) : -1;
     if (i >= 0) pendientes.splice(i, 1);

@@ -8,7 +8,9 @@
     ],
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "noImplicitOverride": true
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
   },
   "iswc": {
     "host": "https://jeff-aporta.github.io/frontend-avatar/"
@@ -43,6 +45,7 @@
     "dev": "deno run -A src/utils/build.ts --watch",
     "serve": "deno run -A scripts/build/servir.ts",
     "check": "deno run -A scripts/gate/check.mjs",
+    "tipado": "deno run -A scripts/gate/detectar-tipado.mjs",
     "controllers:pin": "deno run -A scripts/gate/controllers-pin.mjs",
     "controllers:check": "deno run -A scripts/gate/detectar-vendor.mjs",
     "pin": "deno run -A src/vendor/iswc-base/tools/pin-update.mjs --repo=Jeff-Aporta/is-webcomponents --raices=index.html,assets/dl.js,src,view,deno.json",

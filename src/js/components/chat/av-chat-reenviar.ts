@@ -3,12 +3,10 @@
  * Emite `av-chat-reenviar { imensaje, chats }` y `av-chat-panel-cerrar { panel: 'reenviar' }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatReenviarProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatReenviarProps } from '../../consts/schemas/chat/schemas.js';
 import { normalizar } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
-
-type Dialogo = HTMLElement & { open: boolean };
-type Campo = HTMLElement & { value: string; focus(): void };
+import type { DialogoChatReenviar, CampoChatReenviar } from './schemas.js';
 
 function montar(root: ShadowRoot, inicial: AvChatReenviarProps, host: HTMLElement) {
   const t = textos();
@@ -24,8 +22,8 @@ function montar(root: ShadowRoot, inicial: AvChatReenviarProps, host: HTMLElemen
       <iswc-button variant="compact" slot="footer" class="enviar" color="brand" disabled><iswc-icon slot="start" icon="mdi:share"></iswc-icon>${t.reenviar}</iswc-button>
     </iswc-dialog>
   `);
-  const dialogo = root.querySelector('.dialogo') as Dialogo;
-  const q = root.querySelector('.q') as Campo;
+  const dialogo = root.querySelector('.dialogo') as DialogoChatReenviar;
+  const q = root.querySelector('.q') as CampoChatReenviar;
   const lista = root.querySelector('.chats') as HTMLElement;
   const enviar = root.querySelector('.enviar') as HTMLElement;
   const cuenta = root.querySelector('.cuenta') as HTMLElement;

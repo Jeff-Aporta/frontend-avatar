@@ -1,3 +1,5 @@
+import type { Entrada } from './schemas.js';
+
 /**
  * bitacora.ts — últimos errores del navegador en esta página, para adjuntarlos a un reporte: `error`, promesas rechazadas y
  * `console.error`/`console.warn`. Se instala al arrancar y no toca lo que ya hacen esos canales. Sin tokens: se limpian al leer.
@@ -6,11 +8,9 @@ const MAXIMO = 50;
 const LARGO = 800;
 const JWT = /eyJ[\w-]+\.[\w-]+\.[\w-]+/g;
 
-export type Entrada = { nivel: 'error' | 'warn' | 'rechazo'; texto: string; ts: string };
-
 const entradas: Entrada[] = [];
 
-const texto = (v: unknown): string => {
+export const texto = (v: unknown): string => {
   if (v instanceof Error) return `${v.name}: ${v.message}${v.stack ? `\n${v.stack}` : ''}`;
   if (typeof v === 'string') return v;
   try {

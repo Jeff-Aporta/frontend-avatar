@@ -9,6 +9,7 @@
 import { readFileSync, statSync } from 'node:fs';
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 import { medir, promedio } from '../../scripts/bench/metricas.ts';
+import type { Marcada } from './schemas.js';
 
 /** Bajo esto la prueba falla. Medido con 1923 emojis: 0,610 / 0,791 / 0,665; el margen absorbe ruido, no retrocesos. */
 const MINIMOS = { recall: 0.58, mrr: 0.76, ndcg: 0.63 };
@@ -17,7 +18,6 @@ const MAXIMO_CATALOGO_BYTES = 90 * 1024;
 /** emojibase 18 sin componentes (tonos, pelo) ni indicadores regionales sueltos. */
 const MINIMO_EMOJIS = 1900;
 
-type Marcada = { q: string; idioma: 'es' | 'en'; tipo: string; parte: 'ajuste' | 'prueba'; muy: string; algo: string };
 const leer = (ruta: string): string => readFileSync(new URL(ruta, import.meta.url), 'utf8');
 const a = await import('../../dist/cdn/js/core/aplanado.min.mjs');
 const s = await import('../../dist/cdn/js/core/semantica.min.mjs');

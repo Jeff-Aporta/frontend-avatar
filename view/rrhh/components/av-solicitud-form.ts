@@ -5,11 +5,10 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvSolicitudFormProps, SolicitudDatosSchema, TIPOS_SOLICITUD } from '../../../src/js/consts/schemas/rrhh.schemas.js';
+import { type AvSolicitudFormProps, SolicitudDatosSchema, TIPOS_SOLICITUD } from '../../../src/js/consts/schemas/rrhh/schemas.js';
 import { hoyISO } from '../../../src/js/core/datos.js';
 import { diasSolicitud, ETIQUETA } from '../utils/rrhh.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
+import type { DialogoElSolicitudForm } from './schemas.js';
 
 const AvSolicitudForm = crearComponente<AvSolicitudFormProps>(
   import.meta.url,
@@ -55,7 +54,7 @@ const AvSolicitudForm = crearComponente<AvSolicitudFormProps>(
   },
   (root, props, previos) => {
     if (props.empleados !== previos.empleados || props.iempleado !== previos.iempleado || props.error !== previos.error) return false;
-    const d = root.querySelector('#dialogo') as DialogoEl | null;
+    const d = root.querySelector('#dialogo') as DialogoElSolicitudForm | null;
     if (!d) return false;
     d.open = props.abierto;
     root.querySelector('#guardar')?.toggleAttribute('loading', props.ocupado);

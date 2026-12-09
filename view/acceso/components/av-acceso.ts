@@ -4,13 +4,11 @@
  * Al enviar llama `iniciarSesion` (POST usuarios/login vía el plugin identity de DER) y navega al panel.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvAccesoProps } from '../../../src/js/consts/schemas/acceso.schemas.js';
+import type { AvAccesoProps } from '../../../src/js/consts/schemas/acceso/schemas.js';
 import { iniciarSesion, mensajeDe, perfilesPrueba } from '../../../src/js/core/api.js';
 import { ir, VISTA_SESION } from '../../../src/js/core/router.js';
 import { mensajeAcceso } from '../utils/demo.js';
-
-type LoginEl = HTMLElement & { busy: boolean; reset(): void; focus(): void };
-type Host = HTMLElement & { props: Partial<AvAccesoProps> };
+import type { LoginEl, Host } from './schemas.js';
 
 /** Escribe usuario y contraseña en los campos internos del `<iswc-login>` (misma técnica que un gestor de contraseñas). */
 export function rellenar(login: HTMLElement, usuario: string, password: string): void {

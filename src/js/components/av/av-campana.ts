@@ -3,13 +3,12 @@
  * leídas, sonido y permiso del navegador. Solo pinta: todo el estado vive en `notificaciones/centro.ts`.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvCampanaProps } from '../../consts/schemas/componentes.schemas.js';
-import { abrir, alCambio, fijarPreferencia, marcarLeida, marcarTodas, pedirPermisoNavegador, type VistaCentro } from '../../notificaciones/centro.js';
+import type { AvCampanaProps } from '../../consts/schemas/componentes/schemas.js';
+import { abrir, alCambio, fijarPreferencia, marcarLeida, marcarTodas, pedirPermisoNavegador } from '../../notificaciones/centro.js';
 import { arrancar } from '../../notificaciones/arranque.js';
-import { type Entrada, TIPOS_AVISO } from '../../notificaciones/avisos.js';
-
-type Cajon = HTMLElement & { open: boolean };
-type Interruptor = HTMLElement & { checked: boolean };
+import { TIPOS_AVISO } from '../../notificaciones/avisos.js';
+import type { Cajon, Interruptor } from './schemas.js';
+import type { Entrada, VistaCentro } from '../../notificaciones/schemas.js';
 
 const fila = (x: Entrada) => html`
   <li class="entrada" data-id=${x.id} data-leida=${x.leida ? '1' : '0'} data-tipo=${x.tipo}>

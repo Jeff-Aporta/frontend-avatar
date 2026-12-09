@@ -13,18 +13,16 @@
  *     del navegador lleva `tag`, así el navegador no la repite.
  */
 import { avisar } from '../base/componente.js';
-import type { ChatBackend } from '../chat/backend.js';
 import { estadoInicial, nombreChat, reducir } from '../chat/estado.js';
 import { resumenMensaje } from '../chat/formato.js';
 import { textos } from '../chat/textos.js';
-import type { Aviso, Conexion, EstadoChat, EventoChat, MensajeChat, SenalLlamada } from '../chat/tipos.js';
+import type { Aviso, Conexion, EstadoChat, EventoChat, MensajeChat, SenalLlamada } from '../chat/schemas.js';
 import { ir } from '../core/router.js';
-import { chatDeAviso, type Destino, destinoDeAviso, type Entrada, entradasDe, mensajeAvisable, porVista, tituloCon, totalDe } from './avisos.js';
-
-export type Preferencias = { sonido: boolean; navegador: boolean };
-export type VistaCentro = { activo: boolean; entradas: Entrada[]; total: number; vistas: Record<string, number>; conexion: Conexion; preferencias: Preferencias };
-
-type Fuente = { clave: string; be: ChatBackend; vistaChat: string; bajas: Array<() => void>; lista: boolean };
+import { chatDeAviso, destinoDeAviso, entradasDe, mensajeAvisable, porVista, tituloCon, totalDe } from './avisos.js';
+import type { Preferencias, VistaCentro, Fuente } from './schemas.js';
+import type { ChatBackend } from '../chat/schemas.js';
+import type { Destino, Entrada } from './schemas.js';
+import type { Llamada } from '../components/chat/schemas.js';
 
 const CLAVE_PREFS = 'av-notificaciones:prefs';
 const VIGENCIA_LLAMADA_MS = 45_000;
@@ -34,11 +32,11 @@ let fuente: Fuente | null = null;
 let e: EstadoChat = estadoInicial();
 let avisos: Aviso[] = [];
 let abierto: string | null = null;
-let conexion: Conexion = 'desconectado';
+export let conexion: Conexion = 'desconectado';
 let llamada: { senal: SenalLlamada; hasta: number } | null = null;
 let lider = false;
 let chatMontado = false;
-let preferencias: Preferencias = leerPreferencias();
+export let preferencias: Preferencias = leerPreferencias();
 const vistos = new Set<string>();
 const oyentes = new Set<(v: VistaCentro) => void>();
 
@@ -66,15 +64,15 @@ export function alCambio(fn: (v: VistaCentro) => void): () => void {
   return () => oyentes.delete(fn);
 }
 
-let pendiente = 0;
+let pendiente: ReturnType<typeof setTimeout> | null = null;
 function publicar(): void {
-  if (pendiente) return;
+  if (pendiente !== null) return;
   pendiente = setTimeout(() => {
-    pendiente = 0;
+    pendiente = null;
     const v = vistaCentro();
     pintarPestana(v.total);
     for (const fn of oyentes) fn(v);
-  }, 0) as unknown as number;
+  }, 0);
 }
 
 /* ── pestaña: título, ícono y distintivo de la app ── */

@@ -6,11 +6,10 @@
  * Un refresco solo rehace las filas: el selector de fecha no se toca.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import { type AvAsistenciaDiaProps, ESTADOS_ASISTENCIA, type FilaAsistencia } from '../../../src/js/consts/schemas/rrhh.schemas.js';
+import { type AvAsistenciaDiaProps, ESTADOS_ASISTENCIA, type FilaAsistencia } from '../../../src/js/consts/schemas/rrhh/schemas.js';
 import { hoyISO, iniciales } from '../../../src/js/core/datos.js';
 import { colorDe, conteoDia, ETIQUETA, horaActual, ICONO } from '../utils/rrhh.js';
-
-type Campo = HTMLElement & { value: string };
+import type { Campo } from './schemas.js';
 
 function pintarFilas(root: ShadowRoot, props: AvAsistenciaDiaProps, host: HTMLElement): void {
   const c = conteoDia(props.filas);

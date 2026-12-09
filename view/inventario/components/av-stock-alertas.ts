@@ -4,7 +4,7 @@
  * Emite `av-inventario-abrir { entidad: 'productos', id }` y `av-producto-mover { iproducto, tipo: 'entrada' }`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvStockAlertasProps } from '../../../src/js/consts/schemas/inventario.schemas.js';
+import type { AvStockAlertasProps } from '../../../src/js/consts/schemas/inventario/schemas.js';
 
 const AvStockAlertas = crearComponente<AvStockAlertasProps>(import.meta.url, 'av-stock-alertas', { alertas: null, puedeMover: false }, (root, props, host) => {
   const a = props.alertas;

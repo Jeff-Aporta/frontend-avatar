@@ -1,9 +1,9 @@
+import type { EmojiFuente } from './schemas.js';
+
 /**
  * corpus-emojis.ts — de un emoji a lo que se hornea: las frases que se promedian en su vector y las palabras por las que
  * se encuentra. Otro corpus solo tiene que dar sus frases: `vectorDeFrases` no sabe de emojis.
  */
-
-export type EmojiFuente = { k: string; grupo: string; es: string; en: string; tagsEs: string[]; tagsEn: string[] };
 
 const unicas = (l: string[]): string[] => [...new Set(l.map((x) => x.trim()).filter(Boolean))];
 

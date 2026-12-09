@@ -12,6 +12,8 @@
 //   W-CHAT-42  idempotencia por clave y mensajes fuera de orden
 //   W-CHAT-43  archivo grande o bloqueado se rechaza antes   W-CHAT-45  quien no es integrante no recibe eventos
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import type { M } from './schemas.js';
+import type { Llamada } from '../../src/js/components/chat/schemas.js';
 
 const E = await import('../../dist/cdn/js/chat/estado.min.mjs');
 const F = await import('../../dist/cdn/js/chat/formato.min.mjs');
@@ -21,7 +23,6 @@ const { TEMAS, coloresDe, varsDeTema } = await import('../../dist/cdn/js/chat/te
 const { Sala, retardo } = await import('../../dist/cdn/js/chat/sala.min.mjs');
 const { crearBackendDemo, semilla, similitudLexica } = await import('../../dist/cdn/js/chat/backend-demo.min.mjs');
 
-type M = Record<string, unknown> & { clave: string; ts: string; autor: string };
 const AHORA = Date.parse('2026-10-30T15:00:00Z');
 const hace = (min: number) => new Date(AHORA - min * 60000).toISOString();
 const vacia = { hasta: null, cuando: null };
@@ -278,7 +279,12 @@ export default definirPruebas([
       recargada.quitar('k2');
       eq('confirmado sale; intento cuenta', recargada.leer().map((p: { clave: string; intentos: number }) => [p.clave, p.intentos]), [['k1', 1]]);
       eq('otro usuario no la ve', crearCola('beto', almacen).leer().length, 0);
-      eq('sin almacenamiento funciona en memoria', (() => { const c = crearCola('x', null); c.poner({ clave: 'z', chat: 'c', tipo: 'texto', texto: 't', respuestaA: null, adjunto: null, reenviado: false, meta: {}, ts: hace(0), autor: 'x' }); return c.leer().length; })(), 1);
+      const enMemoria = (): number => {
+        const c = crearCola('x', null);
+        c.poner({ clave: 'z', chat: 'c', tipo: 'texto', texto: 't', respuestaA: null, adjunto: null, reenviado: false, meta: {}, ts: hace(0), autor: 'x' });
+        return c.leer().length;
+      };
+      eq('sin almacenamiento funciona en memoria', enMemoria(), 1);
     },
   },
   {

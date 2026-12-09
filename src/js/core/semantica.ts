@@ -10,18 +10,15 @@
  *     vector, el puntaje mezcla similitud coseno y un empujón léxico para que una palabra exacta siempre suba.
  */
 
-import { abrirCorpus, aplanar, type CorpusAplanado, type CorpusAplanadoJson, type ItemBuscable } from './aplanado.js';
-import type { AjusteOrden } from './calibracion.js';
+import { abrirCorpus, aplanar } from './aplanado.js';
+import type { CorpusHorneado, Corpus, Resultado, Vectorizador, IndiceItem, ResultadoAplanado } from './schemas.js';
+import type { AjusteOrden, CorpusAplanado, CorpusAplanadoJson, ItemBuscable } from './schemas.js';
+import type { M } from '../../../tests/vistas/schemas.js';
 
 /** Un corpus horneado: textos con metadatos y sus vectores int8 (base64) con la escala de cuantización. */
-export type CorpusHorneado<M = Record<string, unknown>> = { modelo: string; dims: number; escala: number; items: (M & { id: string; texto: string })[]; vectores: string };
 /** Corpus listo para buscar: vectores ya decodificados a Float32. */
-export type Corpus<M = Record<string, unknown>> = { modelo: string; dims: number; items: (M & { id: string; texto: string })[]; vectores: Float32Array[] };
 /** Un resultado: el ítem, su puntaje total y de dónde salió. */
-export type Resultado<M> = { item: M & { id: string; texto: string }; puntaje: number; semantico: number; lexico: number };
 /** Vectoriza textos (el API); debe devolver vectores L2-normalizados del mismo modelo del corpus. */
-export type Vectorizador = (textos: string[]) => Promise<number[][]>;
-
 /** Base64 → int8 → Float32 por ítem (multiplica por la escala). */
 export function decodificar<M>(c: CorpusHorneado<M>): Corpus<M> {
   const bin = atob(c.vectores);
@@ -142,7 +139,6 @@ export function lexicoTolerante(consulta: string[], clave: string[], texto: stri
 }
 
 /** Palabras de cada ítem, calculadas una vez por corpus. */
-export type IndiceItem = { clave: string[]; texto: string[]; plano: string };
 const indices = new WeakMap<object, IndiceItem[]>();
 export function indiceDe(items: ItemBuscable[]): IndiceItem[] {
   if (!indices.has(items)) indices.set(items, items.map((i) => ({ clave: palabrasDe(i.clave), texto: palabrasDe(i.texto), plano: normalizar(`${i.clave} ${i.texto}`) })));
@@ -158,8 +154,6 @@ export function esExacta(consulta: string[], crudo: string, i: IndiceItem, modo:
 }
 
 /** Un resultado de la búsqueda aplanada. `relevante`: pasa el umbral o coincide por palabra. */
-export type ResultadoAplanado<M> = { item: ItemBuscable<M>; exacta: boolean; lexico: number; sentido: number; puntaje: number; relevante: boolean };
-
 /** Une señales ya calculadas: exactas primero, luego coseno (tipificado por consulta si se pide) + empujón léxico. */
 export function combinar(sentido: ArrayLike<number>, lexicos: ArrayLike<number>, exactas: boolean[], a: AjusteOrden): { puntaje: number; relevante: boolean }[] {
   const n = sentido.length;

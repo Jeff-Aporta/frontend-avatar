@@ -1,3 +1,5 @@
+import type { Retazo, Collage } from './schemas.js';
+
 /**
  * collages.ts — GENERADO por `deno task collages` (scripts/assets/collages.ts). No editar a mano.
  *
@@ -5,9 +7,6 @@
  * (x, y de la esquina superior izquierda) y tamaño en % del lienzo. `anchos`: variantes WebP disponibles en
  * `assets/img/collage/<escena>/<id>-<ancho>.webp`, de mayor a menor.
  */
-export type Retazo = { id: string; x: number; y: number; ancho: number; alto: number; anchos: number[] };
-export type Collage = { proporcion: number; recorte: [number, number, number, number]; piezas: Retazo[] };
-
 export const COLLAGES: Record<string, Collage> = {
   crecimiento: {
     proporcion: 0.83,

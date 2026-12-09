@@ -4,11 +4,10 @@
  * (validados con Zod); cerrar emite `av-tarea-form-cerrar`. El shell escribe en el API.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import { type AvTareaFormProps, TareaDatosSchema } from '../../../src/js/consts/schemas/proyectos.schemas.js';
+import { type AvTareaFormProps, TareaDatosSchema } from '../../../src/js/consts/schemas/proyectos/schemas.js';
 import { leerCampos, oNulo } from '../utils/formulario.js';
 import { columnaInicial, etiquetasDe, nombreMiembro, parsearEtiquetas, PRIORIDAD_LABEL, PRIORIDADES } from '../utils/tareas.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
+import type { DialogoElTareaForm } from './schemas.js';
 
 const AvTareaForm = crearComponente<AvTareaFormProps>(
   import.meta.url,
@@ -68,7 +67,7 @@ const AvTareaForm = crearComponente<AvTareaFormProps>(
   (root, props, previos) => {
     // Solo abrir/cerrar u ocupado: no se rehace el formulario (conserva lo escrito).
     if (props.tarea !== previos.tarea || props.columnas !== previos.columnas || props.miembros !== previos.miembros || props.error !== previos.error) return false;
-    const d = root.querySelector('#dialogo') as DialogoEl | null;
+    const d = root.querySelector('#dialogo') as DialogoElTareaForm | null;
     if (!d) return false;
     d.open = props.abierto;
     const b = root.querySelector('#guardar');

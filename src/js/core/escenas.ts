@@ -21,19 +21,8 @@
  * `oscuro`: en tema oscuro la capa se oculta (piezas pensadas para fondo claro) o gana un contorno claro.
  */
 import { COLLAGES } from '../consts/collages.js';
-
-export type Animacion = 'flotar' | 'marea' | 'deriva' | 'mecer' | 'oscilar' | 'girar' | 'latir' | 'rebote' | 'alfa' | 'ninguna';
-export type FormaColor = 'acento' | 'contraste' | 'marca' | 'suave';
-export type Forma = 'circulo' | 'triangulo' | 'anillo' | 'zigzag' | 'puntos';
-export type Dibujo = 'reticula' | 'punteado' | 'linea-h' | 'linea-v' | 'triangulo-linea' | 'triangulo-linea-abajo' | 'triangulo-abajo' | 'aro' | 'sombra' | 'tarjeta-comunidad' | 'tarjeta-video';
-type Movimiento = { z?: number; prof?: number; anim?: Animacion | Animacion[]; retraso?: number; giro?: number; radar?: 'radar' | 'ondas'; oscuro?: 'ocultar' | 'contorno' };
-export type CapaPieza = Movimiento & { tipo: 'pieza'; pieza: string; x: number; y: number; ancho: number };
-export type CapaForma = Movimiento & { tipo: 'forma'; forma: Forma; color: FormaColor; x: number; y: number; ancho: number };
-export type CapaRetazo = Movimiento & { tipo: 'retazo'; id: string };
-export type CapaVector = Movimiento & { tipo: 'vector'; src: string; x: number; y: number; ancho: number; alto: number };
-export type CapaDibujo = Movimiento & { tipo: 'dibujo'; dibujo: Dibujo; x: number; y: number; ancho: number; alto: number };
-export type Capa = CapaPieza | CapaForma | CapaRetazo | CapaVector | CapaDibujo;
-export type Escena = { proporcion: number; collage?: string; capas: Capa[] };
+import type { Animacion, FormaColor, Forma, Dibujo, Movimiento, CapaPieza, CapaForma, CapaRetazo, CapaVector, CapaDibujo, Capa, Escena, Caja } from './schemas.js';
+import type { Grupo } from '../components/av/schemas.js';
 
 /** Formas de fondo comunes; `n` las desplaza un poco para que cada escena no se vea calcada. */
 const formas = (n: number): Capa[] => [
@@ -44,17 +33,16 @@ const formas = (n: number): Capa[] => [
   { tipo: 'forma', forma: 'puntos', color: 'suave', x: 62, y: 6, ancho: 16, anim: 'alfa', prof: 0.3 },
 ];
 
-const pieza = (p: string, x: number, y: number, ancho: number, extra: Partial<CapaPieza> = {}): CapaPieza => ({ tipo: 'pieza', pieza: p, x, y, ancho, z: 2, prof: 0.5, anim: 'marea', ...extra });
+export const pieza = (p: string, x: number, y: number, ancho: number, extra: Partial<CapaPieza> = {}): CapaPieza => ({ tipo: 'pieza', pieza: p, x, y, ancho, z: 2, prof: 0.5, anim: 'marea', ...extra });
 
 /** Px del original del collage → % de su recorte (para vectores y dibujos alineados con los retazos). */
-function enPx(collage: string) {
+export function enPx(collage: string) {
   const c = COLLAGES[collage];
   if (!c) throw new Error(`collage ${collage} sin generar`);
   const [rx, ry, rw, rh] = c.recorte;
   return (x: number, y: number, w: number, h: number) => ({ x: ((x - rx) / rw) * 100, y: ((y - ry) / rh) * 100, ancho: (w / rw) * 100, alto: (h / rh) * 100 });
 }
-type Caja = ReturnType<ReturnType<typeof enPx>>;
-const retazo = (id: string, extra: Movimiento = {}): CapaRetazo => ({ tipo: 'retazo', id, z: 2, prof: 0.5, ...extra });
+export const retazo = (id: string, extra: Movimiento = {}): CapaRetazo => ({ tipo: 'retazo', id, z: 2, prof: 0.5, ...extra });
 const dib = (dibujo: Dibujo, caja: Caja, extra: Movimiento = {}): CapaDibujo => ({ tipo: 'dibujo', dibujo, ...caja, z: 1, prof: 0.6, ...extra });
 const vec = (src: string, caja: Caja, extra: Movimiento = {}): CapaVector => ({ tipo: 'vector', src, ...caja, z: 2, prof: 0.4, ...extra });
 

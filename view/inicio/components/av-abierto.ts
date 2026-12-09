@@ -4,7 +4,7 @@
  * y personas, por retazos con parallax), sin fondo, ocupa la columna derecha de la rejilla a lo alto de las dos filas.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvAbiertoProps } from '../../../src/js/consts/schemas/inicio.schemas.js';
+import type { AvAbiertoProps } from '../../../src/js/consts/schemas/inicio/schemas.js';
 
 const AvAbierto = crearComponente<AvAbiertoProps>(import.meta.url, 'av-abierto', { titulo: '', pilares: [] }, (root, props) => {
   root.append(html`

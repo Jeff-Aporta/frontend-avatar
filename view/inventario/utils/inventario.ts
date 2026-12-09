@@ -3,9 +3,13 @@
  * cuatro tablas (productos, movimientos, pedidos, proveedores), campos de búsqueda, stock resultante de un movimiento,
  * total de un pedido y productos relacionados por defecto. Los componentes solo pintan lo que esto devuelve.
  */
-import type { ColumnaTabla, ConfigTabla, EstadoVacio, FilaTabla, Indicador } from '../../../src/js/consts/schemas/componentes.schemas.js';
-import type { ClientePedido, Movimiento, Pedido, Producto, Proveedor, ResumenInventario } from '../../../src/js/consts/schemas/inventario.schemas.js';
+import type { ColumnaTabla, ConfigTabla, EstadoVacio, FilaTabla, Indicador } from '../../../src/js/consts/schemas/componentes/schemas.js';
+import type { ClientePedido, Movimiento, Pedido, Producto, Proveedor, ResumenInventario } from '../../../src/js/consts/schemas/inventario/schemas.js';
 import { celdaTag, fechaISO, formatoNumero, normalizar } from '../../../src/js/core/datos.js';
+import type { Estado } from '../../../src/js/schemas.js';
+import type { Enviado } from '../../../src/js/core/schemas.js';
+import type { Entrada } from '../../../src/js/core/schemas.js';
+import type { Pendiente } from '../../../src/js/components/chat/schemas.js';
 
 /** Precio sin moneda (el API no guarda moneda en productos ni pedidos): `$ 1.234,50`. */
 export const formatoPrecio = (n: number): string => `$ ${new Intl.NumberFormat('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;

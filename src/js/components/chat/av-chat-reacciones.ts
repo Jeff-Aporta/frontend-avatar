@@ -4,7 +4,7 @@
  * Emite `av-chat-reaccionar { imensaje, emoji | null }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatReaccionesProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatReaccionesProps } from '../../consts/schemas/chat/schemas.js';
 
 const AvChatReacciones = crearComponente<AvChatReaccionesProps>(import.meta.url, 'av-chat-reacciones', { ref: '', reacciones: [], propio: false }, (root, props, host) => {
   if (!props.reacciones.length) return;

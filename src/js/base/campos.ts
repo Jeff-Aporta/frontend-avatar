@@ -1,3 +1,4 @@
+
 /**
  * campos.ts — lectura de los campos del kit dentro de un shadow (formularios de las vistas de negocio): cada control
  * form-associated (`iswc-input`, `iswc-select`, `iswc-textarea`) lleva `name` y expone `value`.

@@ -6,8 +6,11 @@
  *   - marcas de lectura ✓ / ✓✓ / ✓✓ en color, con «leído» = todos los demás integrantes (W-CHAT-17);
  *   - validaciones de envío (texto, archivos) y plazos de edición y borrado (W-CHAT-16/20/25/26/43).
  */
-import type { Chat, MensajeChat, TipoMensaje, UsuarioChat } from './tipos.js';
-import type { Textos } from './textos.js';
+import type { Chat, MensajeChat, TipoMensaje, UsuarioChat } from './schemas.js';
+import type { ItemConversacion, MarcaEnvio } from './schemas.js';
+import type { Textos } from './schemas.js';
+import type { Llamada } from '../components/chat/schemas.js';
+import type { Segmenter } from './schemas.js';
 
 export const MAX_TEXTO = 4000;
 /** Límite por archivo: lo manda el API (`ajustes/archivos`, se cambia en Administración); este es el de fábrica. */
@@ -100,9 +103,15 @@ export function formatearHtml(texto: string, menciones: string[] = []): string {
 
 const EMOJI_RE = /^(?:\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})*(?:‍\p{Extended_Pictographic}(?:️|\p{Emoji_Modifier})*)*|[\u{1F1E6}-\u{1F1FF}]{2}|[0-9#*]️?⃣)$/u;
 
+/** `Intl.Segmenter` no esta en la lib de TypeScript: su contrato vive en `schemas.ts` y se lee del global. */
+function segmenterDelIntl(): Segmenter | undefined {
+  const ctor: unknown = Reflect.get(Intl, 'Segmenter');
+  return typeof ctor === 'function' ? (ctor as Segmenter) : undefined;
+}
+
 /** Grafemas de un texto (con Intl.Segmenter si existe). */
 function grafemas(s: string): string[] {
-  const Seg = (Intl as unknown as { Segmenter?: new (l?: string, o?: { granularity: string }) => { segment(s: string): Iterable<{ segment: string }> } }).Segmenter;
+  const Seg = segmenterDelIntl();
   if (Seg) return [...new Seg(undefined, { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
   return [...s];
 }
@@ -200,11 +209,6 @@ export function textoPresencia(u: Pick<UsuarioChat, 'enLinea' | 'ultimaVez'> | u
 
 /* ── agrupación ──────────────────────────────────────────────── */
 
-export type ItemConversacion =
-  | { clave: string; tipo: 'dia'; rotulo: string }
-  | { clave: 'noleidos'; tipo: 'noleidos'; n: number }
-  | { clave: string; tipo: 'mensaje'; mensaje: MensajeChat; primero: boolean; ultimo: boolean };
-
 const agrupable = (tipo: TipoMensaje) => tipo !== 'sistema' && tipo !== 'llamada';
 
 /** Orden cronológico estable (ts, luego id, luego clave). */
@@ -255,8 +259,6 @@ export function agrupar(mensajes: MensajeChat[], opciones: { primerNoLeido?: str
 }
 
 /* ── marcas de lectura ───────────────────────────────────────── */
-
-export type MarcaEnvio = 'pendiente' | 'fallido' | 'enviado' | 'entregado' | 'leido';
 
 /** Los demás integrantes del chat (los que deben recibir y leer). */
 export function destinatarios(chat: Pick<Chat, 'miembros' | 'lecturas'>, yo: string): string[] {

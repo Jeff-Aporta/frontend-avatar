@@ -3,10 +3,9 @@
  * (atrás, adelante, entrada directa) elige la pestaña. Sin id, la primera.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvPestanasProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvPestanasProps } from '../../consts/schemas/componentes/schemas.js';
 import { escuchar, ir, rutaActual } from '../../core/router.js';
-
-type Grupo = HTMLElement & { active: string };
+import type { Grupo } from './schemas.js';
 
 /** Para un shell con pestañas: un cambio solo de `id` no lo repinta (lo atiende `av-pestanas`). */
 export function soloPestana<P extends object>(root: ShadowRoot, props: P, previos: P): boolean {

@@ -10,14 +10,13 @@
  * Emite `av-chat-accion { accion, imensaje }`, `av-chat-reaccionar { imensaje, emoji }`, `av-chat-cargar-anteriores`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatMensajesProps, CitaVista, ReaccionVista } from '../../consts/schemas/chat.schemas.js';
-import { agrupar, type ItemConversacion, marcaDe, puedeEditar, puedeEliminarParaTodos, REACCIONES_RAPIDAS, resumenMensaje } from '../../chat/formato.js';
+import type { AvChatMensajesProps, CitaVista, ReaccionVista } from '../../consts/schemas/chat/schemas.js';
+import { agrupar, marcaDe, puedeEditar, puedeEliminarParaTodos, REACCIONES_RAPIDAS, resumenMensaje } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
-import { coincide, type MensajeChat } from '../../chat/tipos.js';
+import { coincide, type MensajeChat } from '../../chat/schemas.js';
 import './av-chat-burbuja.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Desplegable = HTMLElement & { show(): void; hide(): void; open: boolean };
+import type { ConPropsChatMensajes, Desplegable } from './schemas.js';
+import type { ItemConversacion } from '../../chat/schemas.js';
 
 const CERCA_PX = 96;
 
@@ -196,7 +195,7 @@ function montar(root: ShadowRoot, inicial: AvChatMensajesProps, host: HTMLElemen
       return el;
     }
     const m = it.mensaje;
-    const el = (existente ?? document.createElement('av-chat-burbuja')) as ConProps;
+    const el = (existente ?? document.createElement('av-chat-burbuja')) as ConPropsChatMensajes;
     el.dataset['clave'] = it.clave;
     el.dataset['ref'] = m.clave;
     const propio = m.autor === p.yo;

@@ -3,9 +3,12 @@
  * por departamento), filas del control de asistencia de un día, columnas y filas de empleados y asistencias,
  * solicitudes con nombre, conteos y filtros, días de una solicitud y campos de búsqueda.
  */
-import type { ColumnaTabla, ConfigTabla, EstadoVacio, FilaTabla, Indicador } from '../../../src/js/consts/schemas/componentes.schemas.js';
-import type { Asistencia, Empleado, FilaAsistencia, ResumenRrhh, Solicitud, SolicitudVista } from '../../../src/js/consts/schemas/rrhh.schemas.js';
+import type { ColumnaTabla, ConfigTabla, EstadoVacio, FilaTabla, Indicador } from '../../../src/js/consts/schemas/componentes/schemas.js';
+import type { Asistencia, Empleado, FilaAsistencia, ResumenRrhh, Solicitud, SolicitudVista } from '../../../src/js/consts/schemas/rrhh/schemas.js';
 import { celdaTag, diasEntre, fechaISO, formatoMoneda, formatoNumero } from '../../../src/js/core/datos.js';
+import type { Estado } from '../../../src/js/schemas.js';
+import type { Entrada } from '../../../src/js/core/schemas.js';
+import type { Pendiente } from '../../../src/js/components/chat/schemas.js';
 
 /** Etiquetas legibles. */
 export const ETIQUETA: Record<string, string> = {

@@ -3,7 +3,7 @@
  * atiende el router sin recargar, y pasar por encima precarga la vista. Marca `aria-current` si la ruta coincide.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvLinkProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvLinkProps } from '../../consts/schemas/componentes/schemas.js';
 import { activa, escuchar, hrefDe } from '../../core/router.js';
 
 const AvLink = crearComponente<AvLinkProps>(import.meta.url, 'av-link', { vista: '', registro: null }, (root, props, host) => {

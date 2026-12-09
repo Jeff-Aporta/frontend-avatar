@@ -1,3 +1,4 @@
+
 /**
  * emojis-curados.ts — emojis con palabras clave escritas a mano, por categoría. Encabezan su categoría y sus claves
  * pesan en la búsqueda; el resto del catálogo sale de emojibase (`catalogo-emojis.ts`).

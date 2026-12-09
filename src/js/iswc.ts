@@ -1,3 +1,4 @@
+
 /**
  * iswc.ts — pin canónico del kit: SOLO la URL del loader.
  *

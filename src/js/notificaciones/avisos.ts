@@ -5,29 +5,17 @@
  * Los mensajes no se guardan como avisos: cada chat con no leídos es una entrada (`chat:<id>`) cuyo estado de lectura es el del
  * propio chat. El resto (mención, reacción, llamada, tarea, correo, solicitud) son filas persistidas en el API.
  */
-import { z } from '../base/zod.js';
+
 import { nombreChat, ultimoDe } from '../chat/estado.js';
 import { resumenMensaje } from '../chat/formato.js';
 import { textos } from '../chat/textos.js';
-import type { Aviso, EstadoChat } from '../chat/tipos.js';
-
-export const DestinoSchema = z.object({ vista: z.string(), id: z.string().nullable() });
-export type Destino = z.infer<typeof DestinoSchema>;
+import type { Aviso, EstadoChat } from '../chat/schemas.js';
+import type { Destino, Entrada } from './schemas.js';
+import { DestinoSchema, EntradaSchema } from './schemas.js';
+import type { Vista } from '../schemas.js';
+import type { Llamada } from '../components/chat/schemas.js';
 
 /** Una línea del centro de notificaciones. `cuenta`: cuántas cosas sin leer representa. */
-export const EntradaSchema = z.object({
-  id: z.string(),
-  tipo: z.enum(['mensaje', 'mencion', 'reaccion', 'llamada', 'tarea', 'correo', 'solicitud', 'aviso']),
-  titulo: z.string(),
-  cuerpo: z.string(),
-  ts: z.string(),
-  leida: z.boolean(),
-  cuenta: z.number(),
-  chat: z.string().nullable(),
-  destino: DestinoSchema.nullable(),
-});
-export type Entrada = z.infer<typeof EntradaSchema>;
-
 /** Ícono y nombre de cada tipo. */
 export const TIPOS_AVISO: Record<Entrada['tipo'], { icono: string; nombre: string }> = {
   mensaje: { icono: 'mdi:message-text-outline', nombre: 'Mensaje' },

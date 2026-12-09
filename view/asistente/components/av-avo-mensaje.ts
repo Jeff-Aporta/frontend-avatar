@@ -3,7 +3,7 @@
  * con su ícono de robot. Texto con saltos de línea y hora relativa.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvAvoMensajeProps } from '../../../src/js/consts/schemas/asistente.schemas.js';
+import type { AvAvoMensajeProps } from '../../../src/js/consts/schemas/asistente/schemas.js';
 
 const AvAvoMensaje = crearComponente<AvAvoMensajeProps>(import.meta.url, 'av-avo-mensaje', { turno: null, nombre: '' }, (root, props) => {
   const t = props.turno;

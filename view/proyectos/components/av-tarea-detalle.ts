@@ -5,11 +5,9 @@
  * y `av-tarea-detalle-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvTareaDetalleProps } from '../../../src/js/consts/schemas/proyectos.schemas.js';
+import type { AvTareaDetalleProps } from '../../../src/js/consts/schemas/proyectos/schemas.js';
 import { colorPrioridad, ESTADO_LABEL, estaVencida, etiquetasDe, fechaCorta, PRIORIDAD_LABEL } from '../utils/tareas.js';
-
-type CampoEl = HTMLElement & { value: string };
-type DrawerEl = HTMLElement & { open: boolean };
+import type { CampoEl, DrawerEl } from './schemas.js';
 
 const AvTareaDetalle = crearComponente<AvTareaDetalleProps>(
   import.meta.url,

@@ -147,9 +147,6 @@ export const VIEW_FAMILIAS: Record<string, readonly (keyof typeof FAMILIA_TAGS)[
   'chat-demo': ['chat'],
 };
 
-export type AppTag = (typeof APP_TAGS)[number] | (typeof VIEW_TAGS)[keyof typeof VIEW_TAGS][number] | (typeof FAMILIA_TAGS)[keyof typeof FAMILIA_TAGS][number];
-export type Vista = keyof typeof VIEW_TAGS;
-
 /** Carpeta publicada (relativa a `dist/cdn/`) de un componente propio; `null` si no es de la app. */
 export function rutaComponente(tag: string): string | null {
   if ((APP_TAGS as readonly string[]).includes(tag)) return `js/components/${PREFIJO}/`;

@@ -7,8 +7,8 @@
 import { soloPestana } from '../../../src/js/components/av/av-pestanas.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { z } from '../../../src/js/base/zod.js';
-import type { AvOrganizacionProps, Empresa, EmpresaForm, Equipo, InvitarForm, Miembro, UsuarioMin } from '../../../src/js/consts/schemas/organizacion.schemas.js';
-import { EmpresaSchema, EquipoSchema, IntegranteSchema, MiembroSchema, UsuarioMinSchema } from '../../../src/js/consts/schemas/organizacion.schemas.js';
+import type { AvOrganizacionProps, Empresa, EmpresaForm, Equipo, InvitarForm, Miembro, UsuarioMin } from '../../../src/js/consts/schemas/organizacion/schemas.js';
+import { EmpresaSchema, EquipoSchema, IntegranteSchema, MiembroSchema, UsuarioMinSchema } from '../../../src/js/consts/schemas/organizacion/schemas.js';
 import { sinMembresia } from '../../../src/js/consts/estados.js';
 import { auth, cargarPerfil, controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { empresaActiva, estado, fijar } from '../../../src/js/core/estado.js';
@@ -19,9 +19,7 @@ import './av-empresa-form.js';
 import './av-invitar-form.js';
 import './av-miembros.js';
 import './av-equipos.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Host = HTMLElement & { props: Partial<AvOrganizacionProps> };
+import type { ConProps, Host } from './schemas.js';
 
 /** POJO de DER → objeto plano. */
 const plano = (p: unknown): unknown => (p && typeof p === 'object' && 'toJSON' in p && typeof (p as { toJSON: unknown }).toJSON === 'function' ? (p as { toJSON(): unknown }).toJSON() : p);

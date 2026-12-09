@@ -7,9 +7,8 @@
  * el transversal no obliga a cargar gráficas en todas las vistas.
  */
 import { crearComponente, define, el, html } from '../../base/componente.js';
-import type { AvGraficaProps } from '../../consts/schemas/componentes.schemas.js';
-
-type Grafica = HTMLElement & { config: unknown };
+import type { AvGraficaProps } from '../../consts/schemas/componentes/schemas.js';
+import type { Grafica } from './schemas.js';
 
 const TAGS = { barras: 'iswc-bar-chart', dona: 'iswc-doughnut-chart' } as const;
 

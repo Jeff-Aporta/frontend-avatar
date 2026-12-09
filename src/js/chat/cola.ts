@@ -5,14 +5,11 @@
  * subirse no sobrevive a la recarga (queda como «no enviado»).
  */
 import { z } from '../base/zod.js';
-import { BorradorSchema, type Borrador } from './tipos.js';
+import { BorradorSchema, type Borrador } from './schemas.js';
+import type { Pendiente, AlmacenCola, Cola } from './schemas.js';
+import { PendienteSchema } from './schemas.js';
 
-export const PendienteSchema = BorradorSchema.extend({ ts: z.string(), autor: z.string(), intentos: z.number().default(0) });
-export type Pendiente = z.infer<typeof PendienteSchema>;
-
-type Almacen = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-
-function almacenPorDefecto(): Almacen | null {
+function almacenPorDefecto(): AlmacenCola | null {
   try {
     return typeof localStorage === 'undefined' ? null : localStorage;
   } catch {
@@ -20,16 +17,8 @@ function almacenPorDefecto(): Almacen | null {
   }
 }
 
-export type Cola = {
-  leer(): Pendiente[];
-  poner(p: Borrador & { ts: string; autor: string; intentos?: number }): void;
-  quitar(clave: string): void;
-  intento(clave: string): void;
-  vaciar(): void;
-};
-
 /** Cola por usuario (`clave` del almacén incluye al usuario: dos personas en el mismo navegador no se mezclan). */
-export function crearCola(usuario: string, almacen: Almacen | null = almacenPorDefecto(), prefijo = 'av-chat:cola'): Cola {
+export function crearCola(usuario: string, almacen: AlmacenCola | null = almacenPorDefecto(), prefijo = 'av-chat:cola'): Cola {
   const clave = `${prefijo}:${usuario}`;
   let memoria: Pendiente[] = [];
   const leer = (): Pendiente[] => {

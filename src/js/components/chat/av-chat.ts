@@ -12,19 +12,14 @@
  */
 import { adoptarPropsTardias, adoptCss, avisar, define, emitir, html, precargarCss } from '../../base/componente.js';
 import { revisarProps } from '../../base/props-registro.js';
-import type { AvChatProps, ItemChat, PersonaVista } from '../../consts/schemas/chat.schemas.js';
-import type { AccionMiembros, ChatBackend, DatosGrupo } from '../../chat/backend.js';
-import { crearCola, type Cola } from '../../chat/cola.js';
-import {
-  escribiendoEn, esAdmin, estadoInicial, type FiltroChats, filtrarChats, infoLectura, mensajePorRef, nombreChat, otroDe, primerNoLeido, reducir, ultimoDe,
-} from '../../chat/estado.js';
-import {
-  colorDe, enlacesDe, fragmentoHtml, horaLista, iniciales, marcaDe, MAX_LLAMADA, resumenMensaje, textoPresencia, tipoDeMime, validarArchivo,
-} from '../../chat/formato.js';
-import { crearTono, type EstadoLlamada, GestorLlamadas } from '../../chat/llamadas.js';
+import type { AvChatProps, ItemChat, PersonaVista } from '../../consts/schemas/chat/schemas.js';
+import { crearCola } from '../../chat/cola.js';
+import { escribiendoEn, esAdmin, estadoInicial, filtrarChats, infoLectura, mensajePorRef, nombreChat, otroDe, primerNoLeido, reducir, ultimoDe } from '../../chat/estado.js';
+import { colorDe, enlacesDe, fragmentoHtml, horaLista, iniciales, marcaDe, MAX_LLAMADA, resumenMensaje, textoPresencia, tipoDeMime, validarArchivo } from '../../chat/formato.js';
+import { crearTono, GestorLlamadas } from '../../chat/llamadas.js';
 import { textos } from '../../chat/textos.js';
 import { fijarAbierto, fijarMontado, llamadaPendiente } from '../../notificaciones/centro.js';
-import { type Adjunto, type Borrador, type Chat, type EstadoChat, type EventoChat, type InfoLectura, type MensajeChat, nuevaClave, type Preferencias, type ResultadoBusqueda } from '../../chat/tipos.js';
+import { type Adjunto, type Borrador, type Chat, type EstadoChat, type EventoChat, type InfoLectura, type MensajeChat, nuevaClave, type Preferencias, type ResultadoBusqueda } from '../../chat/schemas.js';
 import './av-chat-lista.js';
 import './av-chat-cabecera.js';
 import './av-chat-mensajes.js';
@@ -32,7 +27,7 @@ import './av-chat-compositor.js';
 import './av-chat-info.js';
 import './av-chat-tema.js';
 import { VARS_TEMA, varsDeTema } from '../../chat/temas.js';
-import type { TemaChat } from '../../chat/tipos.js';
+import type { TemaChat } from '../../chat/schemas.js';
 import './av-chat-busqueda.js';
 import './av-chat-nuevo.js';
 import './av-chat-grupo-form.js';
@@ -40,37 +35,9 @@ import './av-chat-reenviar.js';
 import './av-chat-visor.js';
 import './av-chat-llamada.js';
 import './av-chat-emojis.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Dialogo = HTMLElement & { open: boolean };
-type Compositor = ConProps & { agregar?: (f: File[]) => void; enfocar?: () => void };
-type Llamada = ConProps & { flujos?: Map<string, MediaStream>; local?: MediaStream | null; pantallaLocal?: MediaStream | null };
-
-type Ui = {
-  filtro: FiltroChats;
-  q: string;
-  archivados: boolean;
-  panel: 'info' | 'busqueda' | null;
-  infoMensaje: string | null;
-  infoFilas: InfoLectura[];
-  dialogo: 'nuevo' | 'grupo' | 'reenviar' | 'reaccion' | null;
-  grupoModo: 'crear' | 'editar' | 'agregar';
-  reenviarRef: string | null;
-  reaccionRef: string | null;
-  respuesta: string | null;
-  edicion: string | null;
-  visor: { refs: string[]; indice: number } | null;
-  noLeido: { chat: string; clave: string | null } | null;
-  resultados: ResultadoBusqueda[];
-  buscando: boolean;
-  buscado: string;
-  cargandoAnteriores: boolean;
-  resaltar: string | null;
-  estrecho: boolean;
-  listaOculta: boolean;
-  cargando: boolean;
-  guardando: boolean;
-};
+import type { ConPropsChat, DialogoChat, Compositor, Llamada, Ui } from './schemas.js';
+import type { AccionMiembros, ChatBackend, Cola, DatosGrupo, EstadoLlamada, FiltroChats } from '../../chat/schemas.js';
+import type { Estado } from '../../schemas.js';
 
 const ANCHO_ESTRECHO_EM = 48;
 
@@ -162,10 +129,10 @@ class AvChat extends HTMLElement {
   }
 
   connectedCallback(): void {
-    adoptarPropsTardias(this as unknown as HTMLElement & { props?: unknown });
+    adoptarPropsTardias(this);
     if (Object.prototype.hasOwnProperty.call(this, 'backend')) {
-      const b = (this as unknown as { backend: ChatBackend }).backend;
-      delete (this as unknown as { backend?: unknown }).backend;
+      const b = this.backend as ChatBackend;
+      delete (this as { backend?: unknown }).backend;
       this.backend = b;
     }
     if (!this.#montado) this.#montar();
@@ -755,7 +722,7 @@ class AvChat extends HTMLElement {
       </div>
     `);
     adoptCss(this.#root, import.meta.url, 'av-chat');
-    (this.#root.querySelector('#emojis-reaccion') as ConProps).props = { destino: 'reaccion' };
+    (this.#root.querySelector('#emojis-reaccion') as ConPropsChat).props = { destino: 'reaccion' };
 
     on<{ icanal: string; imensaje?: string }>('av-chat-abrir', (d) => {
       if (this.#ui.estrecho && this.#ui.panel === 'busqueda') this.#ui.panel = null;
@@ -897,7 +864,7 @@ class AvChat extends HTMLElement {
     const e = this.#e;
     const ui = this.#ui;
     const yo = e.yo;
-    const q = (id: string) => this.#root.querySelector(`#${id}`) as ConProps;
+    const q = (id: string) => this.#root.querySelector(`#${id}`) as ConPropsChat;
     const activo = e.activo ? e.chats[e.activo] ?? null : null;
     const vars = varsDeTema(activo?.tema);
     for (const v of VARS_TEMA) {
@@ -1002,7 +969,7 @@ tema: activo.tema,
       guardando: ui.guardando, error: '',
     };
     q('reenviar').props = { abierto: ui.dialogo === 'reenviar', ref: ui.reenviarRef, chats: filtrarChats(todos, { filtro: 'todos', q: '', archivados: false, usuarios: e.usuarios, yo }).map(item) };
-    const dlgReaccion = this.#root.querySelector('#reaccion') as Dialogo;
+    const dlgReaccion = this.#root.querySelector('#reaccion') as DialogoChat;
     if (dlgReaccion.open !== (ui.dialogo === 'reaccion')) dlgReaccion.open = ui.dialogo === 'reaccion';
     const medios = activo && ui.visor ? this.#medios(activo.id).filter((m) => ui.visor!.refs.includes(m.clave)) : [];
     q('visor').props = {

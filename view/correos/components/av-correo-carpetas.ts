@@ -3,7 +3,8 @@
  * no leídos de la entrada. Clic emite `av-correos-carpeta { carpeta }`. En pantallas angostas se vuelve una fila.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvCorreoCarpetasProps } from '../../../src/js/consts/schemas/correos.schemas.js';
+import type { AvCorreoCarpetasProps } from '../../../src/js/consts/schemas/correos/schemas.js';
+import type { Entrada } from '../../../src/js/core/schemas.js';
 
 const AvCorreoCarpetas = crearComponente<AvCorreoCarpetasProps>(import.meta.url, 'av-correo-carpetas', { carpetas: [], activa: 'entrada' }, (root, props, host) => {
   root.append(html`

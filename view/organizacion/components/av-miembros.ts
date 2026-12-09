@@ -3,7 +3,7 @@
  * «Invitar». Emite `av-miembro-quitar { iusuario }` y `av-miembros-invitar`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvMiembrosProps } from '../../../src/js/consts/schemas/organizacion.schemas.js';
+import type { AvMiembrosProps } from '../../../src/js/consts/schemas/organizacion/schemas.js';
 import { colorRol, etiquetaRol, nombreDe, ordenarMiembros } from '../utils/organizacion.js';
 
 const AvMiembros = crearComponente<AvMiembrosProps>(import.meta.url, 'av-miembros', { items: [], cargando: false, puedeGestionar: false }, (root, props, host) => {

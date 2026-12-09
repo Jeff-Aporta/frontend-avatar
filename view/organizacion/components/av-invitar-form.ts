@@ -3,12 +3,10 @@
  * texto libre), rol y cargo. Emite `av-invitar-guardar { datos }` y `av-invitar-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvInvitarFormProps, InvitarForm } from '../../../src/js/consts/schemas/organizacion.schemas.js';
-import { ROLES_EMPRESA } from '../../../src/js/consts/schemas/organizacion.schemas.js';
+import type { AvInvitarFormProps, InvitarForm } from '../../../src/js/consts/schemas/organizacion/schemas.js';
+import { ROLES_EMPRESA } from '../../../src/js/consts/schemas/organizacion/schemas.js';
 import { etiquetaRol, validarInvitacion } from '../utils/organizacion.js';
-
-type Campo = HTMLElement & { value: string };
-type Dialogo = HTMLElement & { open: boolean };
+import type { CampoInvitarForm, DialogoInvitarForm } from './schemas.js';
 
 const AvInvitarForm = crearComponente<AvInvitarFormProps>(
   import.meta.url,
@@ -16,8 +14,8 @@ const AvInvitarForm = crearComponente<AvInvitarFormProps>(
   { abierto: false, usuarios: [], ocupado: false, error: '' },
   (root, props, host) => {
     const guardar = () => {
-      const rol = (root.querySelector('#rol') as Campo).value as InvitarForm['rol'];
-      const datos: InvitarForm = { iusuario: (root.querySelector('#usuario') as Campo).value, rol: ROLES_EMPRESA.includes(rol) ? rol : 'miembro', cargo: (root.querySelector('#cargo') as Campo).value };
+      const rol = (root.querySelector('#rol') as CampoInvitarForm).value as InvitarForm['rol'];
+      const datos: InvitarForm = { iusuario: (root.querySelector('#usuario') as CampoInvitarForm).value, rol: ROLES_EMPRESA.includes(rol) ? rol : 'miembro', cargo: (root.querySelector('#cargo') as CampoInvitarForm).value };
       const errores = validarInvitacion(datos);
       const aviso = root.querySelector('#aviso') as HTMLElement;
       if (errores.length) {
@@ -46,7 +44,7 @@ const AvInvitarForm = crearComponente<AvInvitarFormProps>(
   },
   (root, props, previos) => {
     if (props.usuarios !== previos.usuarios) return false;
-    const d = root.querySelector('#dialogo') as Dialogo | null;
+    const d = root.querySelector('#dialogo') as DialogoInvitarForm | null;
     if (!d) return false;
     d.open = props.abierto;
     const aviso = root.querySelector('#aviso') as HTMLElement;

@@ -4,14 +4,17 @@
  * `semantica.ts`) y registros de la empresa (clientes, tareas, productos…) con `buscarIa` del API. Sin API, el orden es
  * léxico. Elegir un comando navega a su vista (con su intención) o pide la acción global; un registro abre su vista.
  */
-import { type Comando, COMANDOS, textoDe } from '../consts/comandos.js';
+import { COMANDOS, textoDe } from '../consts/comandos.js';
 import { dominio } from './api.js';
 import { empresaActiva } from './estado.js';
 import { ir } from './router.js';
-import { buscar, cargarCorpus, type Corpus } from './semantica.js';
+import { buscar, cargarCorpus } from './semantica.js';
+import type { Hallazgo, BuscadorEl } from './schemas.js';
+import type { Comando } from '../consts/schemas.js';
+import type { Corpus } from './schemas.js';
+import type { Entidad } from '../../../view/inventario/components/schemas.js';
 
 /** Registro encontrado por el API (`buscarIa`). */
-type Hallazgo = { entidad: string; id: number; titulo: string; detalle: string; score: number };
 /** Entidad → vista que la muestra, ícono y si la vista abre el registro por id (si no, va como intención `ver:<id>`). */
 const ENTIDADES: Record<string, { vista: string; icon: string; porId: boolean; nombre: string }> = {
   clientes: { vista: 'crm', icon: 'mdi:account-heart-outline', porId: true, nombre: 'Cliente' },
@@ -23,8 +26,6 @@ const ENTIDADES: Record<string, { vista: string; icon: string; porId: boolean; n
   correos: { vista: 'correos', icon: 'mdi:email-outline', porId: false, nombre: 'Correo' },
   facturas: { vista: 'finanzas', icon: 'mdi:file-document-outline', porId: false, nombre: 'Factura' },
 };
-
-type BuscadorEl = HTMLElement & { props: Record<string, unknown> };
 
 /** `permitidos` limita las vistas; `global` resuelve lo que no es navegar (tema, paleta, salir). */
 export function conectarBuscador(el: BuscadorEl, permitidos: readonly string[], global: (accion: string) => void): void {

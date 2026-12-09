@@ -7,7 +7,7 @@
  * Los tipos de cada módulo salen del `.d.ts` que el API publica junto a él (el pin de `deno.json`); aquí solo se
  * comprueba que el módulo trae su fábrica de clientes.
  */
-import { ZManifiestoControllers } from '../consts/schemas/controllers.schemas.js';
+import { ZManifiestoControllers } from '../consts/schemas/controllers/schemas.js';
 
 /** La base del API sin `/` final. */
 function sinBarra(api: string): string {
@@ -32,7 +32,7 @@ const importados = new Map<string, unknown>();
 
 /**
  * El módulo que el API publica con ese nombre, importado (una vez por URL). El módulo se valida con el Zod del
- * `*.schemas.ts` de su tipo: su forma es la del `.d.ts` que el API publica.
+ * `schemas.ts` de su tipo: su forma es la del `.d.ts` que el API publica.
  */
 export async function modulo<T>(api: string, nombre: string, valida: (v: unknown) => T): Promise<T> {
   const m = await manifiesto(api);

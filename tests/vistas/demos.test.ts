@@ -1,12 +1,12 @@
 // demos.test.ts — guardián del explorador de demos: todo componente registrado tiene su playground `iswc-preview/v1`
 // válido y su línea en `view/demo/manifest.json`. Un JSON que no cumple dejaba la galería vacía sin avisar.
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
-import { DefinicionDemoSchema, ManifestDemoSchema } from '../../src/js/consts/schemas/demo.schemas.ts';
+import { DefinicionDemoSchema, ManifestDemoSchema } from '../../src/js/consts/schemas/demo/schemas.ts';
 import { APP_TAGS, FAMILIA_TAGS, VIEW_TAGS } from '../../src/js/kit-tags.ts';
 
 const raiz = new URL('../../view/demo/', import.meta.url);
 const manifest = ManifestDemoSchema.parse(JSON.parse(await Deno.readTextFile(new URL('manifest.json', raiz))));
-const definiciones = await Promise.all(manifest.map(async (m) => ({ ...m, json: JSON.parse(await Deno.readTextFile(new URL(m.file, raiz))) as unknown })));
+const definiciones = await Promise.all(manifest.map(async (m) => ({ ...m, json: DefinicionDemoSchema.parse(JSON.parse(await Deno.readTextFile(new URL(m.file, raiz)))) })));
 
 export default definirPruebas([
   {

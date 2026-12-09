@@ -7,11 +7,11 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvEmpleadoFormProps, EmpleadoDatosSchema, ESTADOS_EMPLEADO } from '../../../src/js/consts/schemas/rrhh.schemas.js';
+import { type AvEmpleadoFormProps, EmpleadoDatosSchema, ESTADOS_EMPLEADO } from '../../../src/js/consts/schemas/rrhh/schemas.js';
 import { fechaISO } from '../../../src/js/core/datos.js';
 import { ETIQUETA } from '../utils/rrhh.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
+import type { DialogoEl } from './schemas.js';
+import type { Estado } from '../../../src/js/schemas.js';
 
 const AvEmpleadoForm = crearComponente<AvEmpleadoFormProps>(
   import.meta.url,

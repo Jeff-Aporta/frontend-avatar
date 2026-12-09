@@ -41,7 +41,7 @@ define('av-x', AvX);
 
 ## 4. Props con Zod
 
-1. Schema en `src/js/consts/schemas/componentes.schemas.ts`: `export const AvXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
+1. Schema en `src/js/consts/schemas/componentes/schemas.ts`: `export const AvXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
 2. Registro en `src/js/base/props-registro.ts`: `registrarClaves('av-x', AvXPropsSchema)`.
 3. Datos de fuera (API, URL, almacenamiento): `safeParse`, nunca `as`.
 

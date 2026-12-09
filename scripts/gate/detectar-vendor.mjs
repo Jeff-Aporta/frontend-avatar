@@ -1,5 +1,5 @@
 // detectar-vendor.mjs — el detector de DER (public-controllers) sobre el front: el front NO puede llevar copia (vendor)
-// de DER, ni importar DER directamente, ni redeclarar las entidades del contrato en sus `*.schemas.ts`.
+// de DER, ni importar DER directamente, ni redeclarar las entidades del contrato en sus `schemas.ts`.
 //
 // El detector viene de DER por CDN con el SHA pineado (`scripts/gate/detector.json` lo mapea) y el contrato es el
 // manifiesto que sirve el API (`GET {api}/public-controllers`). Sale con 1 si encuentra algo: el gate lo corre siempre.

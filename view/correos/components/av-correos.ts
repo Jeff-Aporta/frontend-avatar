@@ -9,7 +9,7 @@
  */
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { escucharIntencion } from '../../../src/js/base/intencion.js';
-import { type AvCorreosProps, type Bandeja, BandejaSchema, type CorreoBandeja, type CorreoDatos, type CorreoRelacionado, type MiembroCorreo, MiembroCorreoSchema, ResumenCorreoSchema } from '../../../src/js/consts/schemas/correos.schemas.js';
+import { type AvCorreosProps, type Bandeja, BandejaSchema, type CorreoBandeja, type CorreoDatos, type CorreoRelacionado, type MiembroCorreo, MiembroCorreoSchema, ResumenCorreoSchema } from '../../../src/js/consts/schemas/correos/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { filas, filtrarTexto } from '../../../src/js/core/datos.js';
@@ -20,9 +20,8 @@ import './av-correo-carpetas.js';
 import './av-correo-lista.js';
 import './av-correo-lector.js';
 import './av-correo-redactar.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Detalle<T> = CustomEvent<T>;
+import type { ConPropsCorreos, Detalle } from './schemas.js';
+import type { Enviado } from '../../../src/js/core/schemas.js';
 
 /** Búsqueda de correos: hoy por texto (asunto, cuerpo, personas, etiquetas). Aquí se enchufa la búsqueda semántica. */
 async function buscarCorreos(texto: string, correos: CorreoBandeja[], nombres: Record<string, string>): Promise<CorreoBandeja[]> {
@@ -47,7 +46,7 @@ const AvCorreos = crearComponente<AvCorreosProps>(import.meta.url, 'av-correos',
   let texto = '';
   let activo: number | null = null;
   let consulta = 0;
-  const $ = (id: string) => root.querySelector(`#${id}`) as ConProps;
+  const $ = (id: string) => root.querySelector(`#${id}`) as ConPropsCorreos;
 
   /** En angosto: sin correo abierto se ve la lista; con correo, el lector. */
   const acomodar = () => {

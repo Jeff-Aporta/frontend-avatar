@@ -8,12 +8,10 @@
  * Emite `av-chat-lista-filtro { filtro?, q?, archivados? }`, `av-chat-panel { panel }` y deja subir lo de las filas.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatListaProps, ItemChat } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatListaProps, ItemChat } from '../../consts/schemas/chat/schemas.js';
 import { textos } from '../../chat/textos.js';
 import './av-chat-item.js';
-
-type Item = HTMLElement & { props: { chat?: ItemChat; activo?: boolean } };
-type Campo = HTMLElement & { value: string };
+import type { Item, CampoChatLista } from './schemas.js';
 
 const FILTROS = ['todos', 'noleidos', 'grupos', 'directos'] as const;
 
@@ -37,7 +35,7 @@ function sincronizar(root: ShadowRoot, props: AvChatListaProps): void {
   banda.hidden = props.conexion === 'conectado';
   banda.dataset['estado'] = props.conexion;
   (banda.querySelector('span') as HTMLElement).textContent = props.conexion === 'conectando' ? t.conectando : t.desconectado;
-  const q = root.querySelector('.buscador') as Campo;
+  const q = root.querySelector('.buscador') as CampoChatLista;
   if ((q.value ?? '') !== props.q && !q.matches(':focus-within')) q.value = props.q;
 
   // filas: reconciliación por id (nunca se rehace la lista entera)
@@ -108,7 +106,7 @@ const AvChatLista = crearComponente<AvChatListaProps>(
         <div class="conexion" role="status" hidden><iswc-spinner></iswc-spinner><span></span></div>
         <div class="herramientas">
           <iswc-input class="buscador" type="search" clearable placeholder=${t.buscarChats} aria-label=${t.buscarChats}
-            oniswc-input=${(e: Event) => emitir(host, 'av-chat-lista-filtro', { q: (e.currentTarget as Campo).value ?? '' })}>
+            oniswc-input=${(e: Event) => emitir(host, 'av-chat-lista-filtro', { q: (e.currentTarget as CampoChatLista).value ?? '' })}>
             <iswc-icon slot="start" icon="mdi:magnify"></iswc-icon>
           </iswc-input>
           <div class="filtros" role="group" aria-label=${t.todos}>

@@ -7,6 +7,7 @@
  *     y se apaga al terminar. Si está ocupado por otra cosa, sube hasta +50.
  */
 import { serveDir } from '@std/http/file-server';
+import type { Servidor } from './schemas.js';
 
 const vivo = async (url: string) => {
   try {
@@ -17,8 +18,6 @@ const vivo = async (url: string) => {
     return false;
   }
 };
-
-export type Servidor = { base: string; apagar: () => Promise<void> };
 
 export async function asegurarServidor(raiz: string): Promise<Servidor> {
   const externa = Deno.env.get('E2E_BASE_URL');
@@ -34,7 +33,11 @@ export async function asegurarServidor(raiz: string): Promise<Servidor> {
       const ac = new AbortController();
       const srv = Deno.serve({ port, hostname: '127.0.0.1', signal: ac.signal, onListen: () => {} }, (req) => serveDir(req, { fsRoot: raiz, quiet: true }));
       console.log(`[e2e] servidor propio en ${url}`);
-      return { base: url, apagar: async () => { ac.abort(); await srv.finished; } };
+      const apagar = async (): Promise<void> => {
+        ac.abort();
+        await srv.finished;
+      };
+      return { base: url, apagar };
     } catch {
       /* puerto ocupado por otra cosa: el siguiente */
     }

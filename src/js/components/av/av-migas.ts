@@ -3,7 +3,7 @@
  */
 import { crearComponente, define, html } from '../../base/componente.js';
 import { paginaDe } from '../../consts/paginas.js';
-import type { AvMigasProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvMigasProps } from '../../consts/schemas/componentes/schemas.js';
 import { escuchar, hrefDe, rutaActual, VISTA_SESION } from '../../core/router.js';
 
 const AvMigas = crearComponente<AvMigasProps>(import.meta.url, 'av-migas', {}, (root, _props, host) => {

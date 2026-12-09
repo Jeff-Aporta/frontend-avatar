@@ -5,7 +5,7 @@
  * Emite `av-chat-adjunto-ver` y `av-chat-adjunto-quitar { id }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatAdjuntoProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatAdjuntoProps } from '../../consts/schemas/chat/schemas.js';
 import { tipoDeMime } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 

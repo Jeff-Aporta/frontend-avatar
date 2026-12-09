@@ -2,12 +2,11 @@
  * <av-tareas-grafica> — traduce las tareas del resumen a una dona en `av-grafica`.
  */
 import { crearComponente, define, el } from '../../../src/js/base/componente.js';
-import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes.schemas.js';
-import type { AvTareasGraficaProps } from '../../../src/js/consts/schemas/panel.schemas.js';
+import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes/schemas.js';
+import type { AvTareasGraficaProps } from '../../../src/js/consts/schemas/panel/schemas.js';
 import '../../../src/js/components/av/av-grafica.js';
 import { serieTareas } from '../utils/panel.js';
-
-type Grafica = HTMLElement & { props: Partial<AvGraficaProps> };
+import type { GraficaTareasGrafica } from './schemas.js';
 
 const tarjeta = ({ tareas: t }: AvTareasGraficaProps): Partial<AvGraficaProps> => {
   const serie = t ? serieTareas(t) : null;
@@ -26,12 +25,12 @@ const AvTareasGrafica = crearComponente<AvTareasGraficaProps>(
   'av-tareas-grafica',
   { tareas: null },
   (root, props) => {
-    const grafica = el('av-grafica') as Grafica;
+    const grafica = el('av-grafica') as GraficaTareasGrafica;
     root.append(grafica);
     grafica.props = tarjeta(props);
   },
   (root, props) => {
-    const grafica = root.querySelector('av-grafica') as Grafica | null;
+    const grafica = root.querySelector('av-grafica') as GraficaTareasGrafica | null;
     if (!grafica) return false;
     grafica.props = tarjeta(props);
     return true;

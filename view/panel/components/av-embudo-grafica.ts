@@ -3,12 +3,11 @@
  * en la cabecera.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes.schemas.js';
-import type { AvEmbudoGraficaProps } from '../../../src/js/consts/schemas/panel.schemas.js';
+import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes/schemas.js';
+import type { AvEmbudoGraficaProps } from '../../../src/js/consts/schemas/panel/schemas.js';
 import '../../../src/js/components/av/av-grafica.js';
 import { moneda, serieEmbudo } from '../utils/panel.js';
-
-type Grafica = HTMLElement & { props: Partial<AvGraficaProps> };
+import type { Grafica } from './schemas.js';
 
 const tarjeta = ({ clientes: c }: AvEmbudoGraficaProps): Partial<AvGraficaProps> => {
   const serie = c ? serieEmbudo(c) : null;

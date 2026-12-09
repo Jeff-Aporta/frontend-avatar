@@ -3,16 +3,15 @@
  * almacenamiento sin desplegar. Emite `av-almacenamiento-guardar { max_mb }`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvAlmacenamientoProps } from '../../../src/js/consts/schemas/admin.schemas.js';
-
-type Campo = HTMLElement & { value: string };
+import type { AvAlmacenamientoProps } from '../../../src/js/consts/schemas/admin/schemas.js';
+import type { CampoAlmacenamiento } from './schemas.js';
 
 const AvAlmacenamiento = crearComponente<AvAlmacenamientoProps>(
   import.meta.url,
   'av-almacenamiento',
   { maxMb: 30, topeMb: 95, archivos: null, bytes: null, ocupado: false },
   (root, props, host) => {
-    const guardar = () => emitir(host, 'av-almacenamiento-guardar', { max_mb: Number((root.querySelector('#limite') as Campo).value) });
+    const guardar = () => emitir(host, 'av-almacenamiento-guardar', { max_mb: Number((root.querySelector('#limite') as CampoAlmacenamiento).value) });
     root.append(html`
       <iswc-card variant="outlined" class="tarjeta" part="tarjeta">
         <strong slot="header"><iswc-icon icon="mdi:database-cog-outline"></iswc-icon> Archivos</strong>

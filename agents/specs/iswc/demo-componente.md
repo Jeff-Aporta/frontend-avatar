@@ -7,7 +7,7 @@ description: Escribir el playground .json (iswc-preview/v1) y registrar un compo
 
 El explorador (`view/demo/index.html`, generado por `scripts/build/paginas.ts`) es el `<iswc-doc-demo>` del kit: una SPA
 con el estado en `?s=` que `doc-demo-galeria` del kit alimenta con `view/demo/manifest.json`. El guardián
-`tests/vistas/demos.test.ts` valida cada `.json` con Zod (`src/js/consts/schemas/demo.schemas.ts`; la forma canónica
+`tests/vistas/demos.test.ts` valida cada `.json` con Zod (`src/js/consts/schemas/demo/schemas.ts`; la forma canónica
 completa es `@iswc/component-schemas`): lo que no valida se avisa y no se muestra.
 
 ## Forma

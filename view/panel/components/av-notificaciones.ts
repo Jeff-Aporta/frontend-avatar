@@ -3,7 +3,7 @@
  * Emite `av-notificaciones-leer { ids }` (vacío = todas); el shell llama al API y repinta.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvNotificacionesProps } from '../../../src/js/consts/schemas/panel.schemas.js';
+import type { AvNotificacionesProps } from '../../../src/js/consts/schemas/panel/schemas.js';
 
 const ICONO: Record<string, string> = { invitacion: 'mdi:account-plus-outline', tarea: 'mdi:checkbox-marked-circle-outline', mensaje: 'mdi:forum-outline' };
 

@@ -2,7 +2,7 @@
  * <av-precios> — planes y precios (tarjetas; el destacado resalta). «Suscribirse» emite `av-inicio-ir { vista: 'acceso' }`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvPreciosProps } from '../../../src/js/consts/schemas/inicio.schemas.js';
+import type { AvPreciosProps } from '../../../src/js/consts/schemas/inicio/schemas.js';
 
 const AvPrecios = crearComponente<AvPreciosProps>(import.meta.url, 'av-precios', { planes: [] }, (root, props, host) => {
   root.append(html`

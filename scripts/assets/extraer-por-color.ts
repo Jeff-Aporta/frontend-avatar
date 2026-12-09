@@ -11,6 +11,7 @@
 import sharp from 'sharp';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { Caja } from '../../src/js/core/schemas.js';
 
 const carpeta = Deno.args[0];
 if (!carpeta) throw new Error('uso: extraer-por-color.ts <carpeta del collage>');

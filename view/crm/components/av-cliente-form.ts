@@ -5,11 +5,10 @@
  * `av-cliente-form-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import { type AvClienteFormProps, ClienteDatosSchema, ETAPAS_CRM } from '../../../src/js/consts/schemas/crm.schemas.js';
+import { type AvClienteFormProps, ClienteDatosSchema, ETAPAS_CRM } from '../../../src/js/consts/schemas/crm/schemas.js';
 import { leerCampos, oNulo, oNumero } from '../utils/formulario.js';
 import { ETAPA_LABEL } from '../utils/crm.js';
-
-type DialogoEl = HTMLElement & { open: boolean };
+import type { DialogoEl } from './schemas.js';
 
 const AvClienteForm = crearComponente<AvClienteFormProps>(
   import.meta.url,

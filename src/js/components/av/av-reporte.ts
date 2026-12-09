@@ -4,13 +4,10 @@
  * Con sesión de un usuario real no pide código; sin sesión o con un perfil de prueba, sí.
  */
 import { avisar, crearComponente, define, html } from '../../base/componente.js';
-import type { AvReporteProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvReporteProps } from '../../consts/schemas/componentes/schemas.js';
 import { mensajeDe, perfilesPrueba } from '../../core/api.js';
 import { estado } from '../../core/estado.js';
-
-type Dialogo = HTMLElement & { open: boolean };
-type Campo = HTMLElement & { value: string };
-type Modulo = typeof import('../../core/reporte.js');
+import type { DialogoReporte, CampoReporte, Modulo } from './schemas.js';
 
 const MAX_ADJUNTOS = 8;
 const MAX_MB = 20;
@@ -59,13 +56,13 @@ const AvReporte = crearComponente<AvReporteProps>(import.meta.url, 'av-reporte',
     q<HTMLElement>('.enviado').hidden = true;
     q<HTMLElement>('#enviar').hidden = false;
     fallo('');
-    q<Dialogo>('#dialogo').open = true;
+    q<DialogoReporte>('#dialogo').open = true;
     q<HTMLElement>('#codigo').hidden = !(await pideCodigo());
     const m = await cargar();
     q<HTMLElement>('#capturar').hidden = !m.puedeCapturar();
   };
   const capturar = async () => {
-    const dialogo = q<Dialogo>('#dialogo');
+    const dialogo = q<DialogoReporte>('#dialogo');
     dialogo.open = false; // la captura no debe tapar la página con el propio diálogo
     try {
       agregar([await (await cargar()).capturarPantalla()]);
@@ -98,8 +95,8 @@ const AvReporte = crearComponente<AvReporteProps>(import.meta.url, 'av-reporte',
     q<HTMLElement>('.bitacora').replaceChildren(...s.avance.map((l) => html`<li><iswc-relative-time date=${l.fh} format="short"></iswc-relative-time> ${l.texto}</li>`));
   };
   const enviar = async () => {
-    const texto = q<Campo>('#texto').value?.trim() ?? '';
-    codigo = q<Campo>('#codigo').value ?? codigo;
+    const texto = q<CampoReporte>('#texto').value?.trim() ?? '';
+    codigo = q<CampoReporte>('#codigo').value ?? codigo;
     if (!texto && !adjuntos.length) return fallo('Cuenta qué pasó o adjunta una captura o una nota de voz.');
     const boton = q('#enviar');
     boton.toggleAttribute('loading', true);
@@ -107,7 +104,7 @@ const AvReporte = crearComponente<AvReporteProps>(import.meta.url, 'av-reporte',
       const r = await (await cargar()).enviarReporte(texto, adjuntos, codigo);
       adjuntos = [];
       pintarAdjuntos();
-      q<Campo>('#texto').value = '';
+      q<CampoReporte>('#texto').value = '';
       q<HTMLElement>('.formulario').hidden = true;
       q<HTMLElement>('.enviado').hidden = false;
       q<HTMLElement>('#enviar').hidden = true;
@@ -146,7 +143,7 @@ const AvReporte = crearComponente<AvReporteProps>(import.meta.url, 'av-reporte',
         <iswc-button id="actualizar" variant="outlined compact" color="neutral"><iswc-icon slot="start" icon="mdi:refresh"></iswc-icon>Ver avance</iswc-button>
       </div>
       <p class="error" role="alert" hidden></p>
-      <iswc-button slot="footer" variant="outlined compact" color="neutral" oniswc-click=${() => (q<Dialogo>('#dialogo').open = false)}>Cerrar</iswc-button>
+      <iswc-button slot="footer" variant="outlined compact" color="neutral" oniswc-click=${() => (q<DialogoReporte>('#dialogo').open = false)}>Cerrar</iswc-button>
       <iswc-button slot="footer" id="enviar" variant="compact" color="brand" oniswc-click=${() => void enviar()}>Enviar</iswc-button>
     </iswc-dialog>
   `);

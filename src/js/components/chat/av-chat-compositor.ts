@@ -12,16 +12,12 @@
  * Tras el primer pintado nunca se repinta: lo escrito y el foco no se pierden.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatCompositorProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatCompositorProps } from '../../consts/schemas/chat/schemas.js';
 import { duracionTexto, MAX_TEXTO, validarArchivo, validarTexto } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import './av-chat-emojis.js';
 import './av-chat-adjunto.js';
-
-type Area = HTMLElement & { value: string; focus(): void };
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Pendiente = { id: string; archivo: File; url: string; error: string };
-type Host = HTMLElement & { agregar?: (files: File[]) => void; enfocar?: () => void };
+import type { Area, ConPropsChatCompositor, Pendiente, Host } from './schemas.js';
 
 const borradores = new Map<string, string>();
 const MANTENER_MS = 320;
@@ -122,7 +118,7 @@ function montar(root: ShadowRoot, props: AvChatCompositorProps, host: Host): voi
   const pintarAdjuntos = () => {
     adjuntos.hidden = pendientes.length === 0;
     adjuntos.replaceChildren(...pendientes.map((p) => {
-      const el = document.createElement('av-chat-adjunto') as ConProps;
+      const el = document.createElement('av-chat-adjunto') as ConPropsChatCompositor;
       el.dataset['id'] = p.id;
       el.props = { adjunto: { id: p.id, nombre: p.archivo.name, mime: p.archivo.type || 'application/octet-stream', bytes: p.archivo.size, url: p.url, ancho: null, alto: null, duracion: null, onda: [] }, modo: 'previa', error: p.error };
       return el;

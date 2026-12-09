@@ -9,15 +9,14 @@
  * Progreso, marca y resaltado se actualizan sin repintar (la imagen no se recarga).
  */
 import { crearComponente, define, emitir, html, raw } from '../../base/componente.js';
-import type { AvChatBurbujaProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatBurbujaProps } from '../../consts/schemas/chat/schemas.js';
 import { formatearHtml, horaCorta, soloEmojis, textoLlamada } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import { ICONO_MARCA } from './marcas.js';
 import './av-chat-adjunto.js';
 import './av-chat-audio.js';
 import './av-chat-reacciones.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
+import type { ConProps } from './schemas.js';
 
 const PULSACION_MS = 480;
 
@@ -102,7 +101,11 @@ const AvChatBurbuja = crearComponente<AvChatBurbujaProps>(
             <div class="subida"><iswc-progress-bar id="progreso" value=${String(Math.round(m.progreso * 100))} label=${t.adjuntar}></iswc-progress-bar>
             <iswc-button variant="plain compact" color="neutral" title=${t.cancelar} aria-label=${t.cancelar} oniswc-click=${() => accion('cancelar-subida')}><iswc-icon icon="mdi:close"></iswc-icon></iswc-button></div>` : null}
           <iswc-button class="mas" variant="plain compact" color="neutral" title=${t.menu} aria-label=${t.menu} tabindex="-1"
-            oniswc-click=${(e: Event) => { e.stopPropagation(); const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); menu(r.left, r.bottom); }}><iswc-icon icon="mdi:chevron-down"></iswc-icon></iswc-button>
+            oniswc-click=${(e: Event) => {
+              e.stopPropagation();
+              const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+              menu(r.left, r.bottom);
+            }}><iswc-icon icon="mdi:chevron-down"></iswc-icon></iswc-button>
         </div>
         ${m.estado === 'fallido' ? html`<iswc-button class="fallo" variant="text compact" color="danger" onclick=${() => accion('reintentar')}><iswc-icon slot="start" icon="mdi:alert-circle-outline"></iswc-icon>${t.noEnviado} · <u>${t.reintentar}</u></iswc-button>` : null}
         <av-chat-reacciones id="reacciones" class="reacciones"></av-chat-reacciones>

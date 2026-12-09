@@ -5,7 +5,7 @@
  */
 import type { z } from '../../../src/js/base/zod.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
-import { type AvCrmProps, type Cliente, type ClienteDatos, ClienteSchema, type MiembroCrm, MiembroCrmSchema } from '../../../src/js/consts/schemas/crm.schemas.js';
+import { type AvCrmProps, type Cliente, type ClienteDatos, ClienteSchema, type MiembroCrm, MiembroCrmSchema } from '../../../src/js/consts/schemas/crm/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, mensajeDe } from '../../../src/js/core/api.js';
 import { filtrarTexto } from '../../../src/js/core/datos.js';
@@ -16,8 +16,7 @@ import { camposCliente, filasClientes, filtrarPorEtapa, moneda, tablaClientes, t
 import './av-embudo.js';
 import '../../../src/js/components/av/av-tabla.js';
 import './av-cliente-form.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
+import type { ConProps } from './schemas.js';
 
 /** Filas de un `query` de DER como JSON plano validado. */
 function filas<T>(schema: z.ZodType<T>, rows: unknown[]): T[] {
@@ -31,7 +30,7 @@ function filas<T>(schema: z.ZodType<T>, rows: unknown[]): T[] {
 }
 
 const AvCrm = crearComponente<AvCrmProps>(import.meta.url, 'av-crm', { id: null, version: 0 }, (root, props, host) => {
-  const h = host as unknown as ConProps;
+  const h = host;
   const iempresa = empresaActiva();
   const puedeEscribir = puede(estado.perfil, ACCION.gestionar);
   let clientes: Cliente[] = [];
@@ -94,7 +93,10 @@ const AvCrm = crearComponente<AvCrmProps>(import.meta.url, 'av-crm', { id: null,
       onav-crm-buscar=${(e: Event) => { texto = (e as CustomEvent<{ texto: string }>).detail.texto; pintar(); }}
       onav-crm-abrir=${(e: Event) => abrir(clientes.find((c) => c.icliente === Number((e as CustomEvent<{ id: unknown }>).detail.id)) ?? null)}
       onav-cliente-guardar=${alGuardar} onav-cliente-eliminar=${alEliminar}
-      onav-cliente-form-cerrar=${() => { $('form').props = { abierto: false }; if (props.id) ir('crm'); }}
+      onav-cliente-form-cerrar=${() => {
+        $('form').props = { abierto: false };
+        if (props.id) ir('crm');
+      }}
       onav-cliente-form-error=${(e: Event) => avisar((e as CustomEvent<{ mensaje: string }>).detail.mensaje, 'warning')}>
       <iswc-page-header id="cabecera">
         <av-escena slot="ilustracion" escena="crm"></av-escena>

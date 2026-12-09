@@ -5,11 +5,10 @@
  * Un refresco del resultado no repinta los campos (conserva foco y texto).
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvConversorProps } from '../../../src/js/consts/schemas/finanzas.schemas.js';
+import type { AvConversorProps } from '../../../src/js/consts/schemas/finanzas/schemas.js';
 import { formatoMoneda } from '../../../src/js/core/datos.js';
 import { equivalencias, monedasConTasa } from '../utils/finanzas.js';
-
-type Campo = HTMLElement & { value: string };
+import type { Campo } from './schemas.js';
 
 function pintarResultado(root: ShadowRoot, props: AvConversorProps): void {
   const caja = root.querySelector('.resultado') as HTMLElement;

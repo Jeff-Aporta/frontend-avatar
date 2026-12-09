@@ -4,26 +4,23 @@
  * sugerencias de la última respuesta como chips que envían esa pregunta.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import { z } from '../../../src/js/base/zod.js';
-import { RespuestaAsistenteSchema } from '../../../src/js/consts/schemas/api.schemas.js';
-import { type AvAsistenteProps, ConsultaSchema } from '../../../src/js/consts/schemas/asistente.schemas.js';
+
+import { RespuestaAsistenteSchema } from '../../../src/js/consts/schemas/api/schemas.js';
+import { type AvAsistenteProps, ConsultaSchema } from '../../../src/js/consts/schemas/asistente/schemas.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { filas } from '../../../src/js/core/datos.js';
 import { empresaActiva, estado } from '../../../src/js/core/estado.js';
 import { idLocal, preguntaValida, SUGERENCIAS_INICIALES, turnosDe } from '../utils/avo.js';
 import './av-avo-mensaje.js';
+import type { ConProps, AreaEl, Host } from './schemas.js';
 
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type AreaEl = HTMLElement & { value: string; focus(): void };
 /** Host con `props` que se lee completo y se escribe parcial (mezcla con lo anterior). */
-type Host = HTMLElement & { get props(): AvAsistenteProps; set props(v: Partial<AvAsistenteProps>) };
-
 const AvAsistente = crearComponente<AvAsistenteProps>(
   import.meta.url,
   'av-asistente',
   { id: null, version: 0, turnos: [], sugerencias: [], pensando: false, cargando: true, error: '' },
   (root, props, host) => {
-    const h = host as unknown as Host;
+    const h = host;
     const nombre = estado.yo?.nombre ?? estado.yo?.iusuario ?? '';
     const preguntar = async (texto: string) => {
       const pregunta = preguntaValida(texto);

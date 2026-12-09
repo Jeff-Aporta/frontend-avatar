@@ -7,6 +7,7 @@
 //   W-PLAT-10  una vista privada sin sesión muestra el acceso con el login del kit
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 import { abrir, esperar } from '../../scripts/gate/e2e/harness.ts';
+import type { Caja } from '../../src/js/core/schemas.js';
 
 let s: Awaited<ReturnType<typeof abrir>>;
 

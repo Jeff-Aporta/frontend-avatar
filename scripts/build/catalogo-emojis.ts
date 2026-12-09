@@ -4,9 +4,8 @@
  * de pelo y tono, que no son emojis elegibles por sí solos.
  */
 import { CURADOS } from './emojis-curados.ts';
-
-export type Emojibase = { emoji: string; hexcode: string; label: string; tags?: string[]; group?: number; subgroup?: number; order?: number };
-export type EmojiCatalogo = { id: string; k: string; categoria: string; grupo: string; es: string; en: string; tagsEs: string[]; tagsEn: string[] };
+import type { Emojibase, EmojiCatalogo } from './schemas.js';
+import type { Grupo } from '../../src/js/components/av/schemas.js';
 
 /** Grupo de emojibase → categoría; las banderas van con símbolos porque el selector no tiene categoría propia para ellas. */
 const CATEGORIA_DE_GRUPO: Record<number, string> = { 0: 'caras', 1: 'gestos', 3: 'naturaleza', 4: 'comida', 5: 'viajes', 6: 'actividades', 7: 'objetos', 8: 'simbolos', 9: 'simbolos' };

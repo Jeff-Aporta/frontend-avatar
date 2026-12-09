@@ -5,26 +5,24 @@
  * `av-integrante-agregar { iequipo, iusuario, rol }` y `av-integrante-quitar { iequipo, iusuario }`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvEquiposProps, Equipo } from '../../../src/js/consts/schemas/organizacion.schemas.js';
-import { ROLES_EQUIPO } from '../../../src/js/consts/schemas/organizacion.schemas.js';
+import type { AvEquiposProps, Equipo } from '../../../src/js/consts/schemas/organizacion/schemas.js';
+import { ROLES_EQUIPO } from '../../../src/js/consts/schemas/organizacion/schemas.js';
 import { candidatos, colorEquipo, etiquetaRol, nombreDe } from '../utils/organizacion.js';
-
-type Campo = HTMLElement & { value: string };
-type Dialogo = HTMLElement & { open: boolean; show(): void; hide(): void };
+import type { CampoEquipos, DialogoEquipos } from './schemas.js';
 
 const AvEquipos = crearComponente<AvEquiposProps>(import.meta.url, 'av-equipos', { items: [], miembros: [], cargando: false, puedeGestionar: false, ocupado: false, error: '' }, (root, props, host) => {
   let editando: Equipo | null = null;
   const abrirForm = (e: Equipo | null) => {
     editando = e;
     (root.querySelector('#f-titulo') as HTMLElement).textContent = e ? 'Editar equipo' : 'Nuevo equipo';
-    (root.querySelector('#f-nombre') as Campo).value = e?.nombre ?? '';
-    (root.querySelector('#f-descripcion') as Campo).value = e?.descripcion ?? '';
-    (root.querySelector('#f-color') as Campo).value = e?.color && /^#[0-9a-fA-F]{6}$/.test(e.color) ? e.color : '#2563eb';
+    (root.querySelector('#f-nombre') as CampoEquipos).value = e?.nombre ?? '';
+    (root.querySelector('#f-descripcion') as CampoEquipos).value = e?.descripcion ?? '';
+    (root.querySelector('#f-color') as CampoEquipos).value = e?.color && /^#[0-9a-fA-F]{6}$/.test(e.color) ? e.color : '#2563eb';
     (root.querySelector('#f-aviso') as HTMLElement).hidden = true;
-    (root.querySelector('#form') as Dialogo).show();
+    (root.querySelector('#form') as DialogoEquipos).show();
   };
   const guardar = () => {
-    const nombre = (root.querySelector('#f-nombre') as Campo).value.trim();
+    const nombre = (root.querySelector('#f-nombre') as CampoEquipos).value.trim();
     const aviso = root.querySelector('#f-aviso') as HTMLElement;
     if (!nombre) {
       aviso.textContent = 'El nombre es obligatorio';
@@ -32,11 +30,11 @@ const AvEquipos = crearComponente<AvEquiposProps>(import.meta.url, 'av-equipos',
       return;
     }
     aviso.hidden = true;
-    emitir(host, 'av-equipo-guardar', { iequipo: editando?.iequipo ?? null, nombre, descripcion: (root.querySelector('#f-descripcion') as Campo).value.trim() || null, color: (root.querySelector('#f-color') as Campo).value || null });
+    emitir(host, 'av-equipo-guardar', { iequipo: editando?.iequipo ?? null, nombre, descripcion: (root.querySelector('#f-descripcion') as CampoEquipos).value.trim() || null, color: (root.querySelector('#f-color') as CampoEquipos).value || null });
   };
   const agregar = (e: Equipo, i: number) => {
-    const iusuario = (root.querySelector(`#cand-${i}`) as Campo | null)?.value;
-    const rol = (root.querySelector(`#rolc-${i}`) as Campo | null)?.value ?? 'integrante';
+    const iusuario = (root.querySelector(`#cand-${i}`) as CampoEquipos | null)?.value;
+    const rol = (root.querySelector(`#rolc-${i}`) as CampoEquipos | null)?.value ?? 'integrante';
     if (!iusuario) return;
     emitir(host, 'av-integrante-agregar', { iequipo: e.iequipo, iusuario, rol: ROLES_EQUIPO.includes(rol as (typeof ROLES_EQUIPO)[number]) ? rol : 'integrante' });
   };
@@ -97,7 +95,7 @@ const AvEquipos = crearComponente<AvEquiposProps>(import.meta.url, 'av-equipos',
           <iswc-input id="f-color" type="color" label="Color" value="#2563eb"></iswc-input>
           <iswc-callout id="f-aviso" color="danger" hidden></iswc-callout>
         </div>
-        <iswc-button slot="footer" variant="outlined compact" color="neutral" oniswc-click=${() => (root.querySelector('#form') as Dialogo).hide()}>Cancelar</iswc-button>
+        <iswc-button slot="footer" variant="outlined compact" color="neutral" oniswc-click=${() => (root.querySelector('#form') as DialogoEquipos).hide()}>Cancelar</iswc-button>
         <iswc-button variant="compact" slot="footer" id="f-guardar" color="brand" ?loading=${props.ocupado} oniswc-click=${guardar}>Guardar</iswc-button>
       </iswc-dialog>
     </section>

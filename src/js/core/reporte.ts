@@ -6,6 +6,8 @@ import { z } from '../base/zod.js';
 import { reportes } from './api.js';
 import { leerBitacora } from './bitacora.js';
 import { empresaActiva, estado } from './estado.js';
+import type { Enviado } from './schemas.js';
+import type { Estado } from '../schemas.js';
 
 const MAX_HTML = 400 * 1024;
 const JWT = /eyJ[\w-]+\.[\w-]+\.[\w-]+/g;
@@ -150,8 +152,6 @@ export async function grabarVoz(): Promise<() => Promise<File>> {
     grabadora.stop();
   });
 }
-
-export type Enviado = { ierror: number; token: string; estado: string };
 
 /** La fila que devuelve el API al mandar un reporte. */
 const ZEnviado = z.object({ ierror: z.number(), token: z.string(), estado: z.string() });

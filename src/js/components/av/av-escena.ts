@@ -11,9 +11,10 @@
  * `etiqueta`. Escala con el ancho del host.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvEscenaProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvEscenaProps } from '../../consts/schemas/componentes/schemas.js';
 import { COLLAGES } from '../../consts/collages.js';
-import { animacionCss, type Capa, ESCENAS, srcsetRetazo, urlPieza } from '../../core/escenas.js';
+import { animacionCss, ESCENAS, srcsetRetazo, urlPieza } from '../../core/escenas.js';
+import type { Capa } from '../../core/schemas.js';
 
 /** Capas de fondo que no se halan: estructura del collage, no piezas. */
 const FIJAS = new Set(['reticula', 'linea-h', 'linea-v', 'sombra', 'base']);

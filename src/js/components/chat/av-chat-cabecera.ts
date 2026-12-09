@@ -6,7 +6,7 @@
  * Un cambio de estado solo reescribe esa línea (no repinta la cabecera).
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatCabeceraProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatCabeceraProps } from '../../consts/schemas/chat/schemas.js';
 import { textos } from '../../chat/textos.js';
 
 const AvChatCabecera = crearComponente<AvChatCabeceraProps>(

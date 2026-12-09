@@ -12,7 +12,7 @@ import { soloPestana } from '../../../src/js/components/av/av-pestanas.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { escucharIntencion } from '../../../src/js/base/intencion.js';
 import { z } from '../../../src/js/base/zod.js';
-import { AlertaStockSchema, type AvInventarioProps, type ClientePedido, ClientePedidoSchema, type ItemPedido, ItemPedidoSchema, type Movimiento, type MovimientoDatos, MovimientoSchema, type Pedido, type PedidoDatos, PedidoSchema, type Producto, type ProductoDatos, ProductoSchema, type Proveedor, type ProveedorDatos, ProveedorSchema, ResumenInventarioSchema } from '../../../src/js/consts/schemas/inventario.schemas.js';
+import { AlertaStockSchema, type AvInventarioProps, type ClientePedido, ClientePedidoSchema, type ItemPedido, ItemPedidoSchema, type Movimiento, type MovimientoDatos, MovimientoSchema, type Pedido, type PedidoDatos, PedidoSchema, type Producto, type ProductoDatos, ProductoSchema, type Proveedor, type ProveedorDatos, ProveedorSchema, ResumenInventarioSchema } from '../../../src/js/consts/schemas/inventario/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { filas, filtrarTexto } from '../../../src/js/core/datos.js';
@@ -25,10 +25,8 @@ import './av-producto-form.js';
 import './av-movimiento-form.js';
 import './av-pedido-form.js';
 import './av-proveedor-form.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Detalle<T> = CustomEvent<T>;
-type Entidad = 'productos' | 'movimientos' | 'pedidos' | 'proveedores';
+import type { ConProps, Detalle, Entidad } from './schemas.js';
+import type { Entrada } from '../../../src/js/core/schemas.js';
 
 const PESTANAS: readonly Entidad[] = ['productos', 'movimientos', 'pedidos', 'proveedores'];
 
@@ -258,7 +256,10 @@ const AvInventario = crearComponente<AvInventarioProps>(import.meta.url, 'av-inv
   root.append(html`
     <div class="pagina" part="pagina"
       onav-inventario-buscar=${buscar} onav-inventario-abrir=${abrir} onav-inventario-accion=${accion}
-      onav-producto-mover=${(e: Event) => { const d = (e as Detalle<{ iproducto: number; tipo: string }>).detail; if (puedeEscribir) abrirMovimiento(d.iproducto, d.tipo); }}
+      onav-producto-mover=${(e: Event) => {
+        const d = (e as Detalle<{ iproducto: number; tipo: string }>).detail;
+        if (puedeEscribir) abrirMovimiento(d.iproducto, d.tipo);
+      }}
       onav-producto-guardar=${guardarProducto} onav-producto-form-cerrar=${cerrar('form-producto')} onav-producto-form-error=${aviso}
       onav-movimiento-guardar=${guardarMovimiento} onav-movimiento-form-cerrar=${cerrar('form-movimiento')} onav-movimiento-form-error=${aviso}
       onav-pedido-guardar=${guardarPedido} onav-pedido-eliminar=${eliminarPedido} onav-pedido-form-cerrar=${cerrar('form-pedido')} onav-pedido-form-error=${aviso}

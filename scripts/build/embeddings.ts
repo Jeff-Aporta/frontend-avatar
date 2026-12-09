@@ -21,16 +21,18 @@ import { calibracionDe } from '../../src/js/core/calibracion.ts';
 import { MODELO_LOCAL } from '../../src/js/core/ia-local.ts';
 import { codificar } from '../../src/js/core/semantica.ts';
 import { cargarConsultas, cargarEmojis, Vectores } from '../bench/datos.ts';
-import { ajustar, type Receta } from './aplanado-ajuste.ts';
+import { ajustar } from './aplanado-ajuste.ts';
 import { catalogoServido } from './catalogo-emojis.ts';
 import { frasesDe, nombreDe, palabrasDe, vectorDeFrases } from './corpus-emojis.ts';
+import type { Item } from './schemas.js';
+import type { Receta } from './schemas.js';
+import type { Corpus } from '../../src/js/core/schemas.js';
 
 const ROOT = join(import.meta.dirname!, '..', '..');
 const MODELO = 'Xenova/bge-m3';
 const CACHE = join(ROOT, '.tmp', 'embeddings-cache.json');
 env.cacheDir = join(ROOT, '.tmp', 'modelos');
 
-type Item = { id: string; texto: string } & Record<string, unknown>;
 const CORPUS: Record<string, Item[]> = {
   comandos: COMANDOS.map((c) => ({ ...c, texto: textoDe(c) })),
 };

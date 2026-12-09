@@ -9,23 +9,20 @@
  * Cambiar de chat o abrir el formulario nunca rehace el chat (repintado parcial).
  */
 import { avisar, crearComponente, define, html } from '../../../src/js/base/componente.js';
-import { type AvCanalesProps, EquipoOpcionSchema } from '../../../src/js/consts/schemas/canales.schemas.js';
+import { type AvCanalesProps, EquipoOpcionSchema } from '../../../src/js/consts/schemas/canales/schemas.js';
 import { z } from '../../../src/js/base/zod.js';
 import { sinEmpresa, sinPermiso } from '../../../src/js/consts/estados.js';
 import { controller, mensajeDe } from '../../../src/js/core/api.js';
 import { empresaActiva, estado } from '../../../src/js/core/estado.js';
 import { ACCION, puede } from '../../../src/js/core/permisos.js';
 import { ir, tomarIntencion } from '../../../src/js/core/router.js';
-import type { ChatBackend } from '../../../src/js/chat/backend.js';
+
 import { crearBackendAvatar } from '../../../src/js/chat/backend-avatar.js';
 import { crearBackendDemo } from '../../../src/js/chat/backend-demo.js';
 import { detener, fuenteDe } from '../../../src/js/notificaciones/centro.js';
 import { apiChatPendiente, chatDeRuta, estadoCanales } from '../utils/canales.js';
 import './av-canal-form.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type ChatEl = ConProps & { backend: ChatBackend | null; recargar(abrir?: string | null): Promise<void>; abrirPanel(p: 'nuevo' | 'grupo'): void };
-type Host = HTMLElement & { props: Partial<AvCanalesProps>; __backend?: ChatBackend | null; __empresa?: number | null; __ruta?: (e: Event) => void };
+import type { ConProps, ChatEl, Host } from './schemas.js';
 
 const AvCanales = crearComponente<AvCanalesProps>(
   import.meta.url,

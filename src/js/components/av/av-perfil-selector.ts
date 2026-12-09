@@ -5,15 +5,11 @@
  * rápido; sin sesión no pinta botón: los perfiles están en la pestaña «Entrar como…» del acceso.
  */
 import { avisar, crearComponente, define, html } from '../../base/componente.js';
-import type { AvPerfilSelectorProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvPerfilSelectorProps } from '../../consts/schemas/componentes/schemas.js';
 import { cambiarPerfil, iniciarSesion, mensajeDe, perfilesPrueba } from '../../core/api.js';
 import { tieneCuenta } from '../../core/cuentas.js';
 import { destinoTrasAcceso, ir, rutaActual, VISTAS_PRIVADAS } from '../../core/router.js';
-
-type Dialogo = HTMLElement & { open: boolean };
-type Campo = HTMLElement & { value: string; focus(): void };
-type Host = HTMLElement & { props: Partial<AvPerfilSelectorProps> };
-type Pedido = { usuario: string; fin?: () => void };
+import type { Dialogo, Campo, Host, Pedido } from './schemas.js';
 
 /** Entra y sigue: en una vista privada recarga con la nueva sesión; en una pública va al destino recordado. */
 async function entrarCon(usuario: string, pin: string): Promise<void> {

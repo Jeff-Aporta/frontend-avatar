@@ -1,6 +1,7 @@
+
 /**
  * valores.ts — los vocabularios de la app: los valores que viajan al API (tipos de movimiento y de pedido, roles) y los
- * de las pestañas. Viven aquí y no en los `*.schemas.ts` (que declaran las formas) para que los schemas no redeclaren
+ * de las pestañas. Viven aquí y no en los `schemas.ts` (que declaran las formas) para que los schemas no redeclaren
  * los nombres de las entidades del contrato, que son los del API (`GET {api}/public-controllers`).
  */
 

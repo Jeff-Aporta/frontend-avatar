@@ -3,7 +3,7 @@
  * con la regla de descarga y el modelo estándar del kit. Sin él (o con un pin que aún no lo publica) devuelve null y la búsqueda
  * sigue por palabra. `MODELO_LOCAL` queda aquí porque los scripts de horneado corren sin navegador: debe ser el del kit.
  */
-import type { IaKit, LoaderIa } from '../consts/schemas/demo.schemas.js';
+import type { IaKit, LoaderIa } from '../consts/schemas/demo/schemas.js';
 
 export const MODELO_LOCAL = 'Xenova/paraphrase-multilingual-MiniLM-L12-v2';
 

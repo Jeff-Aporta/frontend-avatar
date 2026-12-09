@@ -3,7 +3,7 @@
  * (también con flechas del teclado), tiempo y velocidad 1× / 1.5× / 2×. Solo un audio suena a la vez en la página.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvChatAudioProps } from '../../consts/schemas/chat.schemas.js';
+import type { AvChatAudioProps } from '../../consts/schemas/chat/schemas.js';
 import { duracionTexto } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 

@@ -2,8 +2,8 @@
  * tareas.ts — dominio de la vista `proyectos` (sin DOM): color por prioridad, vencimiento, orden de tarjetas, columnas
  * por defecto de un proyecto nuevo, etiquetas y lectura de formularios. Los componentes solo pintan lo que esto devuelve.
  */
-import type { TareaTablero } from '../../../src/js/consts/schemas/api.schemas.js';
-import type { Columna, Miembro } from '../../../src/js/consts/schemas/proyectos.schemas.js';
+import type { TareaTablero } from '../../../src/js/consts/schemas/api/schemas.js';
+import type { Columna, Miembro } from '../../../src/js/consts/schemas/proyectos/schemas.js';
 
 /** Prioridades en orden de urgencia (de más a menos). */
 export const PRIORIDADES = ['urgente', 'alta', 'media', 'baja'] as const;

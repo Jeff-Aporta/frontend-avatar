@@ -6,8 +6,8 @@
  */
 import { z } from '../../../src/js/base/zod.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
-import { TableroSchema, type TareaTablero } from '../../../src/js/consts/schemas/api.schemas.js';
-import { type AvProyectosProps, type Columna, ColumnaSchema, type Comentario, ComentarioSchema, type Equipo, EquipoSchema, type Miembro, MiembroSchema, type Proyecto, type ProyectoDatos, ProyectoSchema, type TareaDatos } from '../../../src/js/consts/schemas/proyectos.schemas.js';
+import { TableroSchema, type TareaTablero } from '../../../src/js/consts/schemas/api/schemas.js';
+import { type AvProyectosProps, type Columna, ColumnaSchema, type Comentario, ComentarioSchema, type Equipo, EquipoSchema, type Miembro, MiembroSchema, type Proyecto, type ProyectoDatos, ProyectoSchema, type TareaDatos } from '../../../src/js/consts/schemas/proyectos/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { empresaActiva, estado } from '../../../src/js/core/estado.js';
@@ -18,10 +18,7 @@ import './av-tablero.js';
 import './av-tarea-form.js';
 import './av-tarea-detalle.js';
 import './av-proyecto-form.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type SelectEl = HTMLElement & { value: string };
-type Tablero = z.infer<typeof TableroSchema>;
+import type { ConProps, SelectEl, Tablero } from './schemas.js';
 
 /** Filas de un `query` de DER como JSON plano validado. */
 function filas<T>(schema: z.ZodType<T>, rows: unknown[]): T[] {
@@ -35,7 +32,7 @@ function filas<T>(schema: z.ZodType<T>, rows: unknown[]): T[] {
 }
 
 const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proyectos', { id: null, version: 0 }, (root, props, host) => {
-  const h = host as unknown as ConProps;
+  const h = host;
   const iempresa = empresaActiva();
   const perfil = estado.perfil;
   const puedeTareas = puede(perfil, ACCION.tareas);

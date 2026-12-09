@@ -5,7 +5,7 @@
  * agrega el nombre en Orbitron y con `animado` un brillo recorre la cinta. Escala con el font-size del contexto: em.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvLogoProps } from '../../consts/schemas/componentes.schemas.js';
+import type { AvLogoProps } from '../../consts/schemas/componentes/schemas.js';
 
 const AvLogo = crearComponente<AvLogoProps>(import.meta.url, 'av-logo', { wordmark: false, animado: false }, (root, props, host) => {
   // Se usa sobre todo como marcado (`<av-logo wordmark animado>`): los atributos booleanos equivalen a las props.

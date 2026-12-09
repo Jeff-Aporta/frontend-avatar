@@ -3,7 +3,7 @@
  * con foto) que laten en ola (alpha 0.7 ↔ 1) alrededor de un núcleo con radar, el título, un texto y tres cifras. Las fotos se cargan perezosas.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvComunidadProps } from '../../../src/js/consts/schemas/inicio.schemas.js';
+import type { AvComunidadProps } from '../../../src/js/consts/schemas/inicio/schemas.js';
 
 const AvComunidad = crearComponente<AvComunidadProps>(import.meta.url, 'av-comunidad', { titulo: '', texto: '', personas: [], cifras: [] }, (root, props) => {
   const total = props.personas.length || 1;

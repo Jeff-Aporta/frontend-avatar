@@ -4,7 +4,7 @@
  * sus tags y nombrar sus categorías. Un componente nuevo entra con su línea en `manifest.json`.
  */
 import { KIT_TAGS, tagsArranque } from '../../../src/js/kit-tags.js';
-import type { LoaderGaleria } from '../../../src/js/consts/schemas/demo.schemas.js';
+import type { LoaderGaleria } from '../../../src/js/consts/schemas/demo/schemas.js';
 
 /** Categoría → rótulo: el orden de las claves es el del catálogo. */
 const CATEGORIAS: Record<string, string> = {

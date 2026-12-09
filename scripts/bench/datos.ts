@@ -6,13 +6,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { env, pipeline } from 'npm:@huggingface/transformers@3.7.6';
 import { MODELO_LOCAL } from '../../src/js/core/ia-local.ts';
-import { armarCatalogo, type EmojiCatalogo, type Emojibase } from '../build/catalogo-emojis.ts';
+import { armarCatalogo } from '../build/catalogo-emojis.ts';
+import type { Consulta, Extractor } from './schemas.js';
+import type { EmojiCatalogo, Emojibase } from '../build/schemas.js';
 
 export const ROOT = join(import.meta.dirname!, '..', '..');
 const BENCH = join(ROOT, '.tmp', 'bench');
 env.cacheDir = join(ROOT, '.tmp', 'modelos');
-
-export type Consulta = { q: string; idioma: 'es' | 'en'; tipo: string; parte: 'ajuste' | 'prueba'; muy: string[]; algo: string[] };
 
 const sinVs = (e: string): string => e.replace('️', '');
 
@@ -21,6 +21,12 @@ export function cargarConsultas(): Consulta[] {
   const crudo = JSON.parse(readFileSync(join(ROOT, 'tests', 'vistas', 'fixtures', 'emojis-evaluacion.json'), 'utf8')) as (Omit<Consulta, 'muy' | 'algo'> & { muy: string; algo: string })[];
   const partir = (s: string): string[] => s.split(' ').filter(Boolean).map(sinVs);
   return crudo.map((c) => ({ ...c, muy: partir(c.muy), algo: partir(c.algo) }));
+}
+
+/** El modelo de transformers cumple el contrato `Extractor` (una funcion que devuelve `{ data }`). */
+function extractorDe(modelo: unknown): Extractor {
+  if (typeof modelo !== 'function') throw new Error('bench: el modelo de embeddings no es una funcion');
+  return modelo as Extractor;
 }
 
 async function nombres(idioma: string): Promise<Emojibase[]> {
@@ -35,8 +41,6 @@ export async function cargarEmojis(): Promise<EmojiCatalogo[]> {
   const [es, en] = await Promise.all([nombres('es'), nombres('en')]);
   return armarCatalogo(es, en);
 }
-
-type Extractor = (t: string, o: object) => Promise<{ data: Float32Array }>;
 
 /** Vectoriza de a uno, como el navegador, con caché por texto en un binario de Float32. */
 export class Vectores {
@@ -54,10 +58,11 @@ export class Vectores {
   async de(textos: string[]): Promise<Float32Array[]> {
     const faltan = [...new Set(textos)].filter((t) => !this.#mapa.has(t));
     if (faltan.length) {
-      this.#extraer ??= await pipeline('feature-extraction', MODELO_LOCAL, { dtype: 'q8' }) as unknown as Extractor;
+      this.#extraer ??= extractorDe(await pipeline('feature-extraction', MODELO_LOCAL, { dtype: 'q8' }));
+      const extraer = this.#extraer;
       console.error(`[bench] vectorizando ${faltan.length} textos…`);
       for (const t of faltan) {
-        const r = await this.#extraer(t, { pooling: 'mean', normalize: true });
+        const r = await extraer(t, { pooling: 'mean', normalize: true });
         this.#mapa.set(t, Float32Array.from(r.data));
         this.#nuevos++;
         if (this.#nuevos >= 1000) this.guardar();

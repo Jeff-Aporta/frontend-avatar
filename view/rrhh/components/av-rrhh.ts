@@ -11,7 +11,7 @@
 import { soloPestana } from '../../../src/js/components/av/av-pestanas.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { escucharIntencion } from '../../../src/js/base/intencion.js';
-import { type Asistencia, AsistenciaSchema, type AvRrhhProps, type Empleado, type EmpleadoDatos, EmpleadoSchema, type MarcaAsistencia, type MiembroRrhh, MiembroRrhhSchema, ResumenRrhhSchema, type Solicitud, type SolicitudDatos, SolicitudSchema } from '../../../src/js/consts/schemas/rrhh.schemas.js';
+import { type Asistencia, AsistenciaSchema, type AvRrhhProps, type Empleado, type EmpleadoDatos, EmpleadoSchema, type MarcaAsistencia, type MiembroRrhh, MiembroRrhhSchema, ResumenRrhhSchema, type Solicitud, type SolicitudDatos, SolicitudSchema } from '../../../src/js/consts/schemas/rrhh/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { fechaISO, filas, filtrarTexto, hoyISO } from '../../../src/js/core/datos.js';
@@ -24,10 +24,7 @@ import '../../../src/js/components/av/av-tabla.js';
 import './av-solicitudes.js';
 import './av-empleado-form.js';
 import './av-solicitud-form.js';
-
-type ConProps = HTMLElement & { props: Record<string, unknown> };
-type Detalle<T> = CustomEvent<T>;
-type Entidad = 'empleados' | 'asistencias';
+import type { ConProps, Detalle, Entidad } from './schemas.js';
 
 const PESTANAS = ['general', 'empleados', 'asistencia', 'solicitudes'] as const;
 

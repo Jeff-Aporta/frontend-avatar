@@ -9,10 +9,14 @@
 //   W-INV-08  validación de proveedor y productos que surte
 //   W-INV-09  búsqueda por texto
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import type { Enviado } from '../../src/js/core/schemas.js';
+import type { Entrada } from '../../src/js/core/schemas.js';
+import type { Pedido } from '../../src/js/components/av/schemas.js';
+import { ColumnaTablaSchema } from '../../src/js/consts/schemas/componentes/schemas.ts';
 
 const v = await import('../../dist/cdn/view/inventario/utils/inventario.min.mjs');
 const { filtrarTexto } = await import('../../dist/cdn/js/core/datos.min.mjs');
-const { MovimientoDatosSchema, PedidoDatosSchema, ProveedorDatosSchema } = await import('../../dist/cdn/js/consts/schemas/inventario.schemas.min.mjs');
+const { MovimientoDatosSchema, PedidoDatosSchema, ProveedorDatosSchema } = await import('../../dist/cdn/js/consts/schemas/inventario/schemas.min.mjs');
 
 const PROV = [{ iproveedor: 1, iempresa: 1, nombre: 'TecnoSuministros' }, { iproveedor: 2, iempresa: 1, nombre: 'ElectroParts' }];
 const P = [
@@ -32,7 +36,8 @@ export default definirPruebas([
       const filas = v.filasProductos(P, PROV);
       eq('proveedor por nombre', filas.map((f: { proveedor: string }) => f.proveedor), ['TecnoSuministros', 'ElectroParts', 'TecnoSuministros', '']);
       eq('nivel con mínimo', filas[0].nivel, 'Stock bajo · mín 5');
-      const acciones = (v.columnasInventario('productos').find((c: { field: string }) => c.field === 'acciones') as unknown as { acciones: { accion: string; mostrar?: (x: unknown) => boolean }[] }).acciones;
+      const columna = ColumnaTablaSchema.array().parse(v.columnasInventario('productos')).find((c) => c.field === 'acciones');
+      const acciones = columna?.acciones ?? [];
       const aplican = (f: Record<string, unknown>) => acciones.filter((a) => !a.mostrar || a.mostrar(f)).map((a) => a.accion);
       eq('con stock: entrada y salida', aplican(filas[0]), ['entrada', 'salida']);
       eq('agotado: solo entrada', aplican(filas[2]), ['entrada']);

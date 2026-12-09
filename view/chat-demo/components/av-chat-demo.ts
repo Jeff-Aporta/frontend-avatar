@@ -6,15 +6,12 @@
  */
 import { avisar, crearComponente, define, html } from '../../../src/js/base/componente.js';
 import { apiUrl } from '../../../src/js/consts/config.js';
-import type { AvChatDemoProps } from '../../../src/js/consts/schemas/chat.schemas.js';
-import type { ChatBackend } from '../../../src/js/chat/backend.js';
-import { type BackendDemo, crearBackendDemo, personasDemo } from '../../../src/js/chat/backend-demo.js';
+import type { AvChatDemoProps } from '../../../src/js/consts/schemas/chat/schemas.js';
+import { crearBackendDemo, personasDemo } from '../../../src/js/chat/backend-demo.js';
 import { fuenteDe } from '../../../src/js/notificaciones/centro.js';
 import { personaInicial, personaPedida, primeraLibre, raizSala, recordarPersona, urlComo } from '../utils/demo.js';
-
-type ChatEl = HTMLElement & { backend: ChatBackend | null; props: Record<string, unknown> };
-type Campo = HTMLElement & { value: string };
-type Host = HTMLElement & { __backend?: ChatBackend | null };
+import type { ChatEl, Campo, Host } from './schemas.js';
+import type { BackendDemo, ChatBackend } from '../../../src/js/chat/schemas.js';
 
 function montar(root: ShadowRoot, props: AvChatDemoProps, hostEl: HTMLElement): void {
   const host = hostEl as Host;

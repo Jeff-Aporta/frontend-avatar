@@ -13,9 +13,11 @@
  *
  * Las vistas privadas exigen sesión: sin ella se va a `acceso` recordando el destino.
  */
-import type { Ruta } from '../consts/schemas/componentes.schemas.js';
+import type { Ruta } from '../consts/schemas/componentes/schemas.js';
 import { interpretar, metasDe, PAGINAS, paginaDe, rutaDe, URL_PUBLICA, vistaDeRuta } from '../consts/paginas.js';
 import { tagsDeVista } from '../kit-tags.js';
+import type { Loader } from './schemas.js';
+import type { Vista } from '../schemas.js';
 
 /** Vistas que exigen sesión (de la tabla de páginas). */
 export const VISTAS_PRIVADAS: readonly string[] = PAGINAS.filter((p) => p.privada).map((p) => p.vista);
@@ -98,8 +100,6 @@ export function actualizarMetas(vista: string, id: string | null = null): void {
 }
 
 const pedidas = new Map<string, Promise<unknown>>();
-type Loader = { load(...tags: string[]): Promise<unknown> };
-
 /** Pide al loader del kit una vista (sus `iswc-*` y sus componentes). Idempotente; sin loader, nada. */
 export function precargar(vista: string): Promise<unknown> {
   const L = (globalThis as { iswcLoader?: Loader }).iswcLoader;

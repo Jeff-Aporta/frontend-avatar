@@ -3,9 +3,8 @@
  * usuario: lo cambia cualquier integrante y lo ven todos. Se aplica con variables CSS sobre `<av-chat>`; el texto de la
  * burbuja propia sale de la luminosidad oklch del tema (mismo criterio que `bg2font` del kit).
  */
-import type { TemaChat } from './tipos.js';
-
-export type TemaPredefinido = { id: string; nombre: string; color1: string; color2: string; angulo: number };
+import type { TemaChat } from './schemas.js';
+import type { TemaPredefinido } from './schemas.js';
 
 export const TEMAS: readonly TemaPredefinido[] = [
   { id: 'oceano', nombre: 'Océano', color1: '#0077b6', color2: '#00b4d8', angulo: 135 },

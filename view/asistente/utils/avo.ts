@@ -2,7 +2,7 @@
  * avo.ts — dominio de la vista `asistente` (sin DOM): convertir consultas guardadas en turnos del chat, sugerencias
  * iniciales y validación de la pregunta.
  */
-import type { Consulta, Turno } from '../../../src/js/consts/schemas/asistente.schemas.js';
+import type { Consulta, Turno } from '../../../src/js/consts/schemas/asistente/schemas.js';
 
 /** Sugerencias cuando aún no hay conversación. */
 export const SUGERENCIAS_INICIALES = ['¿Cuántas tareas tengo pendientes?', '¿Qué clientes están en negociación?', '¿Cómo creo un canal?', '¿Cómo invito a alguien a mi empresa?'];

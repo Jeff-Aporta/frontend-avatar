@@ -5,7 +5,7 @@
  * `crecimiento` (`av-escena`, por retazos con parallax). Emite `av-inicio-ir { vista }`; el shell enruta.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvHeroProps } from '../../../src/js/consts/schemas/inicio.schemas.js';
+import type { AvHeroProps } from '../../../src/js/consts/schemas/inicio/schemas.js';
 import { LEMA } from '../utils/landing.js';
 
 const AvHero = crearComponente<AvHeroProps>(import.meta.url, 'av-hero', { sesion: false }, (root, props, host) => {

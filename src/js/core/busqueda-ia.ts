@@ -7,14 +7,13 @@
 import { z } from '../base/zod.js';
 import { dominio } from './api.js';
 import { filtrarTexto } from './datos.js';
+import type { HallazgoBusquedaIa } from './schemas.js';
+import { HallazgoSchema } from './schemas.js';
 
 /** Entidades que el API indexa. */
 export const ENTIDADES_IA = ['clientes', 'productos', 'proveedores', 'tareas', 'proyectos', 'empleados', 'correos', 'facturas', 'mensajes'] as const;
 
-const HallazgoSchema = z.object({ entidad: z.string(), id: z.coerce.string(), score: z.number().nullable().optional() });
 const BusquedaSchema = z.object({ resultados: z.array(HallazgoSchema) });
-type Hallazgo = z.infer<typeof HallazgoSchema>;
-
 /** Umbrales: un hallazgo cuenta si supera el mínimo y está cerca del mejor. */
 const MINIMO_BUSQUEDA = 0.5;
 const CERCA_DEL_MEJOR = 0.9;
@@ -26,7 +25,7 @@ const CACHE = new Map<string, { hasta: number; ids: Promise<string[] | null> }>(
 const indexada = (entidad: string): boolean => (ENTIDADES_IA as readonly string[]).includes(entidad);
 
 /** Ids fuertes (en orden de score) de una respuesta del API. */
-export function idsFuertes(hallazgos: Hallazgo[], entidad: string, minimo: number, cerca = 0): string[] {
+export function idsFuertes(hallazgos: HallazgoBusquedaIa[], entidad: string, minimo: number, cerca = 0): string[] {
   const propios = hallazgos.filter((h) => h.entidad === entidad && typeof h.score === 'number');
   const mejor = Math.max(0, ...propios.map((h) => h.score as number));
   const corte = Math.max(minimo, mejor * cerca);

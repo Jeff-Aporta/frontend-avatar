@@ -21,13 +21,8 @@
  * crea; credenciales fuera del repo (falta = salto con motivo).
  */
 import { localBrowser, Stagehand } from '@browserbasehq/stagehand';
-import { type CredencialesMiniMax, crearGeneradorMiniMax } from './minimax.ts';
-
-type Pagina = {
-  goto(url: string, o?: { waitUntil?: string }): Promise<unknown>;
-  evaluate<T, A>(fn: (a: A) => T, arg: A): Promise<T>;
-  on(evento: string, fn: (m: { type(): string; text(): string }) => void): void;
-};
+import { type CredencialesMiniMax, crearGeneradorMiniMax } from './schemas.js';
+import type { Pagina } from './schemas.js';
 
 /**
  * Abre la ruta (relativa a la raíz de la app) y espera a que el arranque marque `data-app-ready`.
@@ -42,10 +37,17 @@ export async function abrir(ruta = 'index.html', opciones: { llm?: CredencialesM
     browser,
     ...(opciones.llm ? { model: { generate: crearGeneradorMiniMax(opciones.llm) }, domSettleTimeoutMs: 600 } : {}),
   } as Parameters<typeof Stagehand.create>[0]);
-  const [page] = (await browser.context.pages()) as unknown as Pagina[];
-  if (!page) throw new Error('harness: el navegador no abrió página');
+  const [navegador] = await browser.context.pages();
+  if (!esPagina(navegador)) throw new Error('harness: el navegador no abrió página');
+  const page = navegador;
   const errores: string[] = [];
-  page.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+  // El navegador entrega el evento de consola en crudo (CDP): el tipo y el texto van en `params`.
+  page.on('console', (m) => {
+    if (m.params.type !== 'error') return;
+    const args = Array.isArray(m.params.args) ? m.params.args : [];
+    const texto = args.map((a) => (a && typeof a === 'object' && 'value' in a ? String(a.value) : String(a))).join(' ');
+    errores.push(texto);
+  });
   await page.goto(new URL(ruta, base).href, { waitUntil: 'load' });
   // La app marca `data-app-ready` al terminar el arranque (o a los 6 s por su watchdog).
   await esperar(page, () => document.documentElement.hasAttribute('data-app-ready'), 15_000);
@@ -68,6 +70,11 @@ export async function esperar(page: Pagina, cond: () => boolean, timeoutMs = 10_
     await new Promise((r) => setTimeout(r, 100));
   }
   throw new Error(`harness: no se cumplió en ${timeoutMs} ms: ${cond.toString().slice(0, 120)}`);
+}
+
+/** La pagina del navegador cumple el contrato `Pagina` del harness (se estrecha sin casts). */
+function esPagina(x: unknown): x is Pagina {
+  return typeof x === 'object' && x !== null && 'goto' in x && 'evaluate' in x && 'on' in x && 'screenshot' in x;
 }
 
 /**
