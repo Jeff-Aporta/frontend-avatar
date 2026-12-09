@@ -1,0 +1,12 @@
+import{d,e as C}from"./chunk-3U2BWSGE.mjs";import{b as g}from"./chunk-DJIGVK5X.mjs";import{ra as p,ta as b,ua as u,wa as w}from"./chunk-ANDF3KUL.mjs";function N(a,e=null){return p`
+    <span class="foto" data-color=${String(a.color)}><iswc-avatar initials=${C(a.nombre)} image=${a.foto??""} label=${a.nombre}></iswc-avatar>${a.enLinea?p`<span class="presencia"></span>`:null}</span>
+    <span class="datos"><strong>${a.nombre}</strong><span>${a.detalle}</span></span>
+    ${e}`}function $(a,e,t){let s=g(),i=e;a.append(p`
+    <iswc-dialog class="dialogo" label=${s.nuevoChat} backdrop-variant="basic">
+      <div class="contenido">
+        <iswc-input class="q" type="search" clearable placeholder=${s.buscarPersonas} aria-label=${s.buscarPersonas}><iswc-icon slot="start" icon="mdi:magnify"></iswc-icon></iswc-input>
+        <iswc-button class="fila grupo" variant="row" color="neutral"><span class="foto icono"><iswc-icon icon="mdi:account-multiple-plus"></iswc-icon></span><span class="datos"><strong>${s.nuevoGrupo}</strong></span></iswc-button>
+        <div class="personas" role="list"></div>
+      </div>
+    </iswc-dialog>
+  `);let m=a.querySelector(".dialogo"),l=a.querySelector(".q"),f=a.querySelector(".personas"),v=()=>{let o=d((l.value??"").trim()),r=i.personas.filter(c=>!o||d(`${c.nombre} ${c.detalle}`).includes(o));f.replaceChildren(...r.map(c=>{let n=document.createElement("iswc-button");return n.className="fila",n.setAttribute("variant","row"),n.setAttribute("color","neutral"),n.setAttribute("role","listitem"),n.append(N(c)),n.addEventListener("click",()=>u(t,"av-chat-directo",{iusuario:c.id})),n})),r.length||f.append(Object.assign(document.createElement("p"),{className:"vacio",textContent:s.sinResultados}))};l.addEventListener("iswc-input",v),a.querySelector(".grupo")?.addEventListener("click",()=>u(t,"av-chat-panel",{panel:"grupo"})),m.addEventListener("iswc-hide",()=>u(t,"av-chat-panel-cerrar",{panel:"nuevo"}));let h=(o,r)=>{i=o,(!r||JSON.stringify(r.personas)!==JSON.stringify(o.personas))&&v(),o.abierto!==m.open&&(m.open=o.abierto),o.abierto&&!r?.abierto&&(l.value="",v(),requestAnimationFrame(()=>l.focus()))};return h(e,null),h}var A=w(new URL("js/components/chat/av-chat-nuevo.min.mjs",new URL("../",import.meta.url)).href,"av-chat-nuevo",{abierto:!1,personas:[]},(a,e,t)=>{t.__aplicar=$(a,e,t)},(a,e,t,s)=>{let i=s.__aplicar;return i?(i(e,t),!0):!1});b("av-chat-nuevo",A);export{N as a};
