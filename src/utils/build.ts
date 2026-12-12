@@ -9,7 +9,9 @@ import { join } from 'node:path';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@bc9e0f9146b261671af6d739f8e6ba4679ba8015/dist/cdn/build/construir-app.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, SHELL_KIT_TAGS, tagsDeVista, VIEW_KIT_TAGS } from '../js/kit-tags.ts';
+import { PLUGIN_APP, PLUGIN_REPO, PLUGIN_TITULO } from '../js/consts/plugin.ts';
 import { generarPaginas } from '../../scripts/build/paginas.ts';
+import { completarManifiesto } from './plugin-manifiesto.ts';
 
 const raiz = join(import.meta.dirname!, '..', '..');
 const fuente = (rel: string) => (rel.startsWith('js/') ? `src/${rel}` : rel).replace(/\.js$/, '.ts');
@@ -23,7 +25,11 @@ const opts = {
   lote: { tags: [...SHELL_KIT_TAGS] },
   tags: Object.fromEntries(Object.entries(mapaRutas()).map(([t, r]) => [t, fuente(r)])),
   html: html(),
+  // Contrato de plugin (`iswc-plugin/v1`): otra app carga los `av-` con `iswcLoader.loadPlugin` (plugin.json + avLoader.min.mjs).
+  plugin: { app: PLUGIN_APP, repo: PLUGIN_REPO, titulo: PLUGIN_TITULO },
 };
 await construirApp(opts);
+// El manifiesto `iswc-plugin/v1` sale de construirApp; aca se le suman version, ruta, vistas, layouts, rutas, datos, chunks y hashes.
+completarManifiesto(opts.raiz);
 if (Deno.args.includes('--watch')) await vigilarApp(opts, async () => { await new Deno.Command(Deno.execPath(), { args: ['task', 'build:scss'], cwd: raiz }).output(); opts.html = html(); });
 else await stop();

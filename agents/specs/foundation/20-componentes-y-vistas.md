@@ -47,6 +47,8 @@ ejemplo vivo en la galería.
 | organizacion | `/organizacion/` | `av-organizacion` | `60-organizacion.md` |
 | admin | `/admin/` | `av-admin` | `65-admin.md` |
 
+**El plugin de la app** `[W-CAT-04]`: Avatar se distribuye como plugin del kit (`iswc-plugin/v1`). Su manifiesto (`dist/cdn/plugin.json`) publica las 93 piezas `av-` y ademas sus **vistas** (15: las 14 paginas de la tabla mas el explorador de demos), su **layout** (`app`: el shell) y sus **rutas** (`/panel` -> `panel`), para que el gateway del kit lo enrute. La fuente unica son la tabla de paginas (`consts/paginas.ts`) y el registro de tags (`kit-tags.ts`): `consts/plugin-vistas.ts` deriva de ahi las vistas, los layouts y las rutas, y `utils/plugin-manifiesto.ts` las suma al manifiesto que escribe el build del kit.
+
 ## 3. Guía HOW WEAK
 
 - [HW-COMP-01] El componente solo pinta y emite; la lógica vive en `utils/` (vista) o `src/js/` (compartida).
@@ -72,6 +74,11 @@ ejemplo vivo en la galería.
 - [W-COMP-09] El dominio de cada vista se prueba sin navegador sobre `dist/cdn` (`tests/vistas/<vista>`).
 - [W-ICO-04] Los íconos de la app están en `assets/iconify/` [W-ICO-01], `deno.json` declara `iswc.host` [W-ICO-02] y el registrador declara `<html data-icons>` (`tests/iconos`).
 - [W-COMP-10] E2E: la app arranca en la landing (lema, 4 características, 3 planes) y una vista privada sin sesión muestra el login del kit (`tests/e2e/00.inicio`).
+- [W-COMP-12] Ninguna pieza propia reimplementa una pieza del kit: no hay tablas propias (el grid es `GRID_TAG`) ni campos de formulario propios (los campos son `iswc-input`/`iswc-textarea`/`iswc-select`… del kit). Una pieza `av-` pinta y traduce datos; el widget es del kit.
+- [W-PLUG-01] El manifiesto declara una vista por cada página de la app (más el explorador de demos), con su página, sus tags y su layout.
+- [W-PLUG-02] Cada tag que nombra una vista lo publica el manifiesto.
+- [W-PLUG-03] Cada ruta pública abre una vista declarada, y toda vista tiene su ruta.
+- [W-PLUG-04] El manifiesto se publica con la versión del contrato, la ruta publicada, los datos y el hash de lo publicado (`tests/plugin/manifiesto.test.ts`).
 
 ## 7. Notas
 
