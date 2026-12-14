@@ -6,7 +6,8 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvTransaccionFormProps, ESTADOS_TRANSACCION, MONEDAS, TIPOS_TRANSACCION, TransaccionDatosSchema } from '../../../src/js/consts/schemas/finanzas/schemas.js';
+import type { AvTransaccionFormProps } from '../../../src/js/consts/schemas.js';
+import { ESTADOS_TRANSACCION, MONEDAS, TIPOS_TRANSACCION, TransaccionDatosSchema } from '../../../src/js/consts/schemas.js';
 import { fechaISO, hoyISO } from '../../../src/js/core/datos.js';
 import { ETIQUETA } from '../utils/finanzas.js';
 import type { DialogoElTransaccionForm } from './schemas.js';

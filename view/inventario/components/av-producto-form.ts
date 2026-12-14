@@ -8,7 +8,8 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvProductoFormProps, ProductoDatosSchema } from '../../../src/js/consts/schemas/inventario/schemas.js';
+import type { AvProductoFormProps } from '../../../src/js/consts/schemas.js';
+import { ProductoDatosSchema } from '../../../src/js/consts/schemas.js';
 import { colorDe, ETIQUETA, formatoPrecio, nivelStock } from '../utils/inventario.js';
 import type { DialogoElProductoForm, Interruptor } from './schemas.js';
 import type { Entrada } from '../../../src/js/core/schemas.js';

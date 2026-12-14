@@ -3,10 +3,8 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import { type AvFacturaFormProps, FacturaDatosSchema, type ItemFactura, MONEDAS } from '../../../src/js/consts/schemas/finanzas/schemas.js';
-import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes/schemas.js';
-import { type AvFinanzasProps, type ClienteRef, ClienteRefSchema, ConversionSchema, type Factura, type FacturaDatos, FacturaSchema, ResumenFinanzasSchema, type Tasa, TasaSchema, type Transaccion, type TransaccionDatos, TransaccionSchema } from '../../../src/js/consts/schemas/finanzas/schemas.js';
-import { type AvTransaccionFormProps, ESTADOS_TRANSACCION, TIPOS_TRANSACCION, TransaccionDatosSchema } from '../../../src/js/consts/schemas/finanzas/schemas.js';
+import type { AvFacturaFormProps, ItemFactura, AvGraficaProps, AvFinanzasProps, ClienteRef, Factura, FacturaDatos, Tasa, Transaccion, TransaccionDatos, AvTransaccionFormProps } from '../../../src/js/consts/schemas.js';
+import { FacturaDatosSchema, MONEDAS, ClienteRefSchema, ConversionSchema, FacturaSchema, ResumenFinanzasSchema, TasaSchema, TransaccionSchema, ESTADOS_TRANSACCION, TIPOS_TRANSACCION, TransaccionDatosSchema } from '../../../src/js/consts/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------
 

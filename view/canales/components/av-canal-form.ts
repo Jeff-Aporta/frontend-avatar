@@ -3,7 +3,7 @@
  * Emite `av-canal-crear { nombre, tipo, descripcion, iequipo }` al guardar y `av-canal-form-cerrar` al cerrar.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvCanalFormProps } from '../../../src/js/consts/schemas/canales/schemas.js';
+import type { AvCanalFormProps } from '../../../src/js/consts/schemas.js';
 import type { CampoEl, DialogoEl } from './schemas.js';
 
 const AvCanalForm = crearComponente<AvCanalFormProps>(

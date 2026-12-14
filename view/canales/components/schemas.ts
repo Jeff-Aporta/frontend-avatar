@@ -3,7 +3,8 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import { type AvCanalesProps, EquipoOpcionSchema } from '../../../src/js/consts/schemas/canales/schemas.js';
+import type { AvCanalesProps } from '../../../src/js/consts/schemas.js';
+import { EquipoOpcionSchema } from '../../../src/js/consts/schemas.js';
 import type { ChatBackend } from '../../../src/js/chat/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------

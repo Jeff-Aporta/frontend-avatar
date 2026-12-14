@@ -2,8 +2,7 @@
  * <av-tareas-grafica> — traduce las tareas del resumen a una dona en `av-grafica`.
  */
 import { crearComponente, define, el } from '../../../src/js/base/componente.js';
-import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes/schemas.js';
-import type { AvTareasGraficaProps } from '../../../src/js/consts/schemas/panel/schemas.js';
+import type { AvGraficaProps, AvTareasGraficaProps } from '../../../src/js/consts/schemas.js';
 import '../../../src/js/components/av/av-grafica.js';
 import { serieTareas } from '../utils/panel.js';
 import type { GraficaTareasGrafica } from './schemas.js';

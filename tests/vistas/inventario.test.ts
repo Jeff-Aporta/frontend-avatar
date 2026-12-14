@@ -9,14 +9,13 @@
 //   W-INV-08  validación de proveedor y productos que surte
 //   W-INV-09  búsqueda por texto
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
-import type { Enviado } from '../../src/js/core/schemas.js';
-import type { Entrada } from '../../src/js/core/schemas.js';
+import type { Enviado, Entrada } from '../../src/js/core/schemas.js';
 import type { Pedido } from '../../src/js/components/av/schemas.js';
-import { ColumnaTablaSchema } from '../../src/js/consts/schemas/componentes/schemas.ts';
+import { ColumnaTablaSchema } from '../../src/js/consts/schemas.ts';
 
 const v = await import('../../dist/cdn/view/inventario/utils/inventario.min.mjs');
 const { filtrarTexto } = await import('../../dist/cdn/js/core/datos.min.mjs');
-const { MovimientoDatosSchema, PedidoDatosSchema, ProveedorDatosSchema } = await import('../../dist/cdn/js/consts/schemas/inventario/schemas.min.mjs');
+const { MovimientoDatosSchema, PedidoDatosSchema, ProveedorDatosSchema } = await import('../../dist/cdn/js/consts/schemas.min.mjs');
 
 const PROV = [{ iproveedor: 1, iempresa: 1, nombre: 'TecnoSuministros' }, { iproveedor: 2, iempresa: 1, nombre: 'ElectroParts' }];
 const P = [

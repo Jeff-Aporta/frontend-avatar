@@ -5,7 +5,8 @@
  * `av-correo-redactar-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import { type AvCorreoRedactarProps, CorreoDatosSchema } from '../../../src/js/consts/schemas/correos/schemas.js';
+import type { AvCorreoRedactarProps } from '../../../src/js/consts/schemas.js';
+import { CorreoDatosSchema } from '../../../src/js/consts/schemas.js';
 import { etiquetasDe } from '../utils/correos.js';
 import type { DialogoEl, CampoCorreoRedactar } from './schemas.js';
 

@@ -5,8 +5,8 @@
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
 
-import { RespuestaAsistenteSchema } from '../../../src/js/consts/schemas/api/schemas.js';
-import { type AvAsistenteProps, ConsultaSchema } from '../../../src/js/consts/schemas/asistente/schemas.js';
+import { RespuestaAsistenteSchema, ConsultaSchema } from '../../../src/js/consts/schemas.js';
+import type { AvAsistenteProps } from '../../../src/js/consts/schemas.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { filas } from '../../../src/js/core/datos.js';
 import { empresaActiva, estado } from '../../../src/js/core/estado.js';

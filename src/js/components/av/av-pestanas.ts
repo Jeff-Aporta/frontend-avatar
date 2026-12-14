@@ -3,7 +3,7 @@
  * (atrás, adelante, entrada directa) elige la pestaña. Sin id, la primera.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvPestanasProps } from '../../consts/schemas/componentes/schemas.js';
+import type { AvPestanasProps } from '../../consts/schemas.js';
 import { escuchar, ir, rutaActual } from '../../core/router.js';
 import type { Grupo } from './schemas.js';
 

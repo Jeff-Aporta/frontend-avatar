@@ -3,8 +3,7 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import type { AvAdminProps, Rol, RolUsuario, Usuario, UsuarioForm } from '../../../src/js/consts/schemas/admin/schemas.js';
-import { type ClienteIdentity, type ClientePermisos, type Controlador } from '../../../src/js/consts/schemas/controllers/schemas.js';
+import type { AvAdminProps, Rol, RolUsuario, Usuario, UsuarioForm, ClienteIdentity, ClientePermisos, Controlador } from '../../../src/js/consts/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------
 

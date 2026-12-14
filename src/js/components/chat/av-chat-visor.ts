@@ -4,7 +4,7 @@
  * Emite `av-chat-visor-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatVisorProps } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatVisorProps } from '../../consts/schemas.js';
 import { horaCorta, claveDia, rotuloDia } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import type { Caja } from './schemas.js';

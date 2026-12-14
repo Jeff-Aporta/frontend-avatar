@@ -3,8 +3,8 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import { type AvCorreoRedactarProps, CorreoDatosSchema } from '../../../src/js/consts/schemas/correos/schemas.js';
-import { type AvCorreosProps, type Bandeja, BandejaSchema, type CorreoBandeja, type CorreoDatos, type CorreoRelacionado, type MiembroCorreo, MiembroCorreoSchema, ResumenCorreoSchema } from '../../../src/js/consts/schemas/correos/schemas.js';
+import type { AvCorreoRedactarProps, AvCorreosProps, Bandeja, CorreoBandeja, CorreoDatos, CorreoRelacionado, MiembroCorreo } from '../../../src/js/consts/schemas.js';
+import { CorreoDatosSchema, BandejaSchema, MiembroCorreoSchema, ResumenCorreoSchema } from '../../../src/js/consts/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------
 

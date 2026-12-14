@@ -3,7 +3,7 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import type { AvOrganizacionProps, Empresa, EmpresaForm, Equipo, InvitarForm, Miembro, UsuarioMin } from '../../../src/js/consts/schemas/organizacion/schemas.js';
+import type { AvOrganizacionProps, Empresa, EmpresaForm, Equipo, InvitarForm, Miembro, UsuarioMin } from '../../../src/js/consts/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------
 

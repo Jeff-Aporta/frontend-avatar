@@ -6,8 +6,8 @@
  */
 import { z } from '../../../src/js/base/zod.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
-import { TableroSchema, type TareaTablero } from '../../../src/js/consts/schemas/api/schemas.js';
-import { type AvProyectosProps, type Columna, ColumnaSchema, type Comentario, ComentarioSchema, type Equipo, EquipoSchema, type Miembro, MiembroSchema, type Proyecto, type ProyectoDatos, ProyectoSchema, type TareaDatos } from '../../../src/js/consts/schemas/proyectos/schemas.js';
+import type { TareaTablero, AvProyectosProps, Columna, Comentario, ProyectosEquipo, ProyectosMiembro, Proyecto, ProyectoDatos, TareaDatos } from '../../../src/js/consts/schemas.js';
+import { TableroSchema, ColumnaSchema, ComentarioSchema, ProyectosEquipoSchema, ProyectosMiembroSchema, ProyectoSchema } from '../../../src/js/consts/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { empresaActiva, estado } from '../../../src/js/core/estado.js';
@@ -43,8 +43,8 @@ const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proye
   let proyectos: Proyecto[] = [];
   let tablero: Tablero | null = null;
   let columnas: Columna[] = [];
-  let miembros: Miembro[] = [];
-  let equipos: Equipo[] = [];
+  let miembros: ProyectosMiembro[] = [];
+  let equipos: ProyectosEquipo[] = [];
   const $ = (id: string) => root.querySelector(`#${id}`) as ConProps;
   const tareaPorId = (itarea: number): TareaTablero | null => tablero?.columnas.flatMap((c) => c.tareas).find((t) => t.itarea === itarea) ?? null;
 
@@ -195,8 +195,8 @@ const AvProyectos = crearComponente<AvProyectosProps>(import.meta.url, 'av-proye
         controller('avatar.equipo').query({ where: { iempresa }, pageSize: 100 }),
       ]);
       proyectos = filas(ProyectoSchema, p);
-      miembros = filas(MiembroSchema, m);
-      equipos = filas(EquipoSchema, q);
+      miembros = filas(ProyectosMiembroSchema, m);
+      equipos = filas(ProyectosEquipoSchema, q);
     } catch (err) {
       avisar(mensajeDe(err), 'danger');
     }

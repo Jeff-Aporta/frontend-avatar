@@ -5,7 +5,7 @@
  * y `av-solicitud-resolver { isolicitud, accion: 'aprobar' | 'rechazar' }`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvSolicitudesProps } from '../../../src/js/consts/schemas/rrhh/schemas.js';
+import type { AvSolicitudesProps } from '../../../src/js/consts/schemas.js';
 import { fechaISO, iniciales } from '../../../src/js/core/datos.js';
 import { colorDe, conteoSolicitudes, diasSolicitud, ETIQUETA, filtrarSolicitudes, ICONO } from '../utils/rrhh.js';
 import type { ConPropsSolicitudes } from './schemas.js';

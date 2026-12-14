@@ -11,7 +11,7 @@
  * Todas comparten la misma cabecera: metadatos (title, description, canonical, Open Graph, Twitter, robots, color),
  * `<base href>` a la raíz del sitio (las URLs se resuelven igual a cualquier profundidad), fuentes propias, tema antes del
  * primer pintado (`boot.js`), la hoja de la app, el bloque `<!-- iswc:precarga -->` y el arranque común
- * (`js/arranque.min.mjs`). El bloque (import map, precarga del kit y de la vista, lote del armazón, hojas base, loader del
+ * (`js/arranque.min.mjs`). El bloque (import map, precarga del kit y de la vista, hojas base, loader del
  * kit y registrador) y el `?v=` de las referencias a `dist/cdn/` los escribe `construirApp` del kit con la lista que
  * devuelve `generarPaginas()`. Sin scripts en línea ni HTML suelto: el cuerpo son solo web components.
  */

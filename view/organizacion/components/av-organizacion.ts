@@ -7,8 +7,8 @@
 import { soloPestana } from '../../../src/js/components/av/av-pestanas.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { z } from '../../../src/js/base/zod.js';
-import type { AvOrganizacionProps, Empresa, EmpresaForm, Equipo, InvitarForm, Miembro, UsuarioMin } from '../../../src/js/consts/schemas/organizacion/schemas.js';
-import { EmpresaSchema, EquipoSchema, IntegranteSchema, MiembroSchema, UsuarioMinSchema } from '../../../src/js/consts/schemas/organizacion/schemas.js';
+import type { AvOrganizacionProps, Empresa, EmpresaForm, Equipo, InvitarForm, Miembro, UsuarioMin } from '../../../src/js/consts/schemas.js';
+import { EmpresaSchema, EquipoSchema, IntegranteSchema, MiembroSchema, UsuarioMinSchema } from '../../../src/js/consts/schemas.js';
 import { sinMembresia } from '../../../src/js/consts/estados.js';
 import { auth, cargarPerfil, controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { empresaActiva, estado, fijar } from '../../../src/js/core/estado.js';

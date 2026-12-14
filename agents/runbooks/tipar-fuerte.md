@@ -27,9 +27,9 @@ Dejar el repo con el **check de tipos en verde en modo strict**, sin `any` evita
    esquemas Zod **locales** que derivan de ellos se mudan con ellos (y se exportan).
    - Verifica: la columna `tiposFuera` del medidor es 0 y el check sigue verde.
 4. **Los `*.schemas.ts` a `<dominio>/schemas.ts`** (la convención ISWC): `src/js/consts/schemas/<dominio>.schemas.ts`
-   → `src/js/consts/schemas/<dominio>/schemas.ts`, con los imports reescritos (absolutos y relativos).
+   → `src/js/consts/schemas.ts` (un solo fichero por carpeta), con los imports reescritos (absolutos y relativos).
    - Verifica: `deno check` verde; **los tests que importan el dist** se actualizan a la ruta nueva
-     (`dist/cdn/js/consts/schemas/<dominio>/schemas.min.mjs`).
+     (`dist/cdn/js/consts/schemas.min.mjs`).
 5. **Fuera los `as unknown`**: cada cast se sustituye por el contrato real (una guarda `x is T`, un esquema Zod en
    la frontera, o el tipo que el elemento ya tiene).
    - Verifica: `asUnk` en 0 y el check verde.

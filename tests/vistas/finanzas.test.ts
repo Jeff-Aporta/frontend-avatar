@@ -10,11 +10,11 @@
 //   W-FIN-08  búsqueda por texto
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 import type { Pendiente } from '../../src/js/components/chat/schemas.js';
-import { ColumnaTablaSchema } from '../../src/js/consts/schemas/componentes/schemas.ts';
+import { ColumnaTablaSchema } from '../../src/js/consts/schemas.ts';
 
 const f = await import('../../dist/cdn/view/finanzas/utils/finanzas.min.mjs');
 const { filtrarTexto, tendencia } = await import('../../dist/cdn/js/core/datos.min.mjs');
-const { FacturaDatosSchema, TransaccionDatosSchema } = await import('../../dist/cdn/js/consts/schemas/finanzas/schemas.min.mjs');
+const { FacturaDatosSchema, TransaccionDatosSchema } = await import('../../dist/cdn/js/consts/schemas.min.mjs');
 
 const RESUMEN = {
   iempresa: 1, mes: '2026-10', moneda: 'COP',

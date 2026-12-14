@@ -7,7 +7,7 @@
  * Los tipos de cada módulo salen del `.d.ts` que el API publica junto a él (el pin de `deno.json`); aquí solo se
  * comprueba que el módulo trae su fábrica de clientes.
  */
-import { ZManifiestoControllers } from '../consts/schemas/controllers/schemas.js';
+import { ZManifiestoControllers } from '../consts/schemas.js';
 
 /** La base del API sin `/` final. */
 function sinBarra(api: string): string {

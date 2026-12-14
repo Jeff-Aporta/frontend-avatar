@@ -24,7 +24,7 @@ import { join } from 'node:path';
 import { PREFIJO } from '../js/kit-tags.js';
 import { datosPlugin, layoutsPlugin, rutasPlugin, vistasPlugin } from '../js/consts/plugin-vistas.js';
 import { PLUGIN_CARPETA_REPO, PLUGIN_RUTA, PLUGIN_VERSION } from '../js/consts/plugin.js';
-import { ManifiestoPluginSchema, SellosSchema } from '../js/consts/schemas/plugin/schemas.js';
+import { ManifiestoPluginSchema, SellosSchema } from '../js/consts/schemas.js';
 
 /** Los chunks (cierre) de TODOS los tags: quien carga el plugin los pide de una vez, sin descubrirlo tag a tag. */
 export function chunksDelPlugin(deps: Record<string, string[]>): string[] {

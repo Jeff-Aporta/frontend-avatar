@@ -6,7 +6,8 @@
  * Un refresco solo rehace las filas: el selector de fecha no se toca.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import { type AvAsistenciaDiaProps, ESTADOS_ASISTENCIA, type FilaAsistencia } from '../../../src/js/consts/schemas/rrhh/schemas.js';
+import type { AvAsistenciaDiaProps, FilaAsistencia } from '../../../src/js/consts/schemas.js';
+import { ESTADOS_ASISTENCIA } from '../../../src/js/consts/schemas.js';
 import { hoyISO, iniciales } from '../../../src/js/core/datos.js';
 import { colorDe, conteoDia, ETIQUETA, horaActual, ICONO } from '../utils/rrhh.js';
 import type { Campo } from './schemas.js';

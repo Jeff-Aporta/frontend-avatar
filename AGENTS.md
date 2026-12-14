@@ -210,7 +210,7 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 3. Colores solo por tokens `--iswc-*`; estilos en `.scss` hermano del componente.
 4. Cada componente: `.ts` + `.scss` + `.md` + `.json`, registrado UNA vez en `src/js/kit-tags.ts` y en
    `view/demo/manifest.json`.
-5. Tipos con Zod en el `schemas.ts` de su carpeta (`src/js/consts/schemas/<dominio>/schemas.ts`); datos externos se parsean, nunca `as`.
+5. Tipos con Zod en el `schemas.ts` de su carpeta (`src/js/consts/schemas.ts`); datos externos se parsean, nunca `as`.
 6. Pines fijos: un SHA de 40 hex del kit en toda la app; tools vendorizadas al mismo SHA. Nunca `@main`.
 7. `src/vendor/` no se edita: se cambia en el kit y se re-vendoriza (`deno task vendor:iswc`).
 8. Specs WHAT primero; pruebas de caja negra en `tests/` con el formato común del kit.
@@ -224,6 +224,7 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 - **Zod único:** `zod` es externo en el build y en el vendor; el import map de cada página lo apunta a `lib/zod.min.mjs` del kit con el mismo `?v=` con que lo importan sus chunks (y lo precarga con `modulepreload`). No lo empaquetes.
 - **Bootstrap del kit (F4):** `scripts/build/paginas.ts` emite en cada HTML el import map con el alias `@jeff-aporta/iswc-base/`, `modulepreload` del loader y del cierre de los `iswc-*` del arranque de la vista (`src/vendor/iswc-base/deps.json`, sin `?v=` sobre el pin), `<link>` de `is-base` y paletas, y el loader `core/loader.min.mjs`. El registrador registra los `av-*` como `{ href, type: 'module' }`.
 - **Armazón en dos fases:** en `src/js/kit-tags.ts`, `shellInicial(vista)` bloquea el arranque y `SHELL_DIFERIDO` llega en reposo. Un tag nuevo del shell va en `SHELL_KIT_TAGS`; si no hace falta para pintar, también en `SHELL_DIFERIDO`. Solo `VISTAS_LIGERAS` usan `SHELL_CRITICO`.
+- **Tags `iswc-*` (LIB):** desde el pin `98749424976db2982553b4ffde37e7f9519c5d9b` los componentes de interfaz ya no los publica el kit: viven en el LIB `iswc-ui-kit` (y `iswc-data-kit`, `iswc-docs-kit`). El `deps.json` del kit solo cubre sus 21 tags propios; el loader enruta los demás en runtime desde `plugins.json` del pin. Por eso el build NO arma lote del armazón: los tags se piden al loader y se precargan por vista.
 - **Precarga:** `precargas(vista)` en `paginas.ts` recorre las importaciones de `dist/cdn` y genera `modulepreload`; es automático.
 - **Fuentes propias:** `assets/fonts/`, con `deno task fuentes`. Nada de Google Fonts.
 
@@ -252,7 +253,7 @@ av-tmp/
 │   │   ├── kit-tags.ts         ← REGISTRO ÚNICO de tags (kit, app, vistas)
 │   │   ├── boot.ts             ← tema antes del primer pintado (script plano)
 │   │   ├── base/               ← componente.ts, zod.ts, props-registro.ts
-│   │   ├── consts/schemas/     ← <dominio>/schemas.ts (Zod; los tipos salen de aquí)
+│   │   ├── consts/schemas.ts  ← los tipos y los schemas de consts (Zod; los tipos salen de aquí)
 │   │   ├── core/ · dominio/    ← lógica compartida sin DOM
 │   │   └── components/av/    ← componentes transversales + all.ts
 │   ├── styles/                 ← _tokens.scss, _mixins.scss, app.scss

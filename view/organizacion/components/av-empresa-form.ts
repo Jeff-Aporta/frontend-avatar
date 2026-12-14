@@ -3,7 +3,7 @@
  * `validarEmpresa` y emite `av-empresa-guardar { datos }`; cerrar emite `av-empresa-cerrar`. El shell decide post/put.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvEmpresaFormProps, EmpresaForm } from '../../../src/js/consts/schemas/organizacion/schemas.js';
+import type { AvEmpresaFormProps, EmpresaForm } from '../../../src/js/consts/schemas.js';
 import { validarEmpresa } from '../utils/organizacion.js';
 import type { Campo, Dialogo } from './schemas.js';
 

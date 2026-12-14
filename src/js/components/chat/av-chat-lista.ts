@@ -8,7 +8,7 @@
  * Emite `av-chat-lista-filtro { filtro?, q?, archivados? }`, `av-chat-panel { panel }` y deja subir lo de las filas.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatListaProps, ItemChat } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatListaProps, ItemChat } from '../../consts/schemas.js';
 import { textos } from '../../chat/textos.js';
 import './av-chat-item.js';
 import type { Item, CampoChatLista } from './schemas.js';

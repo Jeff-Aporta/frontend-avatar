@@ -3,7 +3,8 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import { type AvAsistenteProps, ConsultaSchema } from '../../../src/js/consts/schemas/asistente/schemas.js';
+import type { AvAsistenteProps } from '../../../src/js/consts/schemas.js';
+import { ConsultaSchema } from '../../../src/js/consts/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------
 

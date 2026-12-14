@@ -11,7 +11,8 @@
 import { soloPestana } from '../../../src/js/components/av/av-pestanas.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { escucharIntencion } from '../../../src/js/base/intencion.js';
-import { type Asistencia, AsistenciaSchema, type AvRrhhProps, type Empleado, type EmpleadoDatos, EmpleadoSchema, type MarcaAsistencia, type MiembroRrhh, MiembroRrhhSchema, ResumenRrhhSchema, type Solicitud, type SolicitudDatos, SolicitudSchema } from '../../../src/js/consts/schemas/rrhh/schemas.js';
+import type { Asistencia, AvRrhhProps, Empleado, EmpleadoDatos, MarcaAsistencia, MiembroRrhh, Solicitud, SolicitudDatos } from '../../../src/js/consts/schemas.js';
+import { AsistenciaSchema, EmpleadoSchema, MiembroRrhhSchema, ResumenRrhhSchema, SolicitudSchema } from '../../../src/js/consts/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { fechaISO, filas, filtrarTexto, hoyISO } from '../../../src/js/core/datos.js';

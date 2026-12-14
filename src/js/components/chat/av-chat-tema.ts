@@ -3,7 +3,7 @@
  * todos los integrantes. Emite `av-chat-tema { tema }` (`null` vuelve al de la app).
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatTemaProps } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatTemaProps } from '../../consts/schemas.js';
 import { coloresDe, degradado, TEMAS } from '../../chat/temas.js';
 import type { CampoChatTema } from './schemas.js';
 

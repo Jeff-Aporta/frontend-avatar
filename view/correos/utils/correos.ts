@@ -2,8 +2,8 @@
  * correos.ts — dominio de la vista `correos` (sin DOM): carpetas con conteo, indicadores del resumen, borradores de
  * respuesta y reenvío, vista previa, etiquetas y correos relacionados. Los componentes solo pintan lo que esto devuelve.
  */
-import type { Indicador } from '../../../src/js/consts/schemas/componentes/schemas.js';
-import { type Bandeja, type BorradorCorreo, CARPETAS_CORREO, type CarpetaInfo, type CorreoBandeja, type CorreoRelacionado, type MiembroCorreo, type ResumenCorreo } from '../../../src/js/consts/schemas/correos/schemas.js';
+import type { Indicador, Bandeja, BorradorCorreo, CarpetaInfo, CorreoBandeja, CorreoRelacionado, MiembroCorreo, ResumenCorreo } from '../../../src/js/consts/schemas.js';
+import { CARPETAS_CORREO } from '../../../src/js/consts/schemas.js';
 import { formatoNumero, normalizar } from '../../../src/js/core/datos.js';
 import type { Entrada } from '../../../src/js/core/schemas.js';
 

@@ -6,7 +6,8 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvPedidoFormProps, ESTADOS_PEDIDO, PedidoDatosSchema, TIPOS_PEDIDO } from '../../../src/js/consts/schemas/inventario/schemas.js';
+import type { AvPedidoFormProps } from '../../../src/js/consts/schemas.js';
+import { ESTADOS_PEDIDO, PedidoDatosSchema, TIPOS_PEDIDO } from '../../../src/js/consts/schemas.js';
 import { fechaISO, hoyISO } from '../../../src/js/core/datos.js';
 import { ETIQUETA, formatoPrecio, totalPedido } from '../utils/inventario.js';
 import type { DialogoElPedidoForm, Campo, ItemLocal } from './schemas.js';

@@ -3,8 +3,7 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes/schemas.js';
-import type { AvPanelProps } from '../../../src/js/consts/schemas/panel/schemas.js';
+import type { AvGraficaProps, AvPanelProps } from '../../../src/js/consts/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------
 

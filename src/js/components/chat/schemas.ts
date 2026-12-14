@@ -4,13 +4,12 @@
  */
 
 import { cargarCatalogoEmojis, CATEGORIAS_EMOJI, ordenarEmojis, ordenarEmojisPorSentido, ordenarEmojisTolerante, recientes, usarEmoji } from '../../chat/emojis.js';
-import type { AvChatListaProps, ItemChat } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatListaProps, ItemChat } from '../../consts/schemas.js';
 import { agrupar, marcaDe, puedeEditar, puedeEliminarParaTodos, REACCIONES_RAPIDAS, resumenMensaje } from '../../chat/formato.js';
-import { coincide, type MensajeChat } from '../../chat/schemas.js';
+import { coincide, type MensajeChat, type Adjunto, type Borrador, type Chat, type EstadoChat, type EventoChat, type InfoLectura, nuevaClave, type Preferencias, type ResultadoBusqueda } from '../../chat/schemas.js';
 import { crearCola } from '../../chat/cola.js';
 import { escribiendoEn, esAdmin, estadoInicial, filtrarChats, infoLectura, mensajePorRef, nombreChat, otroDe, primerNoLeido, reducir, ultimoDe } from '../../chat/estado.js';
 import { crearTono, GestorLlamadas } from '../../chat/llamadas.js';
-import { type Adjunto, type Borrador, type Chat, type EstadoChat, type EventoChat, type InfoLectura, nuevaClave, type Preferencias, type ResultadoBusqueda } from '../../chat/schemas.js';
 import type { Cola, Emoji, EstadoLlamada, FiltroChats, ItemConversacion } from '../../chat/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------

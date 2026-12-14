@@ -4,7 +4,7 @@
  * Al enviar llama `iniciarSesion` (POST usuarios/login vía el plugin identity de DER) y navega al panel.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvAccesoProps } from '../../../src/js/consts/schemas/acceso/schemas.js';
+import type { AvAccesoProps } from '../../../src/js/consts/schemas.js';
 import { iniciarSesion, mensajeDe, perfilesPrueba } from '../../../src/js/core/api.js';
 import { ir, VISTA_SESION } from '../../../src/js/core/router.js';
 import { mensajeAcceso } from '../utils/demo.js';

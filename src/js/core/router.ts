@@ -13,7 +13,7 @@
  *
  * Las vistas privadas exigen sesión: sin ella se va a `acceso` recordando el destino.
  */
-import type { Ruta } from '../consts/schemas/componentes/schemas.js';
+import type { Ruta } from '../consts/schemas.js';
 import { interpretar, metasDe, PAGINAS, paginaDe, rutaDe, URL_PUBLICA, vistaDeRuta } from '../consts/paginas.js';
 import { tagsDeVista } from '../kit-tags.js';
 import type { Loader } from './schemas.js';

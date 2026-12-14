@@ -6,9 +6,7 @@
 import { MODULOS } from '../../consts/comandos.js';
 import { abrir, alCambio, fijarPreferencia, marcarLeida, marcarTodas, pedirPermisoNavegador } from '../../notificaciones/centro.js';
 import { TIPOS_AVISO } from '../../notificaciones/avisos.js';
-import type { AvPerfilSelectorProps } from '../../consts/schemas/componentes/schemas.js';
-import type { AvPerfilesListaProps } from '../../consts/schemas/componentes/schemas.js';
-import type { AvTablaProps, FilaTabla } from '../../consts/schemas/componentes/schemas.js';
+import type { AvPerfilSelectorProps, AvPerfilesListaProps, AvTablaProps, FilaTabla } from '../../consts/schemas.js';
 import type { Entrada, VistaCentro } from '../../notificaciones/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------

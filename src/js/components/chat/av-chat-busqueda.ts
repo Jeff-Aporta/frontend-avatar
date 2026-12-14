@@ -5,7 +5,7 @@
  * `av-chat-panel-cerrar { panel: 'busqueda' }`. Lo escrito y el foco se conservan al llegar resultados.
  */
 import { crearComponente, define, emitir, html, raw } from '../../base/componente.js';
-import type { AvChatBusquedaProps } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatBusquedaProps } from '../../consts/schemas.js';
 import { claveDia, horaCorta, rotuloDia } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import type { Campo } from './schemas.js';

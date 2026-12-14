@@ -7,7 +7,8 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { oNulo } from '../../../src/js/base/campos.js';
-import { type AvFacturaFormProps, FacturaDatosSchema, type ItemFactura, MONEDAS } from '../../../src/js/consts/schemas/finanzas/schemas.js';
+import type { AvFacturaFormProps, ItemFactura } from '../../../src/js/consts/schemas.js';
+import { FacturaDatosSchema, MONEDAS } from '../../../src/js/consts/schemas.js';
 import { fechaISO, formatoMoneda } from '../../../src/js/core/datos.js';
 import { colorEstado, ETIQUETA, estadoFactura, nombreCliente, totalesFactura } from '../utils/finanzas.js';
 import type { DialogoEl, CampoFacturaForm } from './schemas.js';

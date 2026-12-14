@@ -5,7 +5,7 @@
  * rápido; sin sesión no pinta botón: los perfiles están en la pestaña «Entrar como…» del acceso.
  */
 import { avisar, crearComponente, define, html } from '../../base/componente.js';
-import type { AvPerfilSelectorProps } from '../../consts/schemas/componentes/schemas.js';
+import type { AvPerfilSelectorProps } from '../../consts/schemas.js';
 import { cambiarPerfil, iniciarSesion, mensajeDe, perfilesPrueba } from '../../core/api.js';
 import { tieneCuenta } from '../../core/cuentas.js';
 import { destinoTrasAcceso, ir, rutaActual, VISTAS_PRIVADAS } from '../../core/router.js';

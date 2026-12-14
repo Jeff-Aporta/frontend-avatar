@@ -5,7 +5,8 @@
  */
 import type { z } from '../../../src/js/base/zod.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
-import { type AvCrmProps, type Cliente, type ClienteDatos, ClienteSchema, type MiembroCrm, MiembroCrmSchema } from '../../../src/js/consts/schemas/crm/schemas.js';
+import type { AvCrmProps, Cliente, ClienteDatos, MiembroCrm } from '../../../src/js/consts/schemas.js';
+import { ClienteSchema, MiembroCrmSchema } from '../../../src/js/consts/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, mensajeDe } from '../../../src/js/core/api.js';
 import { filtrarTexto } from '../../../src/js/core/datos.js';

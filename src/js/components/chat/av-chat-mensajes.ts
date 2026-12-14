@@ -10,7 +10,7 @@
  * Emite `av-chat-accion { accion, imensaje }`, `av-chat-reaccionar { imensaje, emoji }`, `av-chat-cargar-anteriores`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatMensajesProps, CitaVista, ReaccionVista } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatMensajesProps, CitaVista, ReaccionVista } from '../../consts/schemas.js';
 import { agrupar, marcaDe, puedeEditar, puedeEliminarParaTodos, REACCIONES_RAPIDAS, resumenMensaje } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import { coincide, type MensajeChat } from '../../chat/schemas.js';

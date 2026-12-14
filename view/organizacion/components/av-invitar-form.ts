@@ -3,8 +3,8 @@
  * texto libre), rol y cargo. Emite `av-invitar-guardar { datos }` y `av-invitar-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvInvitarFormProps, InvitarForm } from '../../../src/js/consts/schemas/organizacion/schemas.js';
-import { ROLES_EMPRESA } from '../../../src/js/consts/schemas/organizacion/schemas.js';
+import type { AvInvitarFormProps, InvitarForm } from '../../../src/js/consts/schemas.js';
+import { ROLES_EMPRESA } from '../../../src/js/consts/schemas.js';
 import { etiquetaRol, validarInvitacion } from '../utils/organizacion.js';
 import type { CampoInvitarForm, DialogoInvitarForm } from './schemas.js';
 

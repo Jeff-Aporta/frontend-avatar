@@ -2,7 +2,7 @@
  * <av-kpis> — traduce el resumen de la empresa a `iswc-stat-group`: seis cifras, con esqueletos mientras no hay datos.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvKpisProps } from '../../../src/js/consts/schemas/panel/schemas.js';
+import type { AvKpisProps } from '../../../src/js/consts/schemas.js';
 import { kpis } from '../utils/panel.js';
 import type { Grupo } from './schemas.js';
 

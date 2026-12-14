@@ -8,7 +8,7 @@
  * se reinicia al cambiar el estado. Emite `av-chat-llamada-accion { accion }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatLlamadaProps } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatLlamadaProps } from '../../consts/schemas.js';
 import { duracionTexto } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import type { HostChatLlamada } from './schemas.js';

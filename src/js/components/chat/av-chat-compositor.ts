@@ -12,7 +12,7 @@
  * Tras el primer pintado nunca se repinta: lo escrito y el foco no se pierden.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatCompositorProps } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatCompositorProps } from '../../consts/schemas.js';
 import { duracionTexto, MAX_TEXTO, validarArchivo, validarTexto } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import './av-chat-emojis.js';

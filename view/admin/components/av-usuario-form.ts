@@ -3,7 +3,7 @@
  * Valida con `validarUsuario` y emite `av-usuario-guardar { datos }`; cerrar emite `av-usuario-cerrar`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvUsuarioFormProps, UsuarioForm } from '../../../src/js/consts/schemas/admin/schemas.js';
+import type { AvUsuarioFormProps, UsuarioForm } from '../../../src/js/consts/schemas.js';
 import { validarUsuario } from '../utils/admin.js';
 import type { CampoUsuarioForm, Interruptor, Dialogo } from './schemas.js';
 

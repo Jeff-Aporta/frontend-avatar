@@ -3,7 +3,7 @@
  * Emite `av-chat-reenviar { imensaje, chats }` y `av-chat-panel-cerrar { panel: 'reenviar' }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatReenviarProps } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatReenviarProps } from '../../consts/schemas.js';
 import { normalizar } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import type { DialogoChatReenviar, CampoChatReenviar } from './schemas.js';

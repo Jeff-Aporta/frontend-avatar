@@ -6,7 +6,8 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo } from '../../../src/js/base/campos.js';
-import { type AvProveedorFormProps, ProveedorDatosSchema } from '../../../src/js/consts/schemas/inventario/schemas.js';
+import type { AvProveedorFormProps } from '../../../src/js/consts/schemas.js';
+import { ProveedorDatosSchema } from '../../../src/js/consts/schemas.js';
 import type { DialogoElProveedorForm } from './schemas.js';
 
 const AvProveedorForm = crearComponente<AvProveedorFormProps>(

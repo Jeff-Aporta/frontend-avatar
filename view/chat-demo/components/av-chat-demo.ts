@@ -6,7 +6,7 @@
  */
 import { avisar, crearComponente, define, html } from '../../../src/js/base/componente.js';
 import { apiUrl } from '../../../src/js/consts/config.js';
-import type { AvChatDemoProps } from '../../../src/js/consts/schemas/chat/schemas.js';
+import type { AvChatDemoProps } from '../../../src/js/consts/schemas.js';
 import { crearBackendDemo, personasDemo } from '../../../src/js/chat/backend-demo.js';
 import { fuenteDe } from '../../../src/js/notificaciones/centro.js';
 import { personaInicial, personaPedida, primeraLibre, raizSala, recordarPersona, urlComo } from '../utils/demo.js';

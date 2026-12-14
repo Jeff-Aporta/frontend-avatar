@@ -2,7 +2,7 @@
  * <av-menu-lateral> — índice de módulos: `iswc-doc-index` ligado a la ruta. Elegir un módulo navega y el ítem activo sigue a la URL.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvMenuLateralProps } from '../../consts/schemas/componentes/schemas.js';
+import type { AvMenuLateralProps } from '../../consts/schemas.js';
 import { escuchar, ir, precargar, rutaActual } from '../../core/router.js';
 import { alCambio } from '../../notificaciones/centro.js';
 import type { Item, Indice } from './schemas.js';

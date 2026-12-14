@@ -4,7 +4,8 @@
  * (validados con Zod); cerrar emite `av-tarea-form-cerrar`. El shell escribe en el API.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import { type AvTareaFormProps, TareaDatosSchema } from '../../../src/js/consts/schemas/proyectos/schemas.js';
+import type { AvTareaFormProps } from '../../../src/js/consts/schemas.js';
+import { TareaDatosSchema } from '../../../src/js/consts/schemas.js';
 import { leerCampos, oNulo } from '../utils/formulario.js';
 import { columnaInicial, etiquetasDe, nombreMiembro, parsearEtiquetas, PRIORIDAD_LABEL, PRIORIDADES } from '../utils/tareas.js';
 import type { DialogoElTareaForm } from './schemas.js';

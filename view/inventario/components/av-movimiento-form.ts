@@ -5,7 +5,8 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvMovimientoFormProps, MovimientoDatosSchema, TIPOS_MOVIMIENTO } from '../../../src/js/consts/schemas/inventario/schemas.js';
+import type { AvMovimientoFormProps } from '../../../src/js/consts/schemas.js';
+import { MovimientoDatosSchema, TIPOS_MOVIMIENTO } from '../../../src/js/consts/schemas.js';
 import { ETIQUETA, stockResultante } from '../utils/inventario.js';
 import type { DialogoEl } from './schemas.js';
 import type { Movimiento } from '../../../src/js/core/schemas.js';

@@ -4,7 +4,7 @@
  * Con sesión de un usuario real no pide código; sin sesión o con un perfil de prueba, sí.
  */
 import { avisar, crearComponente, define, html } from '../../base/componente.js';
-import type { AvReporteProps } from '../../consts/schemas/componentes/schemas.js';
+import type { AvReporteProps } from '../../consts/schemas.js';
 import { mensajeDe, perfilesPrueba } from '../../core/api.js';
 import { estado } from '../../core/estado.js';
 import type { DialogoReporte, CampoReporte, Modulo } from './schemas.js';

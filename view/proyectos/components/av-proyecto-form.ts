@@ -3,7 +3,8 @@
  * `av-proyecto-guardar { datos }` (Zod) y `av-proyecto-form-cerrar`; el shell crea el proyecto y sus columnas.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import { type AvProyectoFormProps, ProyectoDatosSchema } from '../../../src/js/consts/schemas/proyectos/schemas.js';
+import type { AvProyectoFormProps } from '../../../src/js/consts/schemas.js';
+import { ProyectoDatosSchema } from '../../../src/js/consts/schemas.js';
 import { leerCampos, oNulo, oNumero } from '../utils/formulario.js';
 import { ESTADOS_PROYECTO } from '../utils/tareas.js';
 import type { DialogoEl } from './schemas.js';

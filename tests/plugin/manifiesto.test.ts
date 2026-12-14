@@ -12,7 +12,7 @@
 import { existsSync } from 'node:fs';
 import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
 import { PAGINAS } from '../../src/js/consts/paginas.js';
-import { ManifiestoPluginSchema } from '../../src/js/consts/schemas/plugin/schemas.js';
+import { ManifiestoPluginSchema } from '../../src/js/consts/schemas.js';
 
 const raiz = new URL('../../', import.meta.url);
 const manifiesto = ManifiestoPluginSchema.parse(JSON.parse(await Deno.readTextFile(new URL('dist/cdn/plugin.json', raiz))));

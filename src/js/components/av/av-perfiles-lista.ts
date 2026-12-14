@@ -4,7 +4,7 @@
  * la pestaña «Entrar como…» de `/acceso/`. Con `modo: 'select'` es un select con «Entrar»: el dropdown de la barra y el diálogo del pie.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvPerfilesListaProps } from '../../consts/schemas/componentes/schemas.js';
+import type { AvPerfilesListaProps } from '../../consts/schemas.js';
 import { mensajeDe, perfilesPrueba } from '../../core/api.js';
 import type { HostPerfilesLista } from './schemas.js';
 

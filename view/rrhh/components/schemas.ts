@@ -3,11 +3,8 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import { type AvAsistenciaDiaProps, ESTADOS_ASISTENCIA, type FilaAsistencia } from '../../../src/js/consts/schemas/rrhh/schemas.js';
-import { type AvEmpleadoFormProps, EmpleadoDatosSchema, ESTADOS_EMPLEADO } from '../../../src/js/consts/schemas/rrhh/schemas.js';
-import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes/schemas.js';
-import { type Asistencia, AsistenciaSchema, type AvRrhhProps, type Empleado, type EmpleadoDatos, EmpleadoSchema, type MarcaAsistencia, type MiembroRrhh, MiembroRrhhSchema, ResumenRrhhSchema, type Solicitud, type SolicitudDatos, SolicitudSchema } from '../../../src/js/consts/schemas/rrhh/schemas.js';
-import { type AvSolicitudFormProps, SolicitudDatosSchema, TIPOS_SOLICITUD } from '../../../src/js/consts/schemas/rrhh/schemas.js';
+import type { AvAsistenciaDiaProps, FilaAsistencia, AvEmpleadoFormProps, AvGraficaProps, Asistencia, AvRrhhProps, Empleado, EmpleadoDatos, MarcaAsistencia, MiembroRrhh, Solicitud, SolicitudDatos, AvSolicitudFormProps } from '../../../src/js/consts/schemas.js';
+import { ESTADOS_ASISTENCIA, EmpleadoDatosSchema, ESTADOS_EMPLEADO, AsistenciaSchema, EmpleadoSchema, MiembroRrhhSchema, ResumenRrhhSchema, SolicitudSchema, SolicitudDatosSchema, TIPOS_SOLICITUD } from '../../../src/js/consts/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------
 

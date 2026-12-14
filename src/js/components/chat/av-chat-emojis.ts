@@ -3,7 +3,7 @@
  * por significado y cuadrícula navegable con flechas. Emite `av-chat-emoji { emoji, destino }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatEmojisProps } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatEmojisProps } from '../../consts/schemas.js';
 import { cargarCatalogoEmojis, CATEGORIAS_EMOJI, ordenarEmojis, ordenarEmojisPorSentido, ordenarEmojisTolerante, recientes, usarEmoji } from '../../chat/emojis.js';
 import { textos } from '../../chat/textos.js';
 import type { CampoChatEmojis, Signo, PendienteChatEmojis, HostChatEmojis } from './schemas.js';

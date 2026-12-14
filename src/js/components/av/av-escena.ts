@@ -11,7 +11,7 @@
  * `etiqueta`. Escala con el ancho del host.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvEscenaProps } from '../../consts/schemas/componentes/schemas.js';
+import type { AvEscenaProps } from '../../consts/schemas.js';
 import { COLLAGES } from '../../consts/collages.js';
 import { animacionCss, ESCENAS, srcsetRetazo, urlPieza } from '../../core/escenas.js';
 import type { Capa } from '../../core/schemas.js';

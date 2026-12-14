@@ -4,7 +4,7 @@
  */
 import { crearComponente, define, html } from '../../base/componente.js';
 import { PAGINAS, paginaDe } from '../../consts/paginas.js';
-import type { AvOutletProps } from '../../consts/schemas/componentes/schemas.js';
+import type { AvOutletProps } from '../../consts/schemas.js';
 import { precargar, VISTA_404 } from '../../core/router.js';
 import type { ConPropsOutlet } from './schemas.js';
 import type { Vista } from '../../schemas.js';

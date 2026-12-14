@@ -5,17 +5,12 @@
 
 import { texto } from './bitacora.js';
 import { COMANDOS, textoDe } from '../consts/comandos.js';
-import { buscar, cargarCorpus } from './semantica.js';
+import { buscar, cargarCorpus, lexico } from './semantica.js';
 import { z } from '../base/zod.js';
-import { pieza } from './escenas.js';
-import { enPx } from './escenas.js';
-import { retazo } from './escenas.js';
-import type { Perfil, Yo } from '../consts/schemas/api/schemas.js';
-import type { Ruta } from '../consts/schemas/componentes/schemas.js';
+import { pieza, enPx, retazo } from './escenas.js';
+import type { Perfil, Yo, Ruta, Comando } from '../consts/schemas.js';
 import { empresaActiva, estado } from './estado.js';
 import { abrirCorpus, aplanar } from './aplanado.js';
-import { lexico } from './semantica.js';
-import type { Comando } from '../consts/schemas.js';
 export const HallazgoSchema = z.object({ entidad: z.string(), id: z.coerce.string(), score: z.number().nullable().optional() });
 
 // ---- de api.ts ------------------------------------------------------

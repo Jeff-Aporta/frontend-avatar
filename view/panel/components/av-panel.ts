@@ -4,8 +4,8 @@
  * escucha `av-notificaciones-leer` para recargar; un cambio de empresa remonta la vista.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import { NotificacionSchema, ResumenSchema } from '../../../src/js/consts/schemas/api/schemas.js';
-import type { AvPanelProps } from '../../../src/js/consts/schemas/panel/schemas.js';
+import { NotificacionSchema, ResumenSchema } from '../../../src/js/consts/schemas.js';
+import type { AvPanelProps } from '../../../src/js/consts/schemas.js';
 import { sinMembresia } from '../../../src/js/consts/estados.js';
 import { dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { empresaActiva, estado } from '../../../src/js/core/estado.js';

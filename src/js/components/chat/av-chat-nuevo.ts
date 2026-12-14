@@ -4,7 +4,7 @@
  * y `av-chat-panel-cerrar { panel: 'nuevo' }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatNuevoProps, PersonaVista } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatNuevoProps, PersonaVista } from '../../consts/schemas.js';
 import { iniciales, normalizar } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import type { DialogoChatNuevo, CampoChatNuevo } from './schemas.js';

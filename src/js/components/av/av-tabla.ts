@@ -10,7 +10,7 @@
  */
 import { crearComponente, define, emitir, html, raw } from '../../base/componente.js';
 import { escHtml } from '../../core/datos.js';
-import type { AvTablaProps, FilaTabla } from '../../consts/schemas/componentes/schemas.js';
+import type { AvTablaProps, FilaTabla } from '../../consts/schemas.js';
 import { GRID_TAG } from '../../kit-tags.js';
 import type { GridEl, Celda, ConPropsTabla, CampoTabla } from './schemas.js';
 

@@ -5,8 +5,8 @@
  * `av-integrante-agregar { iequipo, iusuario, rol }` y `av-integrante-quitar { iequipo, iusuario }`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvEquiposProps, Equipo } from '../../../src/js/consts/schemas/organizacion/schemas.js';
-import { ROLES_EQUIPO } from '../../../src/js/consts/schemas/organizacion/schemas.js';
+import type { AvEquiposProps, Equipo } from '../../../src/js/consts/schemas.js';
+import { ROLES_EQUIPO } from '../../../src/js/consts/schemas.js';
 import { candidatos, colorEquipo, etiquetaRol, nombreDe } from '../utils/organizacion.js';
 import type { CampoEquipos, DialogoEquipos } from './schemas.js';
 

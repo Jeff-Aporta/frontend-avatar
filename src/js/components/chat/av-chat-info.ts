@@ -9,7 +9,7 @@
  * { accion: 'ver', imensaje }` y `av-chat-abrir { icanal, imensaje }`.
  */
 import { crearComponente, define, emitir, html } from '../../base/componente.js';
-import type { AvChatInfoProps, ElementoInfo } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatInfoProps, ElementoInfo } from '../../consts/schemas.js';
 import { claveDia, horaCorta, iniciales, rotuloDia } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import { iconoArchivo } from './av-chat-adjunto.js';

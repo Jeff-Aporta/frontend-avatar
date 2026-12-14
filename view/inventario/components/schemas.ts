@@ -3,11 +3,8 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import { AlertaStockSchema, type AvInventarioProps, type ClientePedido, ClientePedidoSchema, type ItemPedido, ItemPedidoSchema, type Movimiento, type MovimientoDatos, MovimientoSchema, type Pedido, type PedidoDatos, PedidoSchema, type Producto, type ProductoDatos, ProductoSchema, type Proveedor, type ProveedorDatos, ProveedorSchema, ResumenInventarioSchema } from '../../../src/js/consts/schemas/inventario/schemas.js';
-import { type AvMovimientoFormProps, MovimientoDatosSchema, TIPOS_MOVIMIENTO } from '../../../src/js/consts/schemas/inventario/schemas.js';
-import { type AvPedidoFormProps, ESTADOS_PEDIDO, PedidoDatosSchema, TIPOS_PEDIDO } from '../../../src/js/consts/schemas/inventario/schemas.js';
-import { type AvProductoFormProps, ProductoDatosSchema } from '../../../src/js/consts/schemas/inventario/schemas.js';
-import { type AvProveedorFormProps, ProveedorDatosSchema } from '../../../src/js/consts/schemas/inventario/schemas.js';
+import type { AvInventarioProps, ClientePedido, ItemPedido, Movimiento, MovimientoDatos, Pedido, PedidoDatos, Producto, ProductoDatos, Proveedor, ProveedorDatos, AvMovimientoFormProps, AvPedidoFormProps, AvProductoFormProps, AvProveedorFormProps } from '../../../src/js/consts/schemas.js';
+import { AlertaStockSchema, ClientePedidoSchema, ItemPedidoSchema, MovimientoSchema, PedidoSchema, ProductoSchema, ProveedorSchema, ResumenInventarioSchema, MovimientoDatosSchema, TIPOS_MOVIMIENTO, ESTADOS_PEDIDO, PedidoDatosSchema, TIPOS_PEDIDO, ProductoDatosSchema, ProveedorDatosSchema } from '../../../src/js/consts/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------
 

@@ -27,7 +27,7 @@ Referencia viva: `<av-hola>` (`view/hola/components/`). Copia su forma.
 
 ```ts
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvXProps } from '../../../src/js/consts/schemas/componentes.schemas.js';
+import type { AvXProps } from '../../../src/js/consts/schemas.js';
 
 const AvX = crearComponente<AvXProps>(import.meta.url, 'av-x', { /* defaults */ }, (root, props, host) => {
   root.append(html`<iswc-button oniswc-click=${() => emitir(host, 'av-x-accion', { /* detail */ })}>…</iswc-button>`);
@@ -41,7 +41,7 @@ define('av-x', AvX);
 
 ## 4. Props con Zod
 
-1. Schema en `src/js/consts/schemas/componentes/schemas.ts`: `export const AvXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
+1. Schema en `src/js/consts/schemas.ts`: `export const AvXPropsSchema = z.object({...})` y su `type … = z.infer<…>`.
 2. Registro en `src/js/base/props-registro.ts`: `registrarClaves('av-x', AvXPropsSchema)`.
 3. Datos de fuera (API, URL, almacenamiento): `safeParse`, nunca `as`.
 

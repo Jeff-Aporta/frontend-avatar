@@ -11,7 +11,7 @@
  */
 import { revisarProps } from './props-registro.js';
 import { rutaComponente } from '../kit-tags.js';
-import type { Atributos, Hijos } from '../consts/schemas/componentes/schemas.js';
+import type { Atributos, Hijos } from '../consts/schemas.js';
 import type { HostComponente, ToastEstatico } from './schemas.js';
 
 /* ── CSS ────────────────────────────────────────────────────── */

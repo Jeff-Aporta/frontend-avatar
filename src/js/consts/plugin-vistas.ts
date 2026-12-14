@@ -13,7 +13,7 @@
 import { FAMILIA_TAGS, PREFIJO, VIEW_FAMILIAS, VIEW_TAGS, APP_TAGS } from '../kit-tags.js';
 import { PAGINAS } from './paginas.js';
 import { PLUGIN_DATOS, PLUGIN_TITULO } from './plugin.js';
-import type { LayoutPlugin, VistaPlugin } from './schemas/plugin/schemas.js';
+import type { LayoutPlugin, VistaPlugin } from './schemas.js';
 /** La pagina de una vista, relativa al repo: `acceso/index.html`, `panel/index.html`… (la portada es `index.html`). */
 const paginaDe = (ruta: string): string => `${ruta}index.html`;
 

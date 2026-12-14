@@ -9,7 +9,7 @@
  * Progreso, marca y resaltado se actualizan sin repintar (la imagen no se recarga).
  */
 import { crearComponente, define, emitir, html, raw } from '../../base/componente.js';
-import type { AvChatBurbujaProps } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatBurbujaProps } from '../../consts/schemas.js';
 import { formatearHtml, horaCorta, soloEmojis, textoLlamada } from '../../chat/formato.js';
 import { textos } from '../../chat/textos.js';
 import { ICONO_MARCA } from './marcas.js';

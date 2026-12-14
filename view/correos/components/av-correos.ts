@@ -9,7 +9,8 @@
  */
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { escucharIntencion } from '../../../src/js/base/intencion.js';
-import { type AvCorreosProps, type Bandeja, BandejaSchema, type CorreoBandeja, type CorreoDatos, type CorreoRelacionado, type MiembroCorreo, MiembroCorreoSchema, ResumenCorreoSchema } from '../../../src/js/consts/schemas/correos/schemas.js';
+import type { AvCorreosProps, Bandeja, CorreoBandeja, CorreoDatos, CorreoRelacionado, MiembroCorreo } from '../../../src/js/consts/schemas.js';
+import { BandejaSchema, MiembroCorreoSchema, ResumenCorreoSchema } from '../../../src/js/consts/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { filas, filtrarTexto } from '../../../src/js/core/datos.js';

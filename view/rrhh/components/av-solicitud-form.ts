@@ -5,7 +5,8 @@
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
 import { leerCampos, oNulo, oNumero } from '../../../src/js/base/campos.js';
-import { type AvSolicitudFormProps, SolicitudDatosSchema, TIPOS_SOLICITUD } from '../../../src/js/consts/schemas/rrhh/schemas.js';
+import type { AvSolicitudFormProps } from '../../../src/js/consts/schemas.js';
+import { SolicitudDatosSchema, TIPOS_SOLICITUD } from '../../../src/js/consts/schemas.js';
 import { hoyISO } from '../../../src/js/core/datos.js';
 import { diasSolicitud, ETIQUETA } from '../utils/rrhh.js';
 import type { DialogoElSolicitudForm } from './schemas.js';

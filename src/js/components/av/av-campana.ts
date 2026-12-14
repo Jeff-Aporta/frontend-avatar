@@ -3,7 +3,7 @@
  * leídas, sonido y permiso del navegador. Solo pinta: todo el estado vive en `notificaciones/centro.ts`.
  */
 import { crearComponente, define, html } from '../../base/componente.js';
-import type { AvCampanaProps } from '../../consts/schemas/componentes/schemas.js';
+import type { AvCampanaProps } from '../../consts/schemas.js';
 import { abrir, alCambio, fijarPreferencia, marcarLeida, marcarTodas, pedirPermisoNavegador } from '../../notificaciones/centro.js';
 import { arrancar } from '../../notificaciones/arranque.js';
 import { TIPOS_AVISO } from '../../notificaciones/avisos.js';

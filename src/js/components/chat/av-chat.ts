@@ -12,7 +12,7 @@
  */
 import { adoptarPropsTardias, adoptCss, avisar, define, emitir, html, precargarCss } from '../../base/componente.js';
 import { revisarProps } from '../../base/props-registro.js';
-import type { AvChatProps, ItemChat, PersonaVista } from '../../consts/schemas/chat/schemas.js';
+import type { AvChatProps, ItemChat, PersonaVista } from '../../consts/schemas.js';
 import { crearCola } from '../../chat/cola.js';
 import { escribiendoEn, esAdmin, estadoInicial, filtrarChats, infoLectura, mensajePorRef, nombreChat, otroDe, primerNoLeido, reducir, ultimoDe } from '../../chat/estado.js';
 import { colorDe, enlacesDe, fragmentoHtml, horaLista, iniciales, marcaDe, MAX_LLAMADA, resumenMensaje, textoPresencia, tipoDeMime, validarArchivo } from '../../chat/formato.js';
@@ -27,7 +27,7 @@ import './av-chat-compositor.js';
 import './av-chat-info.js';
 import './av-chat-tema.js';
 import { VARS_TEMA, varsDeTema } from '../../chat/temas.js';
-import type { TemaChat } from '../../chat/schemas.js';
+import type { TemaChat, AccionMiembros, ChatBackend, Cola, DatosGrupo, EstadoLlamada, FiltroChats } from '../../chat/schemas.js';
 import './av-chat-busqueda.js';
 import './av-chat-nuevo.js';
 import './av-chat-grupo-form.js';
@@ -36,7 +36,6 @@ import './av-chat-visor.js';
 import './av-chat-llamada.js';
 import './av-chat-emojis.js';
 import type { ConPropsChat, DialogoChat, Compositor, Llamada, Ui } from './schemas.js';
-import type { AccionMiembros, ChatBackend, Cola, DatosGrupo, EstadoLlamada, FiltroChats } from '../../chat/schemas.js';
 import type { Estado } from '../../schemas.js';
 
 const ANCHO_ESTRECHO_EM = 48;

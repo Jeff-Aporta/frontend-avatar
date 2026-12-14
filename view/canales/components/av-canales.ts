@@ -9,7 +9,8 @@
  * Cambiar de chat o abrir el formulario nunca rehace el chat (repintado parcial).
  */
 import { avisar, crearComponente, define, html } from '../../../src/js/base/componente.js';
-import { type AvCanalesProps, EquipoOpcionSchema } from '../../../src/js/consts/schemas/canales/schemas.js';
+import type { AvCanalesProps } from '../../../src/js/consts/schemas.js';
+import { EquipoOpcionSchema } from '../../../src/js/consts/schemas.js';
 import { z } from '../../../src/js/base/zod.js';
 import { sinEmpresa, sinPermiso } from '../../../src/js/consts/estados.js';
 import { controller, mensajeDe } from '../../../src/js/core/api.js';

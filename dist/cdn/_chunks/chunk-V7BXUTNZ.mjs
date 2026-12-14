@@ -1,0 +1,1 @@
+var a=o=>({icono:"mdi:domain",titulo:"Sin empresa activa",texto:`Elige una empresa en la barra para ver ${o}.`}),e=o=>({icono:"mdi:domain",titulo:"A\xFAn no perteneces a una empresa",texto:o}),s=(o,i,t="mdi:lock-outline")=>({icono:t,titulo:`Sin permiso de ${o}`,texto:i});export{a,e as b,s as c};

@@ -10,7 +10,8 @@
 import { soloPestana } from '../../../src/js/components/av/av-pestanas.js';
 import { crearComponente, define, html, avisar } from '../../../src/js/base/componente.js';
 import { escucharIntencion } from '../../../src/js/base/intencion.js';
-import { type AvFinanzasProps, type ClienteRef, ClienteRefSchema, ConversionSchema, type Factura, type FacturaDatos, FacturaSchema, ResumenFinanzasSchema, type Tasa, TasaSchema, type Transaccion, type TransaccionDatos, TransaccionSchema } from '../../../src/js/consts/schemas/finanzas/schemas.js';
+import type { AvFinanzasProps, ClienteRef, Factura, FacturaDatos, Tasa, Transaccion, TransaccionDatos } from '../../../src/js/consts/schemas.js';
+import { ClienteRefSchema, ConversionSchema, FacturaSchema, ResumenFinanzasSchema, TasaSchema, TransaccionSchema } from '../../../src/js/consts/schemas.js';
 import { sinEmpresa } from '../../../src/js/consts/estados.js';
 import { controller, dominio, mensajeDe } from '../../../src/js/core/api.js';
 import { filas, filtrarTexto } from '../../../src/js/core/datos.js';

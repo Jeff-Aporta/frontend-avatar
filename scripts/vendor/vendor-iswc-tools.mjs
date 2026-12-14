@@ -28,6 +28,7 @@ if (!pin) {
 export const ARCHIVOS = [
   ['tools/schemas.ts', 'vendor-distributions/shared/schemas.ts'],
   ['tools/test-cooldown.ts', 'vendor-distributions/shared/testing/test-cooldown.ts'],
+  ['tools/salud-sqlite.ts', 'vendor-distributions/shared/testing/salud-sqlite.ts'],
   ['tools/pruebas.ts', 'vendor-distributions/shared/testing/pruebas.ts'],
   ['tools/sync-entregable.ts', 'vendor-distributions/shared/tools/sync-entregable.ts'],
   ['tools/pin-update.mjs', 'vendor-distributions/shared/tools/pin-update.mjs'],
@@ -89,21 +90,55 @@ const descUnaLinea = (t) => t.replace(/^description:[ \t]*>-?[ \t]*\r?\n((?:[ \t
   const txt = bloque.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).join(' ').replace(/"/g, '\\"');
   return `description: "${txt}"\n`;
 });
+// El kit movio la skill de `skills/iswc-base/` a `agents/skills/iswc-base/`: se prueban las dos (el pin puede ser viejo).
+const rutaSkill = async (pin, rel) => {
+  for (const base of ['agents/skills/iswc-base', 'skills/iswc-base']) {
+    const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${pin}/${base}/${rel}`);
+    if (r.ok) return { texto: await r.text(), base };
+    await r.body?.cancel();
+  }
+  return null;
+};
 const fijar = (md) => descUnaLinea(md)
   .replaceAll('Jeff-Aporta/is-webcomponents', REPO)
   .replace(new RegExp(`(github\.com/${REPO}/(?:blob|tree))/main/`, 'g'), `$1/${pin}/`)
   .replace(new RegExp(`(raw\.githubusercontent\.com/${REPO})/main/`, 'g'), `$1/${pin}/`)
-  .replace(/\]\(\.\.\/((?!catalog\.md|reference\.md|SKILL\.md|PROMPT\.md)[a-z0-9-]+\/[^)]*)\)/g, `](https://raw.githubusercontent.com/${REPO}/${pin}/skills/$1)`)
+  .replace(/\]\(\.\.\/((?!catalog\.md|reference\.md|SKILL\.md|PROMPT\.md)[a-z0-9-]+\/[^)]*)\)/g, `](https://raw.githubusercontent.com/${REPO}/${pin}/agents/skills/$1)`)
   // Los enlaces que salen del subárbol copiado (../../otra-skill/x.md) no existen aquí: van al kit.
-  .replace(/\]\(\.\.\/\.\.\/([a-z0-9-]+\/[^)]*)\)/g, `](https://raw.githubusercontent.com/${REPO}/${pin}/skills/$1)`);
+  .replace(/\]\(\.\.\/\.\.\/([a-z0-9-]+\/[^)]*)\)/g, `](https://raw.githubusercontent.com/${REPO}/${pin}/agents/skills/$1)`);
 for (const rel of SKILL_KIT) {
-  let texto;
-  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${pin}/skills/iswc-base/${rel}`);
-  if (!r.ok) { console.warn(`[vendor:iswc] sin skills/iswc-base/${rel} en ${pin.slice(0, 12)} (${r.status})`); continue; }
-  texto = await r.text();
+  const encontrado = await rutaSkill(pin, rel);
+  if (!encontrado) { console.warn(`[vendor:iswc] sin skills/iswc-base/${rel} en ${pin.slice(0, 12)}`); continue; }
   const destino = join(ROOT, 'agents', 'specs', 'iswc', 'kit', rel);
   mkdirSync(dirname(destino), { recursive: true });
-  writeFileSync(destino, `<!-- Copia de skills/iswc-base/${rel} del kit ${REPO}@${pin}. No editar: se refresca con \`deno task vendor:iswc\`. -->\n${fijar(texto)}`);
+  writeFileSync(destino, `<!-- Copia de ${encontrado.base}/${rel} del kit ${REPO}@${pin}. No editar: se refresca con \`deno task vendor:iswc\`. -->\n${fijar(encontrado.texto)}`);
+}
+
+// MODULO COMPARTIDO `deno-utils` (repo publico `Jeff-Aporta/deno-utils`): lo necesitan las tools del kit
+// (`test-cooldown.ts` escribe el log de forma atomica). El pin lo declara el propio kit (`vendor/deno-utils/vendor.json`),
+// y los `.d.mts` viajan con el modulo (los publica el kit en su `vendor/`).
+{
+  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/${pin}/vendor/deno-utils/vendor.json`);
+  if (!r.ok) throw new Error(`vendor-iswc: el kit no declara vendor/deno-utils/vendor.json en ${pin.slice(0, 12)} (${r.status})`);
+  const mod = await r.json();
+  const modulos = mod.ficheros ?? mod.archivos ?? [];
+  for (const rel of modulos) {
+    const urls = [`https://raw.githubusercontent.com/${mod.repo}/${mod.sha}/${rel}`, `https://raw.githubusercontent.com/${REPO}/${pin}/vendor/deno-utils/${rel}`];
+    let texto;
+    for (const url of urls) {
+      const rr = await fetch(url);
+      if (rr.ok) { texto = await rr.text(); break; }
+      await rr.body?.cancel();
+    }
+    if (texto === undefined) throw new Error(`vendor-iswc: deno-utils/${rel} no responde en ${urls.join(' ni en ')}`);
+    const destino = join(ROOT, 'vendor', 'deno-utils', rel);
+    mkdirSync(dirname(destino), { recursive: true });
+    writeFileSync(destino, texto);
+  }
+  const destino = join(ROOT, 'vendor', 'deno-utils', 'vendor.json');
+  mkdirSync(dirname(destino), { recursive: true });
+  writeFileSync(destino, `${JSON.stringify(mod, null, 2)}\n`);
+  console.log(`[vendor:iswc] deno-utils ${mod.sha.slice(0, 12)} · ${modulos.length} ficheros`);
 }
 
 console.log(`[vendor:iswc] ${ARCHIVOS.length} archivos + deps.json <- is-webcomponents@${pin.slice(0, 12)}`);

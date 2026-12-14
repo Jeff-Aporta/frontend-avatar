@@ -13,7 +13,7 @@
  * pide al navegar (`cargarVista`), se precargan en reposo las probables y, mientras se define, se ve un esqueleto.
  */
 import { avisar, crearComponente, define, html } from '../../base/componente.js';
-import type { AvAppProps, Ruta } from '../../consts/schemas/componentes/schemas.js';
+import type { AvAppProps, Ruta, Modulo } from '../../consts/schemas.js';
 import { cargarPerfil, cerrarSesion, conectar, iniciarSesion, mensajeDe } from '../../core/api.js';
 import { conectarBuscador } from '../../core/buscador.js';
 import { alCambiar, empresaActiva, estado, fijar, haySesion } from '../../core/estado.js';
@@ -34,7 +34,6 @@ import './av-perfil-selector.js';
 import './av-perfiles-lista.js';
 import './av-perfiles-tabla.js';
 import type { SesionEl, ConProps, Loader, ConIdle } from './schemas.js';
-import type { Modulo } from '../../consts/schemas.js';
 
 /** Celular para `iswc-doc-layout`: en este ancho el lateral vive en su cajón. */
 const MOVIL = '(max-width: 47.5em)';

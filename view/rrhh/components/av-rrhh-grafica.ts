@@ -3,8 +3,7 @@
  * departamento.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvGraficaProps } from '../../../src/js/consts/schemas/componentes/schemas.js';
-import type { AvRrhhGraficaProps } from '../../../src/js/consts/schemas/rrhh/schemas.js';
+import type { AvGraficaProps, AvRrhhGraficaProps } from '../../../src/js/consts/schemas.js';
 import '../../../src/js/components/av/av-grafica.js';
 import { serieAsistenciaHoy, seriePorDepartamento } from '../utils/rrhh.js';
 import type { Grafica } from './schemas.js';

@@ -3,7 +3,7 @@
  * almacenamiento sin desplegar. Emite `av-almacenamiento-guardar { max_mb }`.
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvAlmacenamientoProps } from '../../../src/js/consts/schemas/admin/schemas.js';
+import type { AvAlmacenamientoProps } from '../../../src/js/consts/schemas.js';
 import type { CampoAlmacenamiento } from './schemas.js';
 
 const AvAlmacenamiento = crearComponente<AvAlmacenamientoProps>(

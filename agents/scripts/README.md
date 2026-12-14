@@ -26,7 +26,7 @@ Los **scripts** son las herramientas: escaneos, verificadores y pins. Con `--ayu
 
 ## La regla del tipado (qué vigila el detector)
 
-1. Los **tipos SOLO** en el `schemas.ts` de su carpeta: `src/js/consts/schemas/<dominio>/schemas.ts`, `src/js/<area>/schemas.ts`, `view/<vista>/components/schemas.ts`. La lógica hace `import type`.
+1. Los **tipos SOLO** en el `schemas.ts` de su carpeta: `src/js/consts/schemas.ts`, `src/js/<area>/schemas.ts`, `view/<vista>/components/schemas.ts`. La lógica hace `import type`.
 2. Los tipos complejos se derivan de **Zod**: `export type X = z.infer<typeof XSchema>`.
 3. **Nada de `as any` ni `as unknown`**: lo que llega de fuera se estrecha con una guarda o con `safeParse`.
 4. **Nada de `@ts-ignore`/`@ts-nocheck`**: nada se silencia.

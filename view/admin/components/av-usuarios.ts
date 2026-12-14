@@ -4,7 +4,7 @@
  * `av-usuario-editar { iusuario }`, `av-usuario-eliminar { iusuario }` y `av-usuario-rol { iusuario, irol }` (irol '' = quitar).
  */
 import { crearComponente, define, emitir, html } from '../../../src/js/base/componente.js';
-import type { AvUsuariosProps } from '../../../src/js/consts/schemas/admin/schemas.js';
+import type { AvUsuariosProps } from '../../../src/js/consts/schemas.js';
 import { etiquetaRol, rolPrincipal } from '../utils/admin.js';
 import type { Grid, CampoUsuarios } from './schemas.js';
 

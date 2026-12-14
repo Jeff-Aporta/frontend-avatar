@@ -3,8 +3,8 @@
  * la logica hace `import type`). Los esquemas Zod viven aqui con el tipo que derivan.
  */
 
-import { type AvClienteFormProps, ClienteDatosSchema, ETAPAS_CRM } from '../../../src/js/consts/schemas/crm/schemas.js';
-import { type AvCrmProps, type Cliente, type ClienteDatos, ClienteSchema, type MiembroCrm, MiembroCrmSchema } from '../../../src/js/consts/schemas/crm/schemas.js';
+import type { AvClienteFormProps, AvCrmProps, Cliente, ClienteDatos, MiembroCrm } from '../../../src/js/consts/schemas.js';
+import { ClienteDatosSchema, ETAPAS_CRM, ClienteSchema, MiembroCrmSchema } from '../../../src/js/consts/schemas.js';
 
 // ---- de all.ts ------------------------------------------------------
 

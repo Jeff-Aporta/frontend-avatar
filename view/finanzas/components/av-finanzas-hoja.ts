@@ -3,7 +3,7 @@
  * Es un borrador: lo que se edite aquí no toca los libros ni se guarda.
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvFinanzasHojaProps } from '../../../src/js/consts/schemas/finanzas/schemas.js';
+import type { AvFinanzasHojaProps } from '../../../src/js/consts/schemas.js';
 import { filasHoja } from '../utils/finanzas.js';
 import type { Hoja } from './schemas.js';
 

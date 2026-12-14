@@ -4,7 +4,7 @@
  * Los datos salen de `../utils/landing.ts` (sin DOM).
  */
 import { crearComponente, define, html } from '../../../src/js/base/componente.js';
-import type { AvInicioProps } from '../../../src/js/consts/schemas/inicio/schemas.js';
+import type { AvInicioProps } from '../../../src/js/consts/schemas.js';
 import { ir } from '../../../src/js/core/router.js';
 import { ABIERTO_TITULO, caracteristicas, COMUNIDAD, personas, pilares, planes, productividad, tecnologia } from '../utils/landing.js';
 import './av-hero.js';
