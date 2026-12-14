@@ -7,7 +7,7 @@
 //
 // Solo lee `dist/`, `assets/` y fixtures: sin modelo, sin red y sin paquetes npm.
 import { readFileSync, statSync } from 'node:fs';
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { medir, promedio } from '../../scripts/bench/metricas.ts';
 import type { Marcada } from './schemas.js';
 

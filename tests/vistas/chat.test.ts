@@ -11,7 +11,7 @@
 //   W-CHAT-33  búsqueda por texto y por significado          W-CHAT-38  texto del mensaje de llamada
 //   W-CHAT-42  idempotencia por clave y mensajes fuera de orden
 //   W-CHAT-43  archivo grande o bloqueado se rechaza antes   W-CHAT-45  quien no es integrante no recibe eventos
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import type { M } from './schemas.js';
 import type { Llamada } from '../../src/js/components/chat/schemas.js';
 

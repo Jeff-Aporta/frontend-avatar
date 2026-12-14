@@ -3,7 +3,7 @@
 //   W-AVO-01   historial (más reciente primero) → turnos cronológicos pregunta/respuesta
 //   W-AVO-03   pregunta vacía o > 2000 no se envía; se recorta
 //   W-AVO-06   hay sugerencias iniciales
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const { turnosDe, preguntaValida, SUGERENCIAS_INICIALES, idLocal } = await import('../../dist/cdn/view/asistente/utils/avo.min.mjs');
 

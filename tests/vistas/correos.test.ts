@@ -6,7 +6,7 @@
 //   W-CORREO-06  borradores de respuesta / a todos / reenvío y movimientos por carpeta
 //   W-CORREO-07  etiquetas normalizadas y validación del borrador
 //   W-CORREO-08  relacionados por conversación
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const u = await import('../../dist/cdn/view/correos/utils/correos.min.mjs');
 const { filtrarTexto } = await import('../../dist/cdn/js/core/datos.min.mjs');

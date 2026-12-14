@@ -8,7 +8,7 @@
 //   W-FIN-06  estado efectivo (vencida) y filas de facturas
 //   W-FIN-07  totales y validación de factura
 //   W-FIN-08  búsqueda por texto
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import type { Pendiente } from '../../src/js/components/chat/schemas.js';
 import { ColumnaTablaSchema } from '../../src/js/consts/schemas.ts';
 

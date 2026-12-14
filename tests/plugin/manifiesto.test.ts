@@ -10,7 +10,7 @@
 //   W-PLUG-05  ninguna pieza propia reimplementa una pieza del kit: no hay tablas propias (el grid es del kit) ni campos
 //               de formulario propios (los campos son del kit).
 import { existsSync } from 'node:fs';
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { PAGINAS } from '../../src/js/consts/paginas.js';
 import { ManifiestoPluginSchema } from '../../src/js/consts/schemas.js';
 

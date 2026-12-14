@@ -25,8 +25,7 @@ Es una app estática: HTML y módulos ES servidos tal cual, sin framework ni bun
 | `deno task dev` | deno run -A src/utils/build.ts --watch |
 | `deno task serve` | deno run -A scripts/build/servir.ts |
 | `deno task check` | deno run -A scripts/gate/check.mjs |
-| `deno task pin` | deno run -A src/vendor/iswc-base/tools/pin-update.mjs --repo=Jeff-Aporta/is-webcomponents  |
-| `deno task vendor:iswc` | deno run -A scripts/vendor/vendor-iswc-tools.mjs |
+| `deno task pin` | deno run -A --config deno.json https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@<sha40>/dist/cdn/vendor-distributions/shared/tools/pin-update.mjs --repo=Jeff-Aporta/is-webcomponents  |
 | `deno task test` | deno task build && deno run -A scripts/gate/test-health.mjs |
 | `deno task test:health` | deno run -A scripts/gate/test-health.mjs |
 | `deno task test:e2e` | deno run -A scripts/gate/e2e/run.ts |

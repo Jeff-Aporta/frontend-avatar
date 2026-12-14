@@ -1,5 +1,5 @@
 // cuentas.test.ts — bóveda de sesiones (W-PERF-02/03): varias cuentas en el navegador y un perfil activo por pestaña.
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const almacen = (): Storage => {
   const m = new Map<string, string>();

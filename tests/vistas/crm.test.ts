@@ -4,7 +4,7 @@
 //   W-CRM-03   filtro por etapa (null = todos)
 //   W-CRM-04   pipeline = todo menos lo perdido
 //   W-CRM-01   columnas y filas del grid
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const c = await import('../../dist/cdn/view/crm/utils/crm.min.mjs');
 

@@ -2,7 +2,7 @@
 //
 //   W-PUB-02   la landing presenta 4 características (icono, título, texto) y 3 planes con el anual destacado
 //   W-PUB-05   las cuentas de prueba son las sembradas por el API y los errores del login se traducen
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const { caracteristicas, planes, LEMA } = await import('../../dist/cdn/view/inicio/utils/landing.min.mjs');
 const { mensajeAcceso } = await import('../../dist/cdn/view/acceso/utils/demo.min.mjs');

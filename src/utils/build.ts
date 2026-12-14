@@ -8,7 +8,7 @@
  */
 import { join } from 'node:path';
 import { stop } from 'esbuild';
-import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@98749424976db2982553b4ffde37e7f9519c5d9b/dist/cdn/build/construir-app.ts';
+import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@937a06bf5914f752e29fdc7b26cc9ebb7dabf0c7/dist/cdn/build/construir-app.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, tagsDeVista, VIEW_KIT_TAGS } from '../js/kit-tags.ts';
 import { PLUGIN_APP, PLUGIN_REPO, PLUGIN_TITULO } from '../js/consts/plugin.ts';
 import { generarPaginas } from '../../scripts/build/paginas.ts';

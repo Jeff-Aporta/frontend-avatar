@@ -5,7 +5,7 @@
 //   W-NOTI-03  no se avisa lo propio, lo callado ni lo abierto  W-NOTI-04  la mención no se repite como mensaje
 //   W-NOTI-05  sin respuesta al latido, reconecta               W-NOTI-06  demo entre navegadores: mensaje, reacción, aviso
 //   W-NOTI-07  demo tras recargar: repone lo que faltó          W-NOTI-08  sin conexión queda pendiente y sale al volver
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import type { Socket } from './schemas.js';
 
 const A = await import('../../dist/cdn/js/notificaciones/avisos.min.mjs');

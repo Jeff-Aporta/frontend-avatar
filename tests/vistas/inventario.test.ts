@@ -8,7 +8,7 @@
 //   W-INV-07  total y validación de pedido
 //   W-INV-08  validación de proveedor y productos que surte
 //   W-INV-09  búsqueda por texto
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import type { Enviado, Entrada } from '../../src/js/core/schemas.js';
 import type { Pedido } from '../../src/js/components/av/schemas.js';
 import { ColumnaTablaSchema } from '../../src/js/consts/schemas.ts';

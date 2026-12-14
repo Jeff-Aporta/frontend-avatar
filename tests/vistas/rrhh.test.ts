@@ -7,7 +7,7 @@
 //   W-RRHH-05  filas del historial de asistencias
 //   W-RRHH-06  solicitudes con nombre, orden, filtro, conteo y días
 //   W-RRHH-07  validación de solicitud
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const r = await import('../../dist/cdn/view/rrhh/utils/rrhh.min.mjs');
 const { filtrarTexto } = await import('../../dist/cdn/js/core/datos.min.mjs');

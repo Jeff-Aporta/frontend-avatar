@@ -34,8 +34,8 @@ Dejar el repo con el **check de tipos en verde en modo strict**, sin `any` evita
    la frontera, o el tipo que el elemento ya tiene).
    - Verifica: `asUnk` en 0 y el check verde.
 6. **Config**: `strict`, `noUncheckedIndexedAccess`, `noImplicitReturns` y `noFallthroughCasesInSwitch` en
-   `deno.json` **y** `tsconfig.json`. `exactOptionalPropertyTypes` **solo si ya pasa** (aquí no: el `src/vendor/`
-   del kit la incumple y no se toca).
+   `deno.json` **y** `tsconfig.json`. `exactOptionalPropertyTypes` **solo si ya pasa** (aquí no: el codigo del kit, que se
+   consume por CDN con pin, la incumple y no se toca).
    - Verifica: el check sigue verde tras activarlas.
 7. **Una sentencia por línea** y **sin `return await`** (dentro de un `try`, `const v = await f(); return v;`).
 8. **El detector propio** (para que el tipado no se degrade): `scripts/gate/detectar-tipado.mjs` + la tarea

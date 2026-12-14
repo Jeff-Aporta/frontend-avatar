@@ -14,5 +14,6 @@ estándar común de TODAS las apps iswc: si una regla cambia, cambia en el kit y
 Specs y pruebas se escriben con [`../especificar-what.md`](../especificar-what.md). El estándar
 completo (arquitectura, build, estilos, Zod, pruebas, sync):
 [iswc-foundation/SKILL.md](https://github.com/Jeff-Aporta/is-webcomponents/blob/a1df39adb9e421de874dd624901b72daa9e25e5c/skills/iswc-foundation/SKILL.md).
-`kit/` es una copia fijada al SHA del pin (no se edita): `deno task vendor:iswc` la refresca al
-subir el pin, junto con las herramientas del kit.
+`kit/` es una copia de la documentacion del kit fijada al SHA de su cabecera (no se edita). Las
+herramientas del kit (pruebas, cooldown, sync, pines) NO se copian: se consumen por CDN con pin
+(alias `@iswc/*` de `deno.json`).

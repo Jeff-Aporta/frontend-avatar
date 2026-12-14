@@ -6,7 +6,7 @@
 //
 //   W-PUB-03  en reposo la app carga los controllers del API y no deja errores de consola
 //   W-PUB-04  la tira PNG de la landing en reposo queda escrita
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 import { abrir } from '../../scripts/gate/e2e/harness.ts';
 
 let s: Awaited<ReturnType<typeof abrir>>;

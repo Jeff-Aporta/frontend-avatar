@@ -2,7 +2,7 @@
 //
 //   W-PAN-02   seis KPIs en orden a partir del resumen; vencidas en rojo solo si hay
 //   W-PAN-03   series de la dona (por estado) y del embudo (por etapa, con ceros)
-import { definirPruebas } from '../../src/vendor/iswc-base/tools/pruebas.ts';
+import { definirPruebas } from '@iswc/pruebas';
 
 const { kpis, serieTareas, serieEmbudo, moneda } = await import('../../dist/cdn/view/panel/utils/panel.min.mjs');
 
