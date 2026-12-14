@@ -241,6 +241,7 @@ Medir: recursos y tiempos con `performance.getEntriesByType` en el sitio publica
 - `deno task controllers:pin` actualiza los pines con el manifiesto que sirve el API (la URL ES la versión).
 - `deno task controllers:check` corre el detector de vendor de DER: sale con 1 si el front vuelve a traer una copia de DER, a importarla o a redeclarar las entidades del contrato en sus `schemas.ts`. Lo corre el gate (`deno task test:all`, paso `controllers`).
 - Los pines de `@avatar/*` son la versión contra la que TIPA el front; el runtime importa siempre la URL que dice el manifiesto del API. Si el API despliega una versión nueva, `deno task controllers:pin` los deja al día (el aviso sale en `deno task controllers:pin --verificar`).
+- El detector se consume por CDN con el SHA pineado en `scripts/gate/detector.json` (`253f230e3e0a6a7d10f23698ed87362d2717ffbf`): ese pin sube en cascada con el de DER, y sus tipos (`*.d.ts`) son los que ve el typecheck del front.
 
 ## Layout
 

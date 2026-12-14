@@ -9,6 +9,8 @@
     }
   },
   "remote": {
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@253f230e3e0a6a7d10f23698ed87362d2717ffbf/src/02-controllers/contratos/schemas.ts": "e00b5bce9810017e767c730488252ef66616aeecb80069de9fdb9aea78c61d1c",
+    "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@253f230e3e0a6a7d10f23698ed87362d2717ffbf/src/02-controllers/public-controllers/schemas.ts": "97d539bcd1573dd4964d01ca26ba15d2e9fd9409bc16ec72f60ac9dea3fe59b1",
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@66caa75281b8a268adc352b2d497fa8b52afc90b/src/02-controllers/contratos/schemas.ts": "872174e2e98a3d9837895bdd730b64b293f2297ea598515d1b024b5a17ad02d6",
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@66caa75281b8a268adc352b2d497fa8b52afc90b/src/02-controllers/public-controllers/schemas.ts": "0cdb4aa8aec20c9f829fec4910f41074456349bab1d79131348e2b49554a50bd",
     "https://cdn.jsdelivr.net/gh/Jeff-Aporta/DER@66caa75281b8a268adc352b2d497fa8b52afc90b/tools/detectar-vendor-controllers.ts": "8bd92ed4fc2f6dea5cf5ee632aea3159b5cdb968de4da4659fb9ff395a13436a"
