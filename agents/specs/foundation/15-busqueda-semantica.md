@@ -10,7 +10,7 @@ selector de emojis sobre todo emojibase; cualquier tabla del front la reutiliza 
 - [W-SEM-06] Lo que coincide por palabra exacta va primero; los errores de tecleo, los prefijos, los países y las
   profesiones encuentran su emoji.
 - [W-SEM-07] El selector trae todo emojibase 18 (1900 emojis o más, sin variantes de tono), cada uno con nombre y vector,
-  en las 9 categorías. `assets/ia/emojis.json` pesa 450 KB o menos; `assets/ia/emojis-catalogo.json`, 90 KB o menos.
+  en las 9 categorías. `src/assets/ia/emojis.json` pesa 450 KB o menos; `src/assets/ia/emojis-catalogo.json`, 90 KB o menos.
 
 ## How
 
@@ -22,7 +22,7 @@ selector de emojis sobre todo emojibase; cualquier tabla del front la reutiliza 
   con `cargarAplanado` + `ordenarAplanado`. Hereda `CALIBRACION`; `POR_CORPUS` admite excepciones.
 - [HS-SEM-04] Catálogo de emojis: `scripts/build/catalogo-emojis.ts` reparte emojibase (`es` y `en`) en las categorías de
   `CATEGORIAS_EMOJI`; los curados de `scripts/build/emojis-curados.ts` encabezan la suya con sus palabras clave. Banderas
-  van en Símbolos. `deno task embeddings` escribe `assets/ia/emojis-catalogo.json` (solo emoji y nombre, por categoría),
+  van en Símbolos. `deno task embeddings` escribe `src/assets/ia/emojis-catalogo.json` (solo emoji y nombre, por categoría),
   que `chat/emojis.ts` carga una vez al abrir el selector: el módulo no lleva emojis.
 
 ## Calibración

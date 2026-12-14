@@ -5,7 +5,7 @@
  *
  * Por cada escena de `collages.json`:
  *   - cada pieza sale en WebP con alfa en varios anchos (natural, ½ y ¼; nunca bajo 24 px):
- *     `assets/img/collage/<escena>/<id>-<ancho>.webp`. El front elige con `srcset`/`sizes`, así cada pantalla baja
+ *     `src/assets/img/collage/<escena>/<id>-<ancho>.webp`. El front elige con `srcset`/`sizes`, así cada pantalla baja
  *     solo el tamaño que va a pintar.
  *   - la pieza `base` pierde la silueta de las piezas de `cortar`: con parallax cada capa se mueve sola y debajo no
  *     queda una copia que se vea doble.
@@ -71,7 +71,7 @@ for (const [escena, e] of Object.entries(cfg)) {
   // Recortes limpios (SAM, inundación, croma) ya traen borde suave: solo se suavizan, sin erosionar (si no, queda una
   // ranura entre la pieza y su hueco en el fondo). Los retazos del zip sí se erosionan.
   const limpio = !!pos.metodo;
-  const dirSalida = join(RAIZ, 'assets/img/collage', escena);
+  const dirSalida = join(RAIZ, 'src/assets/img/collage', escena);
   if (existsSync(dirSalida)) rmSync(dirSalida, { recursive: true });
   mkdirSync(dirSalida, { recursive: true });
   const [rx, ry, rw, rh] = e.recorte;
@@ -115,7 +115,7 @@ writeFileSync(join(RAIZ, 'src/js/consts/collages.ts'), `/**
  *
  * Por escena: \`proporcion\` (alto / ancho del lienzo), \`recorte\` (px del original) y sus retazos con posición
  * (x, y de la esquina superior izquierda) y tamaño en % del lienzo. \`anchos\`: variantes WebP disponibles en
- * \`assets/img/collage/<escena>/<id>-<ancho>.webp\`, de mayor a menor.
+ * \`src/assets/img/collage/<escena>/<id>-<ancho>.webp\`, de mayor a menor.
  */
 export const COLLAGES: Record<string, Collage> = {
 ${salidaTs.join('\n')}

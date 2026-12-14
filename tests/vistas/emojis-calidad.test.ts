@@ -5,7 +5,7 @@
 //   W-SEM-06  lo exacto va primero y lo mal escrito se encuentra
 //   W-SEM-07  el catálogo trae todo emojibase, cada emoji tiene vector y el JSON respeta su presupuesto
 //
-// Solo lee `dist/`, `assets/` y fixtures: sin modelo, sin red y sin paquetes npm.
+// Solo lee `dist/`, `src/assets/` y fixtures: sin modelo, sin red y sin paquetes npm.
 import { readFileSync, statSync } from 'node:fs';
 import { definirPruebas } from '@iswc/pruebas';
 import { medir, promedio } from '../../scripts/bench/metricas.ts';
@@ -22,7 +22,7 @@ const leer = (ruta: string): string => readFileSync(new URL(ruta, import.meta.ur
 const a = await import('../../dist/cdn/js/core/aplanado.min.mjs');
 const s = await import('../../dist/cdn/js/core/semantica.min.mjs');
 const c = await import('../../dist/cdn/js/core/calibracion.min.mjs');
-const corpus = a.abrirCorpus(JSON.parse(leer('../../assets/ia/emojis.json')));
+const corpus = a.abrirCorpus(JSON.parse(leer('../../src/assets/ia/emojis.json')));
 const marcadas = JSON.parse(leer('./fixtures/emojis-evaluacion.json')) as Marcada[];
 const fijos = JSON.parse(leer('./fixtures/emojis-vectores.json'));
 const vectores = a.desempacar(fijos.consultas, corpus.aplanado.media.length) as Float32Array[];
@@ -73,7 +73,7 @@ export default definirPruebas([
     nombre: 'semantica W-SEM-07 el catálogo es completo y el corpus respeta su presupuesto',
     categoria: 'how',
     correr({ expect, eq }) {
-      const catalogo = JSON.parse(leer('../../assets/ia/emojis-catalogo.json')) as Record<string, { e: string; k: string }[]>;
+      const catalogo = JSON.parse(leer('../../src/assets/ia/emojis-catalogo.json')) as Record<string, { e: string; k: string }[]>;
       const todos = Object.values(catalogo).flat();
       const conVector = new Set(corpus.items.map((i: { id: string }) => i.id));
       expect(`al menos ${MINIMO_EMOJIS} emojis (${todos.length})`, todos.length >= MINIMO_EMOJIS);
@@ -81,8 +81,8 @@ export default definirPruebas([
       eq('todos con nombre', todos.filter((x) => !x.k).length, 0);
       eq('todos con vector', todos.filter((x) => !conVector.has(x.e)).length, 0);
       eq('las 9 categorías del selector', Object.keys(catalogo).length, 9);
-      expect('peso de emojis.json', statSync(new URL('../../assets/ia/emojis.json', import.meta.url)).size <= MAXIMO_BYTES);
-      expect('peso de emojis-catalogo.json', statSync(new URL('../../assets/ia/emojis-catalogo.json', import.meta.url)).size <= MAXIMO_CATALOGO_BYTES);
+      expect('peso de emojis.json', statSync(new URL('../../src/assets/ia/emojis.json', import.meta.url)).size <= MAXIMO_BYTES);
+      expect('peso de emojis-catalogo.json', statSync(new URL('../../src/assets/ia/emojis-catalogo.json', import.meta.url)).size <= MAXIMO_CATALOGO_BYTES);
       expect('al menos 150 consultas marcadas', marcadas.length >= 150);
     },
   },

@@ -3,10 +3,10 @@
  * el modelo BAAI bge-m3 (`Xenova/bge-m3`, q8, pooling CLS, normalizado): el MISMO modelo que el API usa en Workers AI
  * (`@cf/baai/bge-m3`) para vectorizar las consultas, así ambos viven en el mismo espacio.
  *
- *   corpus `comandos` (src/js/consts/comandos.ts) → assets/ia/comandos.json
+ *   corpus `comandos` (src/js/consts/comandos.ts) → src/assets/ia/comandos.json
  *   consultas de prueba                             → tests/vistas/fixtures/consultas-comandos.json
  *
- * Los vectores se cuantizan a int8 (`codificar` de `core/semantica.ts`) y se versionan en `assets/ia/`: ni el build
+ * Los vectores se cuantizan a int8 (`codificar` de `core/semantica.ts`) y se versionan en `src/assets/ia/`: ni el build
  * normal ni GitHub Pages necesitan el modelo. Los corpus cuya consulta se vectoriza en el navegador (`emojis`) usan el
  * modelo de `core/ia-local.ts` y salen aplanados según `core/calibracion.ts`. Caché por texto en
  * `.tmp/embeddings-cache.json` y `.tmp/bench/`: solo se calculan los textos nuevos o cambiados. El modelo se descarga
@@ -65,7 +65,7 @@ if (faltan.length) {
 
 // Corpus de consulta en el navegador: su vector es el centroide de frases cortas y viaja aplanado con la transformación.
 const emojis = await cargarEmojis();
-writeFileSync(join(ROOT, 'assets', 'ia', 'emojis-catalogo.json'), JSON.stringify(catalogoServido(emojis)));
+writeFileSync(join(ROOT, 'src', 'assets', 'ia', 'emojis-catalogo.json'), JSON.stringify(catalogoServido(emojis)));
 const local = new Vectores();
 const frases: Float32Array[][] = [];
 for (const e of emojis) frases.push(await local.de(frasesDe(e)));
@@ -81,8 +81,8 @@ const aplanadoJson = empacarAplanado(reduccion, ajusteEmojis.bitsMatriz);
 const servido = desempacarAplanado(aplanadoJson);
 const vectoresEmojis = empacarVectores(centroides.map((v) => aplanar(v, servido)), servido);
 const itemsEmojis = emojis.map((e) => ({ id: e.id, clave: nombreDe(e), texto: palabrasDe(e) }));
-writeFileSync(join(ROOT, 'assets', 'ia', 'emojis.json'), JSON.stringify({ modelo: MODELO_LOCAL, aplanado: aplanadoJson, items: itemsEmojis, vectores: vectoresEmojis }));
-console.log(`[embeddings] emojis: ${emojis.length} ítems, ${ajusteEmojis.metodo} ${ajusteEmojis.dims} dims, ${ajusteEmojis.cuantizacion.tipo} → assets/ia/emojis.json`);
+writeFileSync(join(ROOT, 'src', 'assets', 'ia', 'emojis.json'), JSON.stringify({ modelo: MODELO_LOCAL, aplanado: aplanadoJson, items: itemsEmojis, vectores: vectoresEmojis }));
+console.log(`[embeddings] emojis: ${emojis.length} ítems, ${ajusteEmojis.metodo} ${ajusteEmojis.dims} dims, ${ajusteEmojis.cuantizacion.tipo} → src/assets/ia/emojis.json`);
 // Vectores completos para la prueba de calidad y para comprobar que el corpus se puede regenerar con lo publicado.
 writeFileSync(join(ROOT, 'tests', 'vistas', 'fixtures', 'emojis-vectores.json'), JSON.stringify({
   consultas: empacar(vectoresConsulta, 16, true),
@@ -93,10 +93,10 @@ writeFileSync(join(ROOT, 'tests', 'vistas', 'fixtures', 'emojis-vectores.json'),
 for (const [nombre, items] of Object.entries(CORPUS)) {
   const vecs = items.map((i) => cache[i.texto]!);
   const { escala, vectores } = codificar(vecs);
-  const salida = join(ROOT, 'assets', 'ia', `${nombre}.json`);
+  const salida = join(ROOT, 'src', 'assets', 'ia', `${nombre}.json`);
   mkdirSync(dirname(salida), { recursive: true });
   writeFileSync(salida, JSON.stringify({ modelo: 'bge-m3', dims: vecs[0]!.length, escala, items, vectores }));
-  console.log(`[embeddings] ${nombre}: ${items.length} ítems → assets/ia/${nombre}.json`);
+  console.log(`[embeddings] ${nombre}: ${items.length} ítems → src/assets/ia/${nombre}.json`);
 }
 
 const fixture = join(ROOT, 'tests', 'vistas', 'fixtures', 'consultas-comandos.json');

@@ -23,7 +23,7 @@ Quien no tiene sesión ve qué es Avatar y puede entrar.
 
 - [HW-PUB-01] La landing no consulta la API: todo su contenido sale de `view/inicio/utils/landing.ts`.
 - [HW-PUB-02] Collages: fuentes en `.fuentes/collages/<n>-<nombre>/` (original, retazos, posiciones). `deno task collages` genera los WebP por ancho (`srcset`) y `src/js/consts/collages.ts`; la composición y los movimientos viven en `src/js/core/escenas.ts`. Si los retazos vienen con fondo, se extraen del original por croma (`scripts/assets/extraer-por-color.ts`).
-- [HW-PUB-03] Íconos estáticos: `deno task marca` los genera todos desde `assets/img/marca/a-cinta.svg`.
+- [HW-PUB-03] Íconos estáticos: `deno task marca` los genera todos desde `src/assets/img/marca/a-cinta.svg`.
 
 ## 4. Contratos HOW STRONG
 

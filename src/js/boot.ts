@@ -1,7 +1,7 @@
 import type { Estado } from './schemas.js';
 
 /**
- * boot.ts — tema y paleta ANTES del primer pintado. Script plano (IIFE), síncrono en <head>.
+ * boot.ts — tema, paleta e íconos ANTES del primer pintado. Script plano (IIFE), síncrono en <head>.
  *
  * Orden: `?s=` (base64url JSON con `theme`/`palette`) > lo que eligió el usuario en la config
  * persistente del kit (`iswc:app-cfg`, la que escriben `<iswc-theme-toggle>` y
@@ -50,4 +50,8 @@ import type { Estado } from './schemas.js';
   raiz.classList.toggle('theme-dark', tema === 'dark');
   raiz.classList.toggle('theme-light', tema === 'light');
   raiz.dataset.palette = texto(q.palette) || texto(cfg.palette) || leer('iswc-palette') || raiz.dataset.palette || 'delfin';
+  // Base de los íconos publicados: `src/assets/` se publica en `dist/cdn/assets/` y `<iswc-icon>` la pide
+  // ABSOLUTA (URL, no ruta). Se resuelve contra el `<base>` de la página (la raíz del sitio), así que vale
+  // igual en el sitio publicado y en el local. El registrador del kit no lo pisa: solo la pone si no hay.
+  raiz.dataset.icons = new URL('dist/cdn/assets/iconify/', document.baseURI).href;
 })();

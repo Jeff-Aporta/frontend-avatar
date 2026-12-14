@@ -128,7 +128,7 @@ function pintarPuntoIcono(n: number): void {
     lienzoBase = img;
     dibujar(img);
   };
-  img.src = new URL('assets/img/tabicon_256x256.png', document.baseURI).href;
+  img.src = new URL('dist/cdn/assets/img/tabicon_256x256.png', document.baseURI).href;
 }
 
 function pintarPestana(n: number): void {
@@ -196,7 +196,7 @@ function avisarAlgo(o: { clave: string; titulo: string; cuerpo: string; destino:
   if (aLaVista) void toast(o.titulo, o.cuerpo, o.destino, o.color ?? 'brand', o.duracion ?? 6000);
   else if (preferencias.navegador && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
     try {
-      const n = new Notification(o.titulo, { body: o.cuerpo, tag: o.clave, icon: new URL('assets/img/tabicon_256x256.png', document.baseURI).href });
+      const n = new Notification(o.titulo, { body: o.cuerpo, tag: o.clave, icon: new URL('dist/cdn/assets/img/tabicon_256x256.png', document.baseURI).href });
       n.onclick = () => {
         focus();
         n.close();

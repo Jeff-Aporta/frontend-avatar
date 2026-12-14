@@ -1,6 +1,6 @@
 /**
  * buscador.ts — conecta `<iswc-semantic-search>` del kit con Avatar: comandos de `consts/comandos.ts` (módulos + acciones),
- * orden POR SIGNIFICADO (vectores horneados en `assets/ia/comandos.json`; la consulta la vectoriza el API, ver
+ * orden POR SIGNIFICADO (vectores horneados en `src/assets/ia/comandos.json` (publicados en `dist/cdn/assets/ia/`); la consulta la vectoriza el API, ver
  * `semantica.ts`) y registros de la empresa (clientes, tareas, productos…) con `buscarIa` del API. Sin API, el orden es
  * léxico. Elegir un comando navega a su vista (con su intención) o pide la acción global; un registro abre su vista.
  */

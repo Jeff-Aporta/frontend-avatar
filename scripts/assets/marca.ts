@@ -1,11 +1,11 @@
 /**
- * marca.ts — todos los íconos estáticos de Avatar salen de UNA fuente: `assets/img/marca/a-cinta.svg` (la «A» de cinta,
+ * marca.ts — todos los íconos estáticos de Avatar salen de UNA fuente: `src/assets/img/marca/a-cinta.svg` (la «A» de cinta,
  * la misma geometría de `<av-logo>`). Así pestaña, notificaciones, accesos directos y la vista previa en redes
  * comparten identidad.
  *
  *   deno task marca
  *
- * Genera en `assets/img/`: favicon.svg (copia de la marca), tabicon_256x256.png
+ * Genera en `src/assets/img/`: favicon.svg (copia de la marca), tabicon_256x256.png
  * (pestaña alterna y notificaciones), apple-touch-icon.png (180, fondo claro redondeado), icon-512.png (instalable) y
  * thumb.jpg (1200×630, Open Graph: marca + collage «módulos»; JPEG: ~4× más liviano que PNG y lo leen todas las redes).
  */
@@ -14,7 +14,7 @@ import { copyFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const RAIZ = join(import.meta.dirname ?? '.', '..', '..');
-const IMG = join(RAIZ, 'assets/img');
+const IMG = join(RAIZ, 'src/assets/img');
 const MARCA = join(IMG, 'marca/a-cinta.svg');
 const svg = readFileSync(MARCA);
 const FONDO = '#f2fbfa';

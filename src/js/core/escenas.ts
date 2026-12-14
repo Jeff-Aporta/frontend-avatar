@@ -1,7 +1,7 @@
 /**
  * escenas.ts — composiciones de ilustraciones (sin DOM). Cada escena es una lista de capas:
  *
- *   - `pieza`: WebP Corporate Memphis de `assets/img/memphis/` (ubicada por su centro).
+ *   - `pieza`: WebP Corporate Memphis de `src/assets/img/memphis/` (publicados en `dist/cdn/assets/img/memphis/`) (ubicada por su centro).
  *   - `forma`: figura geométrica pintada con CSS en los colores de la paleta (por su centro).
  *   - `retazo`: pieza recortada de un collage (`consts/collages.ts`, generado por `deno task collages`); su posición
  *     viene del collage original, así la escena lo recompone tal cual y cada retazo puede moverse solo.
@@ -71,11 +71,11 @@ const COLLAGE_ESCENAS: Record<string, Escena> = {
       dib('aro', cr(442, 329, 21, 20), { prof: 1.1, anim: ['flotar', 'rebote', 'alfa'], retraso: 1 }),
       dib('aro', cr(109, 526, 24, 24), { prof: 1.3, anim: ['deriva', 'rebote', 'alfa'], retraso: 2 }),
       dib('punteado', cr(387, 529, 318, 157), { z: 1, prof: 0.2, anim: ['marea', 'alfa'] }),
-      vec('assets/img/collage/vector/anillo-atras.svg', cr(87, 325, 480, 300), { z: 2, prof: 0.55, anim: ['marea', 'oscilar'] }),
-      vec('assets/img/marca/a-cinta.svg', cr(138, 278, 313, 358), { z: 3, prof: 0.4, anim: ['flotar', 'latir'], radar: 'radar' }),
+      vec('dist/cdn/assets/img/collage/vector/anillo-atras.svg', cr(87, 325, 480, 300), { z: 2, prof: 0.55, anim: ['marea', 'oscilar'] }),
+      vec('dist/cdn/assets/img/marca/a-cinta.svg', cr(138, 278, 313, 358), { z: 3, prof: 0.4, anim: ['flotar', 'latir'], radar: 'radar' }),
       retazo('engranaje', { z: 4, prof: 0.7, anim: ['girar', 'latir'] }),
-      vec('assets/img/collage/vector/anillo-frente.svg', cr(87, 325, 480, 300), { z: 5, prof: 0.55, anim: ['marea', 'oscilar'] }),
-      vec('assets/img/collage/vector/grafica.svg', cr(482, 173, 249, 220), { z: 3, prof: 0.3, anim: ['deriva', 'latir'] }),
+      vec('dist/cdn/assets/img/collage/vector/anillo-frente.svg', cr(87, 325, 480, 300), { z: 5, prof: 0.55, anim: ['marea', 'oscilar'] }),
+      vec('dist/cdn/assets/img/collage/vector/grafica.svg', cr(482, 173, 249, 220), { z: 3, prof: 0.3, anim: ['deriva', 'latir'] }),
       retazo('persona-1', { z: 4, prof: 0.6, anim: ['flotar', 'rebote', 'alfa'] }),
       retazo('persona-2', { z: 4, prof: 0.6, anim: ['flotar', 'rebote', 'alfa'], retraso: 0.6 }),
       retazo('persona-3', { z: 4, prof: 0.6, anim: ['flotar', 'rebote', 'alfa'], retraso: 1.2 }),
@@ -246,9 +246,9 @@ export function animacionCss(anim: Animacion | Animacion[] | undefined, retraso 
   return partes.join(', ');
 }
 
-/** URL de una pieza relativa al documento (la app y las páginas de vista resuelven `assets/` con su base). */
-export const urlPieza = (p: string, base: string): string => new URL(`assets/img/memphis/${p}.webp`, base).href;
+/** URL de una pieza relativa al documento (la app y las páginas de vista resuelven `dist/cdn/assets/` con su base). */
+export const urlPieza = (p: string, base: string): string => new URL(`dist/cdn/assets/img/memphis/${p}.webp`, base).href;
 
 /** `srcset` de un retazo: todas sus variantes WebP con su ancho real. */
 export const srcsetRetazo = (collage: string, id: string, anchos: number[], base: string): string =>
-  anchos.map((w) => `${new URL(`assets/img/collage/${collage}/${id}-${w}.webp`, base).href} ${w}w`).join(', ');
+  anchos.map((w) => `${new URL(`dist/cdn/assets/img/collage/${collage}/${id}-${w}.webp`, base).href} ${w}w`).join(', ');

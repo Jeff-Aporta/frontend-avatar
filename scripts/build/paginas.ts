@@ -23,6 +23,9 @@ import type { Opciones, PaginaEscrita } from './schemas.js';
 import type { Pagina } from '../../src/js/consts/schemas.js';
 
 const ROOT = join(import.meta.dirname!, '..', '..');
+// Los ficheros estáticos viven en `src/assets/` (el estándar: `assets/` nunca en la raíz) y el build los
+// publica en `dist/cdn/assets/`: de ahí las rutas que las páginas y el front piden.
+const ASSETS = 'dist/cdn/assets';
 // Pin canónico: la URL del loader de `src/js/iswc.ts` (un SHA de 40 hex; `deno task pin` lo mueve en todo).
 if (!/@[0-9a-f]{40}\/dist\/cdn\/core\/loader\.min\.mjs$/.test(ISWC_LOADER_HREF)) throw new Error('paginas: src/js/iswc.ts no pinea core/loader.min.mjs a un SHA de 40 hex');
 /** `dist/cdn/` del kit al pin (inmutable): el explorador pide `preview/doc-demo-host` sin `?v=`. */
@@ -30,10 +33,10 @@ const CDN_KIT = ISWC_LOADER_HREF.replace(/core\/loader\.min\.mjs$/, '');
 // Primer pintado sin esperar al JS: el body sigue oculto hasta `data-app-ready`, pero se ve un armazón en CSS puro (barra y bloques).
 const ESQUELETO = `<style>html{background:#f2fbfa}html[data-theme=dark]{background:#0d1a1c}html:not([data-app-ready]) body::before{content:"";visibility:visible;position:fixed;inset:0;background:linear-gradient(#14b8a61f,#14b8a61f) 0 0/100% 3.5em no-repeat,linear-gradient(#94a3b83d,#94a3b83d) 1em 6em/min(70%,32em) 2.5em no-repeat,linear-gradient(#94a3b82e,#94a3b82e) 1em 9.5em/min(90%,44em) 1em no-repeat,linear-gradient(#94a3b82e,#94a3b82e) 1em 11.5em/min(80%,38em) 1em no-repeat,linear-gradient(#94a3b82e,#94a3b82e) 1em 14.5em/calc(100% - 2em) 16em no-repeat;animation:av-latido 1.4s ease-in-out infinite alternate}@keyframes av-latido{from{opacity:.55}to{opacity:1}}@media (prefers-reduced-motion:reduce){html:not([data-app-ready]) body::before{animation:none}}</style>`;
 // Fuentes propias (`deno task fuentes`): @font-face en línea (sin hoja que bloquee ni orígenes ajenos) y precarga del texto base.
-const CARAS = JSON.parse(readFileSync(join(ROOT, 'assets', 'fonts', 'fuentes.json'), 'utf8')) as { familia: string; peso: string; estilo: string; rango: string; archivo: string }[];
+const CARAS = JSON.parse(readFileSync(join(ROOT, 'src', 'assets', 'fonts', 'fuentes.json'), 'utf8')) as { familia: string; peso: string; estilo: string; rango: string; archivo: string }[];
 const FUENTES = [
-  '<link rel="preload" href="assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>',
-  `<style>${CARAS.map((c) => `@font-face{font-family:'${c.familia}';font-style:${c.estilo};font-weight:${c.peso};font-display:swap;src:url(assets/fonts/${c.archivo}) format('woff2');unicode-range:${c.rango}}`).join('')}</style>`,
+  `<link rel="preload" href="${ASSETS}/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>`,
+  `<style>${CARAS.map((c) => `@font-face{font-family:'${c.familia}';font-style:${c.estilo};font-weight:${c.peso};font-display:swap;src:url(${ASSETS}/fonts/${c.archivo}) format('woff2');unicode-range:${c.rango}}`).join('')}</style>`,
 ].join('\n');
 const BLOQUE = '<!-- iswc:precarga:inicio -->\n<!-- iswc:precarga:fin -->';
 
@@ -50,7 +53,7 @@ function documento(o: Opciones): string {
 <meta property="og:title" content="${esc(o.titulo)}">
 <meta property="og:description" content="${esc(o.descripcion)}">
 <meta property="og:url" content="${o.canonical}">
-<meta property="og:image" content="${URL_PUBLICA}assets/img/thumb.jpg">
+<meta property="og:image" content="${URL_PUBLICA}${ASSETS}/img/thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(o.titulo)}">
 <meta name="twitter:description" content="${esc(o.descripcion)}">`
@@ -68,14 +71,14 @@ function documento(o: Opciones): string {
 <meta name="robots" content="${robots}">
 <meta name="application-name" content="${SITIO}">${og}${o.jsonLd ? `
 <script type="application/ld+json">${JSON.stringify(o.jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="alternate icon" href="assets/img/tabicon_256x256.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="${ASSETS}/img/favicon.svg">
+<link rel="alternate icon" href="${ASSETS}/img/tabicon_256x256.png">
+<link rel="apple-touch-icon" href="${ASSETS}/img/apple-touch-icon.png">
 <meta name="theme-color" content="#14b8a6">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://api-avatar.jeffaporta.workers.dev" crossorigin>
 ${FUENTES}
-${o.explorador ? '' : ESQUELETO}${o.vista === 'inicio' ? '<link rel="preload" href="assets/img/bgbanner.svg" as="image" fetchpriority="high">' : ''}
+${o.explorador ? '' : ESQUELETO}${o.vista === 'inicio' ? `<link rel="preload" href="${ASSETS}/img/bgbanner.svg" as="image" fetchpriority="high">` : ''}
 <script src="dist/cdn/boot.js"></script>${o.explorador ? '' : `
 <link rel="stylesheet" href="dist/cdn/styles/app.css">`}
 ${BLOQUE}

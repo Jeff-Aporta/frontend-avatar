@@ -41,7 +41,7 @@
   },
   "tasks": {
     "build:scss": "deno run -A scripts/build/build-scss.mjs",
-    "icons": "deno run -A --reload=https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/ assets/dl.js",
+    "icons": "deno run -A --reload=https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/ src/assets/dl.js",
     "build": "deno task icons ; deno task build:scss && deno run -A src/utils/build.ts",
     "paginas": "deno run -A src/utils/build.ts",
     "embeddings": "deno run -A scripts/build/embeddings.ts",
@@ -52,7 +52,7 @@
     "tipado": "deno run -A scripts/gate/detectar-tipado.mjs",
     "controllers:pin": "deno run -A scripts/gate/controllers-pin.mjs",
     "controllers:check": "deno run -A scripts/gate/detectar-vendor.mjs",
-    "pin": "deno run -A --config deno.json https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@937a06bf5914f752e29fdc7b26cc9ebb7dabf0c7/dist/cdn/vendor-distributions/shared/tools/pin-update.mjs --repo=Jeff-Aporta/is-webcomponents --raices=index.html,assets/dl.js,src,view,deno.json",
+    "pin": "deno run -A --config deno.json https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@937a06bf5914f752e29fdc7b26cc9ebb7dabf0c7/dist/cdn/vendor-distributions/shared/tools/pin-update.mjs --repo=Jeff-Aporta/is-webcomponents --raices=index.html,src,view,deno.json",
     "test": "deno task build && deno run -A scripts/gate/test-health.mjs",
     "test:health": "deno run -A scripts/gate/test-health.mjs",
     "test:e2e": "deno run -A scripts/gate/e2e/run.ts",

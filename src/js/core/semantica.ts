@@ -2,7 +2,7 @@
  * semantica.ts — búsqueda por significado en el front, SIN modelos en el navegador (sin DOM).
  *
  *   - Los vectores del contenido fijo de la app (módulos, comandos, ayuda de AVO…) se hornean en el build con
- *     transformers.js y el modelo BAAI bge-m3 (`scripts/build/embeddings.ts` → `assets/ia/<corpus>.json`), cuantizados
+ *     transformers.js y el modelo BAAI bge-m3 (`scripts/build/embeddings.ts` → `src/assets/ia/<corpus>.json`), cuantizados
  *     a int8 y normalizados: el front solo los lee, nunca los recalcula.
  *   - La consulta del usuario la vectoriza el API (`ia/embeber`, Workers AI con el MISMO modelo) a través de un
  *     vectorizador que se inyecta con `usarVectorizador`; con caché por texto.
@@ -218,10 +218,10 @@ export async function buscar<M>(corpus: Corpus<M>, consulta: string, limite = 8)
 
 const corpora = new Map<string, Promise<Corpus>>();
 const aplanados = new Map<string, Promise<CorpusAplanado>>();
-/** Carga (una vez) un corpus aplanado de `assets/ia/<nombre>.json` relativo a la raíz del sitio. */
+/** Carga (una vez) un corpus aplanado de `src/assets/ia/<nombre>.json` (publicado en `dist/cdn/assets/ia/<nombre>.json`). */
 export function cargarAplanado<M = Record<string, unknown>>(nombre: string, base: string): Promise<CorpusAplanado<M>> {
   if (!aplanados.has(nombre)) {
-    aplanados.set(nombre, fetch(new URL(`assets/ia/${nombre}.json`, base), { signal: AbortSignal.timeout(20000) }).then((r) => {
+    aplanados.set(nombre, fetch(new URL(`dist/cdn/assets/ia/${nombre}.json`, base), { signal: AbortSignal.timeout(20000) }).then((r) => {
       if (!r.ok) throw new Error(`corpus ${nombre}: ${r.status}`);
       return r.json();
     }).then((j: CorpusAplanadoJson) => abrirCorpus(j)).catch((e) => {
@@ -232,10 +232,10 @@ export function cargarAplanado<M = Record<string, unknown>>(nombre: string, base
   return aplanados.get(nombre)! as Promise<CorpusAplanado<M>>;
 }
 
-/** Carga (una vez) un corpus horneado de `assets/ia/<nombre>.json` relativo a la raíz del sitio. */
+/** Carga (una vez) un corpus horneado de `src/assets/ia/<nombre>.json` (publicado en `dist/cdn/assets/ia/<nombre>.json`). */
 export function cargarCorpus<M = Record<string, unknown>>(nombre: string, base: string): Promise<Corpus<M>> {
   if (!corpora.has(nombre)) {
-    corpora.set(nombre, fetch(new URL(`assets/ia/${nombre}.json`, base), { signal: AbortSignal.timeout(20000) }).then((r) => {
+    corpora.set(nombre, fetch(new URL(`dist/cdn/assets/ia/${nombre}.json`, base), { signal: AbortSignal.timeout(20000) }).then((r) => {
       if (!r.ok) throw new Error(`corpus ${nombre}: ${r.status}`);
       return r.json();
     }).then((c: CorpusHorneado) => decodificar(c)).catch((e) => {

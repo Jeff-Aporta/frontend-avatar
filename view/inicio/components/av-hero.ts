@@ -13,7 +13,7 @@ const AvHero = crearComponente<AvHeroProps>(import.meta.url, 'av-hero', { sesion
   const recurso = (ruta: string) => new URL(ruta, document.baseURI).href;
   root.append(html`
     <section class="hero" part="hero" aria-labelledby="titulo">
-      <img class="banner" part="banner" src=${recurso('assets/img/bgbanner.svg')} alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+      <img class="banner" part="banner" src=${recurso('dist/cdn/assets/img/bgbanner.svg')} alt="" aria-hidden="true" fetchpriority="high" decoding="async">
       <div class="velo" aria-hidden="true"></div>
       <div class="contenido">
         <div class="texto">

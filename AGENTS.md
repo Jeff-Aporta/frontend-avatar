@@ -189,7 +189,7 @@ La documentación del repo está en [`docs/`](docs/README.md) y su visor estáti
 
 ```bash
 deno install                 # dependencias (npm: por deno.json; sin package.json)
-deno task icons              # íconos usados (+ extra de dl.js) → assets/iconify/<set>/<n>.svg (va dentro de build)
+deno task icons              # íconos usados (+ extra de dl.js) → src/assets/iconify/<set>/<n>.svg (va dentro de build)
 deno task build              # icons + src/ + view/ → dist/cdn/ (SCSS, ?v=<hash>, registrador)
 deno task dev                # build en vigilancia
 deno task serve              # http://127.0.0.1:4300/
@@ -216,8 +216,8 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 7. NO hay carpeta `vendor` en el repo: todo lo del kit se consume por CDN con pin. Si algún dia hiciera falta una
    copia (Node no importa URLs `https`), va en UNA sola `vendor/` con un README que diga por qué.
 8. Specs WHAT primero; pruebas de caja negra en `tests/` con el formato común del kit.
-9. Íconos: `<iswc-icon icon="set:nombre">` con el id literal; viven en `assets/` (no se piden a mano a la
-   API). Un id armado en ejecución va en `extra` de `assets/dl.js`. Detalle: `10-iconos.md` del estándar.
+9. Íconos: `<iswc-icon icon="set:nombre">` con el id literal; viven en `src/assets/` (no se piden a mano a la
+   API). Un id armado en ejecución va en `extra` de `src/assets/dl.js`. Detalle: `10-iconos.md` del estándar.
 10. Hecho = `deno task test:all` en verde.
 
 ## Carga inicial (no romper)
@@ -228,7 +228,7 @@ deno task sync:entregable    # solo si existe el par _entregable: gate en verde 
 - **Armazón en dos fases:** en `src/js/kit-tags.ts`, `shellInicial(vista)` bloquea el arranque y `SHELL_DIFERIDO` llega en reposo. Un tag nuevo del shell va en `SHELL_KIT_TAGS`; si no hace falta para pintar, también en `SHELL_DIFERIDO`. Solo `VISTAS_LIGERAS` usan `SHELL_CRITICO`.
 - **Tags `iswc-*` (LIB):** desde el pin `937a06bf5914f752e29fdc7b26cc9ebb7dabf0c7` los componentes de interfaz ya no los publica el kit: viven en el LIB `iswc-ui-kit` (y `iswc-data-kit`, `iswc-docs-kit`). El `deps.json` del kit solo cubre sus 21 tags propios; el loader enruta los demás en runtime desde `plugins.json` del pin. Por eso el build NO arma lote del armazón: los tags se piden al loader y se precargan por vista.
 - **Precarga:** `precargas(vista)` en `paginas.ts` recorre las importaciones de `dist/cdn` y genera `modulepreload`; es automático.
-- **Fuentes propias:** `assets/fonts/`, con `deno task fuentes`. Nada de Google Fonts.
+- **Fuentes propias:** `src/assets/fonts/`, con `deno task fuentes`. Nada de Google Fonts.
 
 Medir: recursos y tiempos con `performance.getEntriesByType` en el sitio publicado, en una primera visita sin caché.
 
@@ -249,12 +249,12 @@ Medir: recursos y tiempos con `performance.getEntriesByType` en el sitio publica
 av-tmp/
 ├── index.html                  ← shell (<av-app>)
 ├── deno.json · tsconfig.json   ← `iswc.host`: dónde se publica la app
-├── assets/                     ← dl.js (rutas) · iconify/<set>/<n>.svg
 ├── src/
+│   ├── assets/                 ← dl.js (rutas) · iconify/<set>/<n>.svg · fonts/ · ia/ · img/ (el build los publica en dist/cdn/assets/)
 │   ├── js/
 │   │   ├── iswc.ts             ← pin canónico del kit
 │   │   ├── kit-tags.ts         ← REGISTRO ÚNICO de tags (kit, app, vistas)
-│   │   ├── boot.ts             ← tema antes del primer pintado (script plano)
+│   │   ├── boot.ts             ← tema, paleta e íconos antes del primer pintado (script plano)
 │   │   ├── base/               ← componente.ts, zod.ts, props-registro.ts
 │   │   ├── consts/schemas.ts  ← los tipos y los schemas de consts (Zod; los tipos salen de aquí)
 │   │   ├── core/ · dominio/    ← lógica compartida sin DOM
@@ -269,5 +269,5 @@ av-tmp/
 ├── agents/specs/               ← FOUNDATION, W2H, especificar-what, foundation/, iswc/
 ├── agents/runbooks/            ← el CÓMO: encargos repetibles, paso a paso
 ├── agents/scripts/             ← las herramientas (--ayuda, salida JSON, códigos 0/1/2)
-└── dist/cdn/                   ← artefactos del build (se versionan: es lo que se sirve)
+└── dist/cdn/                   ← artefactos del build (se versionan: es lo que se sirve; incluye dist/cdn/assets/)
 ```

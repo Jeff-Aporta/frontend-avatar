@@ -1,18 +1,18 @@
 /**
  * fuentes.ts — tipografías propias (self-host): baja de Google Fonts solo los pesos que usa la app y solo los subconjuntos
- * latin y latin-ext, a `assets/fonts/`. Así la página no espera a dos orígenes ajenos (googleapis + gstatic) ni a una hoja
+ * latin y latin-ext, a `src/assets/fonts/`. Así la página no espera a dos orígenes ajenos (googleapis + gstatic) ni a una hoja
  * que bloquea el render: `scripts/build/paginas.ts` pone los `@font-face` en línea y precarga el texto base.
  *
  *   deno task fuentes
  *
  * Pesos: Poppins 400–700 (texto; estático, un archivo por peso), Exo 2 500–800 y Orbitron 400–900 (variables: un archivo
- * por subconjunto cubre todo el rango). Escribe `assets/fonts/fuentes.json` con las caras que lee `paginas.ts`.
+ * por subconjunto cubre todo el rango). Escribe `src/assets/fonts/fuentes.json` con las caras que lee `paginas.ts`.
  */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const RAIZ = join(import.meta.dirname ?? '.', '..', '..');
-const DESTINO = join(RAIZ, 'assets/fonts');
+const DESTINO = join(RAIZ, 'src/assets/fonts');
 const CSS = 'https://fonts.googleapis.com/css2?family=Exo+2:wght@500..800&family=Orbitron:wght@400..900&family=Poppins:wght@400;500;600;700&display=swap';
 // con un agente moderno Google sirve woff2 y separa por subconjunto
 const AGENTE = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
@@ -37,4 +37,4 @@ for (const [, subconjunto, cuerpo] of bloques) {
   caras.push({ familia, peso, estilo: prop('font-style') || 'normal', rango: prop('unicode-range'), archivo });
 }
 writeFileSync(join(DESTINO, 'fuentes.json'), JSON.stringify(caras, null, 2) + '\n');
-console.log(`[fuentes] ${caras.length} caras → assets/fonts/`);
+console.log(`[fuentes] ${caras.length} caras → src/assets/fonts/`);

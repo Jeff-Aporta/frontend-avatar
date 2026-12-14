@@ -7,6 +7,7 @@
  * y los enruta el loader en runtime (`plugins.json` del pin), no el `deps.json` del kit.
  */
 import { join } from 'node:path';
+import { cp, rm } from 'node:fs/promises';
 import { stop } from 'esbuild';
 import { construirApp, vigilarApp } from 'https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@937a06bf5914f752e29fdc7b26cc9ebb7dabf0c7/dist/cdn/build/construir-app.ts';
 import { APP_TAGS, mapaRutas, PREFIJO, tagsDeVista, VIEW_KIT_TAGS } from '../js/kit-tags.ts';
@@ -31,5 +32,9 @@ const opts = {
 await construirApp(opts);
 // El manifiesto `iswc-plugin/v1` sale de construirApp; aca se le suman version, ruta, vistas, layouts, rutas, datos, chunks y hashes.
 completarManifiesto(opts.raiz);
+// Los ficheros estáticos (`src/assets/`: fuentes, íconos, imágenes y los corpus de la búsqueda) se publican
+// en `dist/cdn/assets/`: es la ruta que piden las páginas y el front (y la que vive en el sitio publicado).
+await rm(join(raiz, 'dist', 'cdn', 'assets'), { recursive: true, force: true });
+await cp(join(raiz, 'src', 'assets'), join(raiz, 'dist', 'cdn', 'assets'), { recursive: true });
 if (Deno.args.includes('--watch')) await vigilarApp(opts, async () => { await new Deno.Command(Deno.execPath(), { args: ['task', 'build:scss'], cwd: raiz }).output(); opts.html = html(); });
 else await stop();

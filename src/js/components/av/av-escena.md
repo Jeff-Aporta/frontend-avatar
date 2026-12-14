@@ -5,7 +5,7 @@ description: Ilustración Corporate Memphis compuesta por capas (personajes WebP
 
 # `<av-escena>`
 
-Compone una escena de `src/js/core/escenas.ts`: piezas WebP transparentes de `assets/img/memphis/` (de la hoja de vida
+Compone una escena de `src/js/core/escenas.ts`: piezas WebP transparentes de `src/assets/img/memphis/` (de la hoja de vida
 y generadas para Avatar) y formas geométricas pintadas con CSS en los colores de la paleta activa, sobre un halo de neón.
 Las piezas flotan, se mecen, giran o laten; con `prefers-reduced-motion` quedan quietas.
 

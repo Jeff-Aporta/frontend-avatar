@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { definirPruebas } from '@iswc/pruebas';
 
 const s = await import('../../dist/cdn/js/core/semantica.min.mjs');
-const horneado = JSON.parse(readFileSync(new URL('../../assets/ia/comandos.json', import.meta.url), 'utf8'));
+const horneado = JSON.parse(readFileSync(new URL('../../src/assets/ia/comandos.json', import.meta.url), 'utf8'));
 const consultas = JSON.parse(readFileSync(new URL('./fixtures/consultas-comandos.json', import.meta.url), 'utf8')) as { texto: string; espera: string; vector: number[] }[];
 const corpus = s.decodificar(horneado);
 

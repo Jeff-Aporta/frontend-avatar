@@ -5,7 +5,7 @@ import type { Retazo, Collage } from './schemas.js';
  *
  * Por escena: `proporcion` (alto / ancho del lienzo), `recorte` (px del original) y sus retazos con posición
  * (x, y de la esquina superior izquierda) y tamaño en % del lienzo. `anchos`: variantes WebP disponibles en
- * `assets/img/collage/<escena>/<id>-<ancho>.webp`, de mayor a menor.
+ * `src/assets/img/collage/<escena>/<id>-<ancho>.webp`, de mayor a menor.
  */
 export const COLLAGES: Record<string, Collage> = {
   crecimiento: {

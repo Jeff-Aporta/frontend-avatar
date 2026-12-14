@@ -1,6 +1,6 @@
 /**
  * emojis.ts — categorías del selector, catálogo completo y recientes del usuario (localStorage con try/catch). El
- * catálogo no vive aquí: se genera con `deno task embeddings` en `assets/ia/emojis-catalogo.json` y se carga una vez al
+ * catálogo no vive aquí: se genera con `deno task embeddings` en `src/assets/ia/emojis-catalogo.json` y se carga una vez al
  * abrir el selector, para no engordar este módulo.
  */
 import { vectorLocal } from '../core/ia-local.js';
@@ -27,7 +27,7 @@ let listos: Emoji[] = [];
 
 /** Carga el catálogo una vez; si falla se puede reintentar al volver a abrir. */
 export function cargarCatalogoEmojis(): Promise<CatalogoEmojis> {
-  catalogo ??= fetch(new URL('assets/ia/emojis-catalogo.json', document.baseURI), { signal: AbortSignal.timeout(15000) }).then((r) => {
+  catalogo ??= fetch(new URL('dist/cdn/assets/ia/emojis-catalogo.json', document.baseURI), { signal: AbortSignal.timeout(15000) }).then((r) => {
     if (!r.ok) throw new Error(`catálogo de emojis: ${r.status}`);
     return r.json() as Promise<CatalogoEmojis>;
   }).then((c) => {
