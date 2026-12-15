@@ -195,6 +195,7 @@ deno task dev                # build en vigilancia
 deno task serve              # http://127.0.0.1:4300/
 deno task check              # typecheck (los tipos del API son los .d.ts que publica)
 deno task tipado             # detector de tipado fuerte (tipos solo en schemas.ts, sin any/as unknown/return await)
+deno task formato            # detector de formato del autor (una sentencia por linea, un type por linea, type en vez de interface)
 deno task controllers:pin    # pines de los modulos que sirve el API
 deno task controllers:check  # pines al dia + detector de vendor de DER
 deno task test:all           # build → check → pin → controllers → tipado → test:health → test:e2e (cooldown x600)

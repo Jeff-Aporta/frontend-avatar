@@ -50,6 +50,7 @@
     "serve": "deno run -A scripts/build/servir.ts",
     "check": "deno run -A scripts/gate/check.mjs",
     "tipado": "deno run -A scripts/gate/detectar-tipado.mjs",
+    "formato": "deno run -A agents/scripts/check-formato.mjs --repo .",
     "controllers:pin": "deno run -A scripts/gate/controllers-pin.mjs",
     "controllers:check": "deno run -A scripts/gate/detectar-vendor.mjs",
     "pin": "deno run -A --config deno.json https://cdn.jsdelivr.net/gh/Jeff-Aporta/is-webcomponents@937a06bf5914f752e29fdc7b26cc9ebb7dabf0c7/dist/cdn/vendor-distributions/shared/tools/pin-update.mjs --repo=Jeff-Aporta/is-webcomponents --raices=index.html,src,view,deno.json",
