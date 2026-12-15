@@ -17,6 +17,7 @@ Es una app estática: HTML y módulos ES servidos tal cual, sin framework ni bun
 | Comando | Qué hace |
 |---|---|
 | `deno task build:scss` | deno run -A scripts/build/build-scss.mjs |
+| `deno task diagramas` | deno run -A scripts/diagramas.ts (el mapa de vistas del front, en SVG y PNG) |
 | `deno task icons` | deno run -A --reload=https://raw.githubusercontent.com/Jeff-Aporta/is-webcomponents/ asset |
 | `deno task build` | deno task icons ; deno task build:scss && deno run -A src/utils/build.ts |
 | `deno task paginas` | deno run -A src/utils/build.ts |

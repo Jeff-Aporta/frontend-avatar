@@ -57,6 +57,7 @@ todas las apps iswc.
 ## Subproyectos
 
 - [010-Que-es](docs/010-General/010-Que-es.md) — Qué es frontend-avatar
+- [010-Mapa-de-vistas.md](docs/020-Vistas/010-Mapa-de-vistas.md) — Las pantallas del front en un diagrama (SVG y PNG).
 - [README](docs/README.md) — frontend-avatar · Documentación
 - [av-app](src/js/components/av/av-app.md) — Shell de Avatar: área pública en iswc-app-shell y privada en iswc-doc-layout (lateral de módulos, buscador global, empresa, sesión, tema y pie con paleta), una página real por vista.
 - [av-boton-enlace](src/js/components/av/av-boton-enlace.md) — Botón del kit que navega con URL real y sin recarga.

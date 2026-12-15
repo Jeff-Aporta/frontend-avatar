@@ -26,6 +26,7 @@ App de web components vanilla sobre el kit iswc-base: chat en tiempo real, proye
 | Documento | Para qué sirve |
 |---|---|
 | [010-General/010-Que-es.md](010-General/010-Que-es.md) | Qué es Avatar, las tareas de Deno que lo construyen y qué manda cuando algo se contradice. |
+| [020-Vistas/010-Mapa-de-vistas.md](020-Vistas/010-Mapa-de-vistas.md) | Las pantallas del front en un diagrama (SVG y PNG). |
 
 ## También en la raíz del repo
 

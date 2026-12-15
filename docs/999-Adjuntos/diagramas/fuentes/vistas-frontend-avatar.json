@@ -1,0 +1,158 @@
+{
+ "slug": "vistas-frontend-avatar",
+ "module": "frontend-avatar",
+ "tag": "iswd-flowchart",
+ "script": "js/components/iswd/vistas/iswd-flowchart.min.mjs",
+ "attrs": {
+  "diagram-style": "paradigm"
+ },
+ "payload": {
+  "flowchart": {
+   "title": "frontend-avatar · mapa de vistas",
+   "direction": "LR",
+   "nodes": [
+    {
+     "id": "inicio",
+     "label": "Inicio",
+     "shape": "stadium"
+    },
+    {
+     "id": "acceso",
+     "label": "Acceso",
+     "desc": "Shell: `<av-acceso>`. Ruta: `#/acceso`. Página aislada: `/view/acceso/`. Demo: `/view/acceso/demo/`."
+    },
+    {
+     "id": "admin",
+     "label": "Admin",
+     "desc": "Shell: `<av-admin>`. Ruta: `#/admin`. Página aislada: `/view/admin/`. Demo: `/view/admin/demo/`. Spec: `agents/specs/foundation/65-admin.md`."
+    },
+    {
+     "id": "asistente",
+     "label": "Asistente",
+     "desc": "Shell: `<av-asistente>`. Ruta: `#/asistente`. Página aislada: `/view/asistente/`. Demo: `/view/asistente/demo/`."
+    },
+    {
+     "id": "canales",
+     "label": "Canales",
+     "desc": "Shell: `<av-canales>`. Ruta: `#/canales/<icanal>`. Página aislada: `/view/canales/`. Demo: `/view/canales/demo/`."
+    },
+    {
+     "id": "chat-demo",
+     "label": "Chat Demo",
+     "desc": "Shell: `<av-chat-demo>`. Ruta: `#/chat-demo`. Página aislada: `/view/chat-demo/`. Demo: `/view/chat-demo/demo/`. Spec: [`agents/specs/foundation/42-chat.md`](../../agents/specs/foundation/42-chat.md)."
+    },
+    {
+     "id": "correos",
+     "label": "Correos",
+     "desc": "Shell: `<av-correos>`. Ruta: `#/correos`. Página aislada: `/view/correos/`. Demo: `/view/correos/demo/`. Spec: [`agents/specs/foundation/66-correos.md`](../../agents/specs/foundation/66-correos.md)."
+    },
+    {
+     "id": "crm",
+     "label": "Crm",
+     "desc": "Shell: `<av-crm>`. Ruta: `#/crm[/<icliente>]`. Página aislada: `/view/crm/`. Demo: `/view/crm/demo/`."
+    },
+    {
+     "id": "demo",
+     "label": "Demo"
+    },
+    {
+     "id": "finanzas",
+     "label": "Finanzas",
+     "desc": "Shell: `<av-finanzas>`. Ruta: `#/finanzas`. Página aislada: `/view/finanzas/`. Demo: `/view/finanzas/demo/`. Spec: [`agents/specs/foundation/67-finanzas.md`](../../agents/specs/foundation/67-finanzas.md)."
+    },
+    {
+     "id": "inicio",
+     "label": "Inicio",
+     "desc": "Shell: `<av-inicio>`. Ruta: `#/inicio`. Página aislada: `/view/inicio/`. Demo: `/view/inicio/demo/`."
+    },
+    {
+     "id": "inventario",
+     "label": "Inventario",
+     "desc": "Shell: `<av-inventario>`. Ruta: `#/inventario`. Página aislada: `/view/inventario/`. Demo: `/view/inventario/demo/`. Spec: [`agents/specs/foundation/68-inventario.md`](../../agents/specs/foundation/68-inventario.md)."
+    },
+    {
+     "id": "organizacion",
+     "label": "Organizacion",
+     "desc": "Shell: `<av-organizacion>`. Ruta: `#/organizacion`. Página aislada: `/view/organizacion/`. Demo: `/view/organizacion/demo/`. Spec: `agents/specs/foundation/60-organizacion.md`."
+    },
+    {
+     "id": "panel",
+     "label": "Panel",
+     "desc": "Shell: `<av-panel>`. Ruta: `#/panel`. Página aislada: `/view/panel/`. Demo: `/view/panel/demo/`."
+    },
+    {
+     "id": "proyectos",
+     "label": "Proyectos",
+     "desc": "Shell: `<av-proyectos>`. Ruta: `#/proyectos/<iproyecto>`. Página aislada: `/view/proyectos/`. Demo: `/view/proyectos/demo/`."
+    },
+    {
+     "id": "rrhh",
+     "label": "Rrhh",
+     "desc": "Shell: `<av-rrhh>`. Ruta: `#/rrhh`. Página aislada: `/view/rrhh/`. Demo: `/view/rrhh/demo/`. Spec: [`agents/specs/foundation/69-rrhh.md`](../../agents/specs/foundation/69-rrhh.md)."
+    }
+   ],
+   "edges": [
+    {
+     "from": "inicio",
+     "to": "acceso"
+    },
+    {
+     "from": "inicio",
+     "to": "admin"
+    },
+    {
+     "from": "inicio",
+     "to": "asistente"
+    },
+    {
+     "from": "inicio",
+     "to": "canales"
+    },
+    {
+     "from": "inicio",
+     "to": "chat-demo"
+    },
+    {
+     "from": "inicio",
+     "to": "correos"
+    },
+    {
+     "from": "inicio",
+     "to": "crm"
+    },
+    {
+     "from": "inicio",
+     "to": "demo"
+    },
+    {
+     "from": "inicio",
+     "to": "finanzas"
+    },
+    {
+     "from": "inicio",
+     "to": "inicio"
+    },
+    {
+     "from": "inicio",
+     "to": "inventario"
+    },
+    {
+     "from": "inicio",
+     "to": "organizacion"
+    },
+    {
+     "from": "inicio",
+     "to": "panel"
+    },
+    {
+     "from": "inicio",
+     "to": "proyectos"
+    },
+    {
+     "from": "inicio",
+     "to": "rrhh"
+    }
+   ]
+  }
+ }
+}
