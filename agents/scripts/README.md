@@ -23,6 +23,9 @@ Los **scripts** son las herramientas: escaneos, verificadores y pins. Con `--ayu
 | `scripts/gate/run-test-all.mjs` | La batería completa (`deno task test:all`): build → controllers:pin → check → pin → controllers → **tipado** → test:health → test:e2e. | always, antes de publicar. |
 | `scripts/gate/test-health.mjs` | Las pruebas de `tests/` (sin navegador). | always. |
 | `scripts/gate/e2e/run.ts` | Las pruebas de `tests/e2e/` (Stagehand + Chrome). | always (necesita Chrome y el API). |
+| `agents/scripts/check-formato.mjs` | **Detector de FORMATO del autor** (11-dic-2026): una sentencia por línea, un type por línea y `type` en vez de `interface`. Node puro, sin dependencias. Sale con 1 y dice `archivo:línea` de cada violación. | always: la prueba `tests/estructura/formato.test.ts` lo corre (la regla falla sola). |
+| `agents/scripts/codemod-formato.mjs` | Codemod de la regla 1: parte las líneas con varias sentencias (no toca la lógica). | al dejar de pasar el detector. |
+| `agents/scripts/tipos-formato.mjs` | Codemod de las reglas 2 y 3: deja cada tipo en una línea y convierte `interface` en `type` (los comentarios de campo pasan a `/* … */` en línea). | al dejar de pasar el detector. |
 
 ## La regla del tipado (qué vigila el detector)
 
