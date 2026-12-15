@@ -52,7 +52,10 @@ async function pulir(png: Buffer, erosionar = true): Promise<Buffer> {
       if (yy < 0 || xx < 0 || yy >= h || xx >= w) continue;
       const j = yy * w + xx;
       if (a0[j]! < 245) continue;
-      r += data[j * 4]!; g += data[j * 4 + 1]!; b += data[j * 4 + 2]!; n++;
+      r += data[j * 4]!;
+      g += data[j * 4 + 1]!;
+      b += data[j * 4 + 2]!;
+      n++;
     }
     if (n) { out[i * 4] = r / n; out[i * 4 + 1] = g / n; out[i * 4 + 2] = b / n; }
   }

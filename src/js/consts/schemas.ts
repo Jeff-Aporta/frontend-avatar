@@ -572,10 +572,7 @@ export type FilasDe<C> = C extends { list(): Promise<(infer F)[]> } ? F : never;
  * Un controller del API: el que declara el `.d.ts` del módulo más `query` (con filtros) y `pojo` (la fila), que el
  * `.d.ts` no declara (el módulo sí los tiene).
  */
-export type Controlador<C> = C & {
-  query(filtros?: FiltrosQuery, ctx?: { include?: Record<string, boolean> }): Promise<FilasDe<C>[]>;
-  pojo(fila?: Partial<FilasDe<C>>): FilasDe<C>;
-};
+export type Controlador<C> = C & { query(filtros?: FiltrosQuery, ctx?: { include?: Record<string, boolean> }): Promise<FilasDe<C>[]>; pojo(fila?: Partial<FilasDe<C>>): FilasDe<C>; };
 /** Los controllers de las entidades del módulo del dominio, por su clave del contrato. */
 export type ControladoresDominio = ClienteDominio['controllers'];
 /** La clave de un controller del módulo del dominio (la del contrato: `avatar.<entidad>`). */

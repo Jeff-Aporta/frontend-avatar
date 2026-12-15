@@ -34,7 +34,10 @@ let fr = 0, fg = 0, fb = 0, fn = 0;
 for (const [cx, cy] of [[0, 0], [w - 10, 0], [0, h - 10], [w - 10, h - 10]] as const) {
   for (let y = cy; y < cy + 10; y++) for (let x = cx; x < cx + 10; x++) {
     const i = (y * w + x) * 3;
-    fr += data[i]!; fg += data[i + 1]!; fb += data[i + 2]!; fn++;
+    fr += data[i]!;
+    fg += data[i + 1]!;
+    fb += data[i + 2]!;
+    fn++;
   }
 }
 const fondo = [fr / fn, fg / fn, fb / fn];

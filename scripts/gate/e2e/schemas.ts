@@ -151,12 +151,7 @@ export function crearGeneradorMiniMax(c: CredencialesMiniMax) {
  * La pagina que usa el harness: el contrato minimo (lo que el harness y las pruebas e2e necesitan).
  * El navegador entrega su pagina propia; `esPagina` (en el harness) la reconoce y la estrecha a este contrato.
  */
-export type Pagina = {
-  goto(url: string, o?: { waitUntil?: string }): Promise<unknown>;
-  evaluate<T, A = undefined>(fn: (a: A) => T | Promise<T>, arg: A): Promise<T>;
-  on(evento: string, fn: (m: { type(): string; text(): string }) => void): void;
-  screenshot(o?: { path?: string; fullPage?: boolean }): Promise<Uint8Array>;
-};
+export type Pagina = { goto(url: string, o?: { waitUntil?: string }): Promise<unknown>; evaluate<T, A = undefined>(fn: (a: A) => T | Promise<T>, arg: A): Promise<T>; on(evento: string, fn: (m: { type(): string; text(): string }) => void): void; screenshot(o?: { path?: string; fullPage?: boolean }): Promise<Uint8Array>; };
 
 // ---- de run.ts ------------------------------------------------------
 

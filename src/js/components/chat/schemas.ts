@@ -79,30 +79,6 @@ export type ConPropsChat = HTMLElement & { props: Record<string, unknown> };
 export type DialogoChat = HTMLElement & { open: boolean };
 export type Compositor = ConPropsChat & { agregar?: (f: File[]) => void; enfocar?: () => void };
 export type Llamada = ConPropsChat & { flujos?: Map<string, MediaStream>; local?: MediaStream | null; pantallaLocal?: MediaStream | null };
-export type Ui = {
-  filtro: FiltroChats;
-  q: string;
-  archivados: boolean;
-  panel: 'info' | 'busqueda' | null;
-  infoMensaje: string | null;
-  infoFilas: InfoLectura[];
-  dialogo: 'nuevo' | 'grupo' | 'reenviar' | 'reaccion' | null;
-  grupoModo: 'crear' | 'editar' | 'agregar';
-  reenviarRef: string | null;
-  reaccionRef: string | null;
-  respuesta: string | null;
-  edicion: string | null;
-  visor: { refs: string[]; indice: number } | null;
-  noLeido: { chat: string; clave: string | null } | null;
-  resultados: ResultadoBusqueda[];
-  buscando: boolean;
-  buscado: string;
-  cargandoAnteriores: boolean;
-  resaltar: string | null;
-  estrecho: boolean;
-  listaOculta: boolean;
-  cargando: boolean;
-  guardando: boolean;
-};
+export type Ui = { filtro: FiltroChats; q: string; archivados: boolean; panel: 'info' | 'busqueda' | null; infoMensaje: string | null; infoFilas: InfoLectura[]; dialogo: 'nuevo' | 'grupo' | 'reenviar' | 'reaccion' | null; grupoModo: 'crear' | 'editar' | 'agregar'; reenviarRef: string | null; reaccionRef: string | null; respuesta: string | null; edicion: string | null; visor: { refs: string[]; indice: number } | null; noLeido: { chat: string; clave: string | null } | null; resultados: ResultadoBusqueda[]; buscando: boolean; buscado: string; cargandoAnteriores: boolean; resaltar: string | null; estrecho: boolean; listaOculta: boolean; cargando: boolean; guardando: boolean; };
 
 // ---- de marcas.ts ---------------------------------------------------

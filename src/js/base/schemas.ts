@@ -7,12 +7,7 @@
  * El host de un componente: el elemento con sus `props` (la clase base los declara con un getter/setter).
  * Los componentes reciben este tipo, asi que no hace falta castearlo para leer o escribir sus props.
  */
-export type HostComponente<P> = HTMLElement & {
-  /** Se lee completo. */
-  get props(): P;
-  /** Se escribe parcial (la clase base mezcla lo nuevo con lo anterior). */
-  set props(v: Partial<P> | null | undefined);
-};
+export type HostComponente<P> = HTMLElement & { /** Se lee completo. */ get props(): P; /** Se escribe parcial (la clase base mezcla lo nuevo con lo anterior). */ set props(v: Partial<P> | null | undefined); };
 
 // ---- de campos.ts ---------------------------------------------------
 

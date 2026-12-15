@@ -281,113 +281,22 @@ export type ChatDemo = z.infer<typeof ChatDemoSchema>;
 export type MensajeDemo = z.infer<typeof MensajeDemoSchema>;
 export type AvisoDemo = z.infer<typeof AvisoDemoSchema>;
 export type Almacen = z.infer<typeof AlmacenSchema>;
-export type OpBackendDemo =
-  | { op: 'mensaje'; m: MensajeDemo; blob?: Blob | null }
-  | { op: 'editar'; chat: string; ref: string; texto: string; editado: string }
-  | { op: 'eliminar'; chat: string; ref: string; paraTodos: boolean; usuario: string }
-  | { op: 'reaccion'; chat: string; ref: string; usuario: string; emoji: string | null }
-  | { op: 'destacar'; chat: string; ref: string; usuario: string; valor: boolean }
-  | { op: 'fijar'; chat: string; ref: string | null }
-  | { op: 'lectura'; campo: 'leido' | 'entregado'; chat: string; usuario: string; hasta: string; cuando: string }
-  | { op: 'chat'; chat: ChatDemo }
-  | { op: 'prefs'; usuario: string; chat: string; p: Preferencias }
-  | { op: 'escribiendo'; chat: string; usuario: string; modo: ModoEscritura | null }
-  | { op: 'presencia'; usuario: string; front: string; enLinea: boolean; ts: string; fijo?: boolean }
-  | { op: 'notif'; n: AvisoDemo }
-  | { op: 'notif.leer'; usuario: string; ids: string[] | null }
-  | { op: 'hola'; front: string }
-  | { op: 'senal'; s: SenalLlamada }
-  | { op: 'reiniciar' };
+export type OpBackendDemo = { op: 'mensaje'; m: MensajeDemo; blob?: Blob | null } | { op: 'editar'; chat: string; ref: string; texto: string; editado: string } | { op: 'eliminar'; chat: string; ref: string; paraTodos: boolean; usuario: string } | { op: 'reaccion'; chat: string; ref: string; usuario: string; emoji: string | null } | { op: 'destacar'; chat: string; ref: string; usuario: string; valor: boolean } | { op: 'fijar'; chat: string; ref: string | null } | { op: 'lectura'; campo: 'leido' | 'entregado'; chat: string; usuario: string; hasta: string; cuando: string } | { op: 'chat'; chat: ChatDemo } | { op: 'prefs'; usuario: string; chat: string; p: Preferencias } | { op: 'escribiendo'; chat: string; usuario: string; modo: ModoEscritura | null } | { op: 'presencia'; usuario: string; front: string; enLinea: boolean; ts: string; fijo?: boolean } | { op: 'notif'; n: AvisoDemo } | { op: 'notif.leer'; usuario: string; ids: string[] | null } | { op: 'hola'; front: string } | { op: 'senal'; s: SenalLlamada } | { op: 'reiniciar' };
 export type Canal = { postMessage(d: unknown): void; close(): void; onmessage: ((ev: { data: unknown }) => void) | null };
-export type OpcionesDemo = {
-  yo: string;
-  /** Nombre del BroadcastChannel (pruebas: uno por caso). */
-  canal?: string;
-  almacen?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null;
-  crearCanal?: (nombre: string) => Canal | null;
-  /** Bot y presencia periódica (en pruebas se apagan). */
-  vivo?: boolean;
-  /** Raíz `ws(s)://` del API para usar la sala pública; sin ella, solo el mismo navegador. */
-  sala?: string;
-  /** Socket propio (pruebas). */
-  crearSocket?: ConstructorParameters<typeof Sala>[0]['crearSocket'];
-  ahora?: () => number;
-};
+export type OpcionesDemo = { yo: string; /** Nombre del BroadcastChannel (pruebas: uno por caso). */ canal?: string; almacen?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null; crearCanal?: (nombre: string) => Canal | null; /** Bot y presencia periódica (en pruebas se apagan). */ vivo?: boolean; /** Raíz `ws(s)://` del API para usar la sala pública; sin ella, solo el mismo navegador. */ sala?: string; /** Socket propio (pruebas). */ crearSocket?: ConstructorParameters<typeof Sala>[0]['crearSocket']; ahora?: () => number; };
 export type BackendDemo = ChatBackend & { reiniciar(): void; personas(): UsuarioChat[]; enLinea(): string[]; simular(tipo: 'tarea' | 'correo' | 'solicitud', para: string): void };
 
 // ---- de backend.ts --------------------------------------------------
 export type AccionMiembros = 'agregar' | 'quitar' | 'admin' | 'miembro' | 'salir';
 export type OpcionesSubida = { progreso?: (fraccion: number) => void; senal?: AbortSignal };
 export type DatosGrupo = { nombre: string; descripcion?: string; miembros: string[]; foto?: string | null };
-export interface FuenteAvisos {
-  listar(): Promise<Aviso[]>;
-  /** Marca leídos (`null` = todos). */
-  leer(ids: string[] | null): Promise<void>;
-  /** Aviso nuevo en tiempo real. */
-  alAviso(fn: (a: Aviso) => void): () => void;
-  /** Otra pestaña o dispositivo marcó leídos. */
-  alLeidas(fn: (ids: string[] | null) => void): () => void;
-}
-export interface ChatBackend {
-  /** Usuario de la sesión. */
-  readonly yo: string;
-  /** Identificador de este front (pestaña): separa las señales de llamada entre fronts del mismo usuario. */
-  readonly front: string;
-  /** Carga inicial: personas visibles y chats del usuario. */
-  iniciar(): Promise<{ usuarios: UsuarioChat[]; chats: Chat[] }>;
-  /** Tiempo real: eventos del reductor. Devuelve la función para dejar de escuchar. */
-  suscribir(fn: (e: EventoChat) => void): () => void;
-  /** Señales de llamada que llegan por la sala. */
-  alSenal(fn: (s: SenalLlamada) => void): () => void;
-  /** Mensajes anteriores a `antes` (ISO), del más viejo al más nuevo. */
-  historial(chat: string, antes?: string | null, limite?: number): Promise<{ mensajes: MensajeChat[]; hayMas: boolean }>;
-  /** Publica un mensaje (idempotente por `clave`). Devuelve el id y el ts del servidor. */
-  enviar(b: Borrador): Promise<{ id: string; ts: string }>;
-  /** Sube un archivo (al R2 por el API en producción) y devuelve el adjunto listo para enviar. */
-  subir(archivo: Blob & { name?: string }, o?: OpcionesSubida): Promise<Adjunto>;
-  editar(chat: string, ref: string, texto: string): Promise<void>;
-  eliminar(chat: string, ref: string, paraTodos: boolean): Promise<void>;
-  reaccionar(chat: string, ref: string, emoji: string | null): Promise<void>;
-  destacar(chat: string, ref: string, valor: boolean): Promise<void>;
-  fijar(chat: string, ref: string | null): Promise<void>;
-  info(chat: string, ref: string): Promise<InfoLectura[]>;
-  leido(chat: string, hasta: string): Promise<void>;
-  entregado(chat: string, hasta: string): Promise<void>;
-  escribiendo(chat: string, modo: ModoEscritura | null): void;
-  preferencias(chat: string, p: Preferencias): Promise<void>;
-  directo(usuario: string): Promise<Chat>;
-  grupo(d: DatosGrupo): Promise<Chat>;
-  editarGrupo(chat: string, d: { nombre?: string; descripcion?: string; foto?: string | null }): Promise<void>;
-  /** Cambia el tema del chat para todos sus integrantes (`null` vuelve al de la app). */
-  tema(chat: string, tema: TemaChat | null): Promise<void>;
-  miembros(chat: string, accion: AccionMiembros, usuarios: string[]): Promise<void>;
-  buscar(q: string, chat?: string | null): Promise<ResultadoBusqueda[]>;
-  /** Envía una señal de llamada por la sala. */
-  senal(s: SenalLlamada): void;
-  /** Servidores ICE (STUN de Cloudflare + TURN si el backend lo da). */
-  iceServers(): Promise<RTCIceServer[]>;
-  /** Abre el registro de una llamada al empezar (opcional): devuelve su id para cerrarlo en `registrarLlamada`. */
-  iniciarLlamada?(chat: string, medio: 'voz' | 'video'): Promise<string | null>;
-  /** Deja el mensaje de la llamada en el chat (W-CHAT-38). */
-  registrarLlamada(r: RegistroLlamada): Promise<void>;
-  /** Avisos persistentes (mención, tarea, correo…), si el backend los lleva. */
-  readonly avisos?: FuenteAvisos;
-  /** ¿Está reponiendo lo que faltó? (lo que llega así no se avisa uno por uno). */
-  reproduciendo?(): boolean;
-  /** Cierra la sala y libera recursos. */
-  cerrar(): void;
-}
+export type FuenteAvisos = { listar(): Promise<Aviso[]>; /** Marca leídos (`null` = todos). */ leer(ids: string[] | null): Promise<void>; /** Aviso nuevo en tiempo real. */ alAviso(fn: (a: Aviso) => void): () => void; /** Otra pestaña o dispositivo marcó leídos. */ alLeidas(fn: (ids: string[] | null) => void): () => void; };
+export type ChatBackend = { /** Usuario de la sesión. */ readonly yo: string; /** Identificador de este front (pestaña): separa las señales de llamada entre fronts del mismo usuario. */ readonly front: string; /** Carga inicial: personas visibles y chats del usuario. */ iniciar(): Promise<{ usuarios: UsuarioChat[]; chats: Chat[] }>; /** Tiempo real: eventos del reductor. Devuelve la función para dejar de escuchar. */ suscribir(fn: (e: EventoChat) => void): () => void; /** Señales de llamada que llegan por la sala. */ alSenal(fn: (s: SenalLlamada) => void): () => void; /** Mensajes anteriores a `antes` (ISO), del más viejo al más nuevo. */ historial(chat: string, antes?: string | null, limite?: number): Promise<{ mensajes: MensajeChat[]; hayMas: boolean }>; /** Publica un mensaje (idempotente por `clave`). Devuelve el id y el ts del servidor. */ enviar(b: Borrador): Promise<{ id: string; ts: string }>; /** Sube un archivo (al R2 por el API en producción) y devuelve el adjunto listo para enviar. */ subir(archivo: Blob & { name?: string }, o?: OpcionesSubida): Promise<Adjunto>; editar(chat: string, ref: string, texto: string): Promise<void>; eliminar(chat: string, ref: string, paraTodos: boolean): Promise<void>; reaccionar(chat: string, ref: string, emoji: string | null): Promise<void>; destacar(chat: string, ref: string, valor: boolean): Promise<void>; fijar(chat: string, ref: string | null): Promise<void>; info(chat: string, ref: string): Promise<InfoLectura[]>; leido(chat: string, hasta: string): Promise<void>; entregado(chat: string, hasta: string): Promise<void>; escribiendo(chat: string, modo: ModoEscritura | null): void; preferencias(chat: string, p: Preferencias): Promise<void>; directo(usuario: string): Promise<Chat>; grupo(d: DatosGrupo): Promise<Chat>; editarGrupo(chat: string, d: { nombre?: string; descripcion?: string; foto?: string | null }): Promise<void>; /** Cambia el tema del chat para todos sus integrantes (`null` vuelve al de la app). */ tema(chat: string, tema: TemaChat | null): Promise<void>; miembros(chat: string, accion: AccionMiembros, usuarios: string[]): Promise<void>; buscar(q: string, chat?: string | null): Promise<ResultadoBusqueda[]>; /** Envía una señal de llamada por la sala. */ senal(s: SenalLlamada): void; /** Servidores ICE (STUN de Cloudflare + TURN si el backend lo da). */ iceServers(): Promise<RTCIceServer[]>; /** Abre el registro de una llamada al empezar (opcional): devuelve su id para cerrarlo en `registrarLlamada`. */ iniciarLlamada?(chat: string, medio: 'voz' | 'video'): Promise<string | null>; /** Deja el mensaje de la llamada en el chat (W-CHAT-38). */ registrarLlamada(r: RegistroLlamada): Promise<void>; /** Avisos persistentes (mención, tarea, correo…), si el backend los lleva. */ readonly avisos?: FuenteAvisos; /** ¿Está reponiendo lo que faltó? (lo que llega así no se avisa uno por uno). */ reproduciendo?(): boolean; /** Cierra la sala y libera recursos. */ cerrar(): void; };
 
 // ---- de cola.ts -----------------------------------------------------
 export type Pendiente = z.infer<typeof PendienteSchema>;
 export type AlmacenCola = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-export type Cola = {
-  leer(): Pendiente[];
-  poner(p: Borrador & { ts: string; autor: string; intentos?: number }): void;
-  quitar(clave: string): void;
-  intento(clave: string): void;
-  vaciar(): void;
-};
+export type Cola = { leer(): Pendiente[]; poner(p: Borrador & { ts: string; autor: string; intentos?: number }): void; quitar(clave: string): void; intento(clave: string): void; vaciar(): void; };
 
 // ---- de emojis.ts ---------------------------------------------------
 export type Emoji = { e: string; k: string };
@@ -399,72 +308,22 @@ export type FiltroChats = 'todos' | 'noleidos' | 'grupos' | 'directos';
 
 // ---- de formato.ts --------------------------------------------------
 /** `Intl.Segmenter` (grafemas): no esta en la lib de TypeScript; este es su contrato. */
-export type Segmenter = new (locales?: string, opciones?: { granularity: 'grapheme' | 'word' | 'sentence' }) => {
-  segment(texto: string): Iterable<{ segment: string }>;
-};
-export type ItemConversacion =
-  | { clave: string; tipo: 'dia'; rotulo: string }
-  | { clave: 'noleidos'; tipo: 'noleidos'; n: number }
-  | { clave: string; tipo: 'mensaje'; mensaje: MensajeChat; primero: boolean; ultimo: boolean };
+export type Segmenter = new (locales?: string, opciones?: { granularity: 'grapheme' | 'word' | 'sentence' }) => { segment(texto: string): Iterable<{ segment: string }>; };
+export type ItemConversacion = { clave: string; tipo: 'dia'; rotulo: string } | { clave: 'noleidos'; tipo: 'noleidos'; n: number } | { clave: string; tipo: 'mensaje'; mensaje: MensajeChat; primero: boolean; ultimo: boolean };
 export type MarcaEnvio = 'pendiente' | 'fallido' | 'enviado' | 'entregado' | 'leido';
 
 // ---- de llamadas.ts -------------------------------------------------
 export type FaseLlamada = 'entrante' | 'saliente' | 'activa' | 'terminada';
 export type Medio = 'voz' | 'video';
 export type ParticipanteLlamada = { front: string; usuario: string; video: boolean; silenciado: boolean; hablando: boolean; conectado: boolean };
-export type EstadoLlamada = {
-  id: string;
-  chat: string;
-  medio: Medio;
-  fase: FaseLlamada;
-  iniciador: string;
-  /** Quién invita (para la llamada entrante). */
-  de: string;
-  participantes: ParticipanteLlamada[];
-  inicio: number | null;
-  local: { mic: boolean; cam: boolean; pantalla: boolean; hablando: boolean };
-  aviso: string;
-  simulado: boolean;
-};
+export type EstadoLlamada = { id: string; chat: string; medio: Medio; fase: FaseLlamada; iniciador: string; /** Quién invita (para la llamada entrante). */ de: string; participantes: ParticipanteLlamada[]; inicio: number | null; local: { mic: boolean; cam: boolean; pantalla: boolean; hablando: boolean }; aviso: string; simulado: boolean; };
 export type Par = { pc: RTCPeerConnection; cortes: boolean; haciendoOferta: boolean; ignorarOferta: boolean; flujo: MediaStream; usuario: string };
-export type OpcionesLlamadas = {
-  yo: string;
-  front: string;
-  enviar: (s: SenalLlamada) => void;
-  iceServers: () => Promise<RTCIceServer[]>;
-  alCambio: (e: EstadoLlamada | null) => void;
-  registrar?: (r: RegistroLlamada) => void;
-  /** Abre el registro al empezar (quien llama); el id vuelve en `registrar`. */
-  iniciar?: (chat: string, medio: Medio) => Promise<string | null>;
-  /** Medio sintético si no hay dispositivos (demo). */
-  simular?: boolean;
-  textos?: { sinMicrofono: string; sinCamara: string; medioSimulado: string; maxLlamada: (n: number) => string };
-  esperaMs?: number;
-};
+export type OpcionesLlamadas = { yo: string; front: string; enviar: (s: SenalLlamada) => void; iceServers: () => Promise<RTCIceServer[]>; alCambio: (e: EstadoLlamada | null) => void; registrar?: (r: RegistroLlamada) => void; /** Abre el registro al empezar (quien llama); el id vuelve en `registrar`. */ iniciar?: (chat: string, medio: Medio) => Promise<string | null>; /** Medio sintético si no hay dispositivos (demo). */ simular?: boolean; textos?: { sinMicrofono: string; sinCamara: string; medioSimulado: string; maxLlamada: (n: number) => string }; esperaMs?: number; };
 
 // ---- de sala.ts ----------------------------------------------------
 /** El socket del API: el contrato minimo que usa la sala. */
-export type SocketLike = {
-  readyState: number;
-  send(data: string): void;
-  close(code?: number, reason?: string): void;
-  onopen: ((ev: unknown) => void) | null;
-  onclose: ((ev: unknown) => void) | null;
-  onerror: ((ev: unknown) => void) | null;
-  onmessage: ((ev: { data: unknown }) => void) | null;
-};
-export type OpcionesSala = {
-  url: () => Promise<string>;
-  alMensaje: (datos: unknown) => void;
-  alEstado?: (estado: Conexion, intento: number) => void;
-  /** Al reconectar tras una caída (para pedir lo que faltó). */
-  alReconectar?: () => void;
-  crearSocket?: (url: string) => SocketLike;
-  retardoBase?: number;
-  retardoMax?: number;
-  latidoMs?: number;
-  azar?: () => number;
-};
+export type SocketLike = { readyState: number; send(data: string): void; close(code?: number, reason?: string): void; onopen: ((ev: unknown) => void) | null; onclose: ((ev: unknown) => void) | null; onerror: ((ev: unknown) => void) | null; onmessage: ((ev: { data: unknown }) => void) | null; };
+export type OpcionesSala = { url: () => Promise<string>; alMensaje: (datos: unknown) => void; alEstado?: (estado: Conexion, intento: number) => void; /** Al reconectar tras una caída (para pedir lo que faltó). */ alReconectar?: () => void; crearSocket?: (url: string) => SocketLike; retardoBase?: number; retardoMax?: number; latidoMs?: number; azar?: () => number; };
 
 // ---- de temas.ts ----------------------------------------------------
 export type TemaPredefinido = { id: string; nombre: string; color1: string; color2: string; angulo: number };
