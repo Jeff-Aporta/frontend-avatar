@@ -60,7 +60,7 @@ ejemplo vivo en la galería.
 - [HS-COMP-02] Registro: el tag se declara una vez en `src/js/kit-tags.ts` (`APP_TAGS` transversales en `src/js/components/av/`; `VIEW_TAGS.<vista>` en `view/<vista>/components/`), su línea en `view/demo/manifest.json` y, si tiene `props`, su schema Zod en `componentes.schemas.ts` registrado en `props-registro.ts`.
 - [HS-COMP-03] Base: `crearComponente`/`define`/`emitir`/`html`/`adoptCss`/`precargarCss`/`adoptarPropsTardias` de `src/js/base/componente.ts`.
 - [HS-ICO-01] Íconos: ids Iconify literales `set:nombre` en el código (`icon="mdi:home"`, `icono: 'mdi:home'`); un id armado en ejecución va en `extra` de `src/assets/dl.js`. `deno task icons` (dentro de `build`) baja a `src/assets/iconify/<set>/<nombre>.svg` los íconos de la app (sin mapa; los que pintan por dentro los componentes del kit van en `extra`). El boot (`src/js/boot.ts`) declara `<html data-icons>` = `<base>/dist/cdn/assets/iconify/` (URL absoluta; `src/assets/` se publica en `dist/cdn/assets/`): `<iswc-icon>` resuelve localStorage → esa base → API, y si un ícono no estaba publicado avisa `[iswc-icon] falta en local: <id>`. `src/assets/dl.js` solo lleva rutas e importa la herramienta online del kit (@main).
-- [HS-VIEW-01] Vista: `index.html`, `README.md`, `demo/index.html`, `components/` (+ `all.ts`), `utils/`.
+- [HS-VIEW-01] Vista: `index.html`, `.md`, `demo/index.html`, `components/` (+ `all.ts`), `utils/`.
 
 ## 5. Casos borde y errores
 

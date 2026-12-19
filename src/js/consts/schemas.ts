@@ -1,4 +1,4 @@
-// @contexto INDICE.md · src/js/consts/README.md
+// @contexto INDICE.md · src/js/consts/.md
 /**
  * schemas.ts — los tipos y los schemas de `src/js/consts` y de los dominios de la app.
  *
