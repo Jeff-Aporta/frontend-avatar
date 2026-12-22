@@ -15,15 +15,13 @@
  */
 import { escribirFuentes, fuenteDe, renderizar } from "@Jeff-Aporta/DER/tools/diagramas.ts";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import type { Nodo } from "./schemas.ts";
 
 /** La carpeta de los adjuntos (las fuentes y los pintados). */
 const CARPETA = "docs/999-Adjuntos/diagramas";
 
 /** La carpeta de las vistas del front (una por pantalla). */
 const VISTAS = "view";
-
-/** Un nodo del diagrama (una vista). */
-type Nodo = { id: string; label: string; shape?: string; desc?: string };
 
 /** El nombre de una vista, en bonito ("chat-demo" → "Chat demo"). */
 function titulo(vista: string): string {
