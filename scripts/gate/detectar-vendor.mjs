@@ -8,6 +8,8 @@ import { readFileSync } from 'node:fs';
 const RAIZ = new URL('../../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const config = JSON.parse(readFileSync(`${RAIZ}deno.json`, 'utf8'));
 const api = (config.avatar?.api ?? '').replace(/\/+$/, '');
+// La API real en local (la levanta el gate cuando el API publicado no contesta): el contrato es el mismo.
+const base = (Deno.env.get('AVATAR_API_BASE') ?? '').replace(/\/+$/, '') || api;
 if (!api) {
   console.error('detectar-vendor: falta `avatar.api` en deno.json');
   Deno.exit(2);
@@ -22,7 +24,7 @@ const { code } = await new Deno.Command(Deno.execPath(), {
     '--front',
     './src',
     '--contrato',
-    `${api}/public-controllers`,
+    `${base}/public-controllers`,
   ],
   cwd: RAIZ,
   stdout: 'inherit',
