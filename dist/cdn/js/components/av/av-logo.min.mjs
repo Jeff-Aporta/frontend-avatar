@@ -1,4 +1,4 @@
-import{e as a,g as s,j as t}from"../../../_chunks/chunk-KJ2BQYUW.mjs";import"../../../_chunks/chunk-QJXG74EX.mjs";import"../../../_chunks/chunk-XOYV4I65.mjs";import"../../../_chunks/chunk-H4VHUAYV.mjs";var i=t(new URL("js/components/av/av-logo.min.mjs",new URL("../../../",import.meta.url)).href,"av-logo",{wordmark:!1,animado:!1},(e,o,r)=>{let p=o.wordmark||r.hasAttribute("wordmark"),n=o.animado||r.hasAttribute("animado");e.append(a`
+import{e as a,g as s,j as t}from"../../../_chunks/chunk-E2LQLB23.mjs";import"../../../_chunks/chunk-2UHQZEBN.mjs";import"../../../_chunks/chunk-XOYV4I65.mjs";import"../../../_chunks/chunk-P6ESZAWI.mjs";var i=t(new URL("js/components/av/av-logo.min.mjs",new URL("../../../",import.meta.url)).href,"av-logo",{wordmark:!1,animado:!1},(e,o,r)=>{let p=o.wordmark||r.hasAttribute("wordmark"),n=o.animado||r.hasAttribute("animado");e.append(a`
     <span class="logo" part="logo" data-animado=${n?"1":"0"} role="img" aria-label="Avatar">
       <svg class="marca" part="marca" viewBox="0 0 64 64" aria-hidden="true">
         <defs>

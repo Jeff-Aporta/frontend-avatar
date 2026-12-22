@@ -1,0 +1,44 @@
+{
+  "$schema": "iswc-preview/v1",
+  "tag": "av-spa-redirect",
+  "category": "propuestas",
+  "navTitle": "Redirección a la SPA",
+  "title": "&lt;av-spa-redirect&gt;",
+  "titleHtml": false,
+  "storageKey": "docs-av-spa-redirect",
+  "styles": ".stage{padding:1rem}",
+  "sections": [
+    {
+      "id": "intro",
+      "title": "&lt;av-spa-redirect&gt;",
+      "lede": "Redirige una página estática a la SPA raíz con su ?s=, conservando los utm_*. En la demo no redirige: muestra el destino.",
+      "blocks": [
+        {
+          "kind": "demo",
+          "html": "<div class=\"stage\"><av-spa-redirect id=\"d\" sin-redirigir estado='{\"v\":\"producto\",\"id\":\"123\"}'></av-spa-redirect></div>",
+          "target": "#d",
+          "props": {
+            "estado": {
+              "v": "producto",
+              "id": "123"
+            },
+            "sinRedirigir": true
+          },
+          "controls": [
+            {
+              "control": "text",
+              "prop": "props:raiz",
+              "label": "raiz",
+              "default": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reuso": {
+    "candidato": "iswc-base",
+    "propuesta": "iswc-spa-redirect",
+    "motivo": "Redirección genérica de páginas estáticas a la SPA raíz por ?s=."
+  }
+}

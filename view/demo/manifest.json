@@ -8,6 +8,10 @@
     "file": "../../src/js/components/av/av-link.json"
   },
   {
+    "tag": "av-spa-redirect",
+    "file": "../../src/js/components/av/av-spa-redirect.json"
+  },
+  {
     "tag": "av-boton-enlace",
     "file": "../../src/js/components/av/av-boton-enlace.json"
   },

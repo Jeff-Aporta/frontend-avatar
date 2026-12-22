@@ -618,8 +618,10 @@ export const AvAppPropsSchema = z.object({
 export type AvAppProps = z.infer<typeof AvAppPropsSchema>;
 
 /** Familia de navegación. */
-export const AvLinkPropsSchema = z.object({ vista: z.string().default(''), registro: z.string().nullable().default(null) });
+export const AvLinkPropsSchema = z.object({ vista: z.string().default(''), registro: z.string().nullable().default(null), estado: z.union([z.string(), z.record(z.string(), z.unknown())]).nullable().default(null) });
 export type AvLinkProps = z.infer<typeof AvLinkPropsSchema>;
+export const AvSpaRedirectPropsSchema = z.object({ estado: z.union([z.string(), z.record(z.string(), z.unknown())]).nullable().default(null), raiz: z.string().default(''), sinRedirigir: z.boolean().default(false) });
+export type AvSpaRedirectProps = z.infer<typeof AvSpaRedirectPropsSchema>;
 export const AvBotonEnlacePropsSchema = AvLinkPropsSchema.extend({ variant: z.string().default('outlined compact'), color: z.string().default('brand') });
 export type AvBotonEnlaceProps = z.infer<typeof AvBotonEnlacePropsSchema>;
 export const AvMenuLateralPropsSchema = z.object({ items: z.array(z.unknown()).default([]), compacto: z.boolean().default(false) });
@@ -736,6 +738,7 @@ export const APP_PROPS = {
   'av-app': AvAppPropsSchema,
   'av-logo': AvLogoPropsSchema,
   'av-link': AvLinkPropsSchema,
+  'av-spa-redirect': AvSpaRedirectPropsSchema,
   'av-boton-enlace': AvBotonEnlacePropsSchema,
   'av-menu-lateral': AvMenuLateralPropsSchema,
   'av-pestanas': AvPestanasPropsSchema,
@@ -1732,3 +1735,15 @@ export const RRHH_PROPS = {
   'av-empleado-form': AvEmpleadoFormPropsSchema,
   'av-solicitud-form': AvSolicitudFormPropsSchema,
 } as const;
+
+/** El estado de una web estática ISWC (el objeto que viaja en `?s=`). */
+export type EstadoSpa = Record<string, unknown>;
+
+/** Lo que usa `spa-estado.ts` de los helpers del kit (`doc-demo-estado.min.mjs`). */
+export type KitEstado = { codificarEstado: (e: unknown) => string; leerEstado: () => unknown };
+
+/** El entorno del clic de `av-link`: la historia del navegador y dónde se avisa de la ruta. */
+export type EntornoClic = { history: { pushState: (d: unknown, t: string, u: string) => void }; dispatch: (e: Event) => void };
+
+/** Un nodo del diagrama de vistas (una vista). */
+export type NodoDiagrama = { id: string; label: string; shape?: string; desc?: string };

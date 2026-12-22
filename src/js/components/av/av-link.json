@@ -1,7 +1,7 @@
 {
   "$schema": "iswc-preview/v1",
   "tag": "av-link",
-  "category": "transversal",
+  "category": "propuestas",
   "navTitle": "Enlace interno",
   "title": "&lt;av-link&gt;",
   "titleHtml": false,
@@ -11,7 +11,7 @@
     {
       "id": "intro",
       "title": "&lt;av-link&gt;",
-      "lede": "Enlace interno sin recarga: href real, precarga al pasar por encima y estado activo.",
+      "lede": "Enlace interno sin recarga: href real y estado activo. En avatar va a una vista; en cualquier web estática ISWC navega por ?s=.",
       "blocks": [
         {
           "kind": "demo",
@@ -28,8 +28,51 @@
               "default": "acceso"
             }
           ]
+        },
+        {
+          "kind": "demo",
+          "html": "<div class=\"stage\"><av-link id=\"g\" estado='{\"v\":\"catalogo\",\"cat\":\"refrigeracion\"}'>Refrigeración (modo genérico ?s=)</av-link></div>",
+          "target": "#g",
+          "props": {
+            "estado": {
+              "v": "catalogo",
+              "cat": "refrigeracion"
+            }
+          },
+          "controls": [
+            {
+              "control": "text",
+              "prop": "props:estado",
+              "label": "estado (JSON)",
+              "default": ""
+            }
+          ]
+        },
+        {
+          "kind": "demo",
+          "html": "<div class=\"stage\"><av-link id=\"g\" estado='{\"v\":\"catalogo\",\"cat\":\"refrigeracion\"}'>Refrigeración (modo genérico ?s=)</av-link></div>",
+          "target": "#g",
+          "props": {
+            "estado": {
+              "v": "catalogo",
+              "cat": "refrigeracion"
+            }
+          },
+          "controls": [
+            {
+              "control": "text",
+              "prop": "props:estado",
+              "label": "estado (JSON)",
+              "default": ""
+            }
+          ]
         }
       ]
     }
-  ]
+  ],
+  "reuso": {
+    "candidato": "iswc-base",
+    "propuesta": "iswc-link",
+    "motivo": "Enlace interno SPA por ?s= genérico para cualquier web estática ISWC."
+  }
 }

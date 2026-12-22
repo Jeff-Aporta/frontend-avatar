@@ -15,15 +15,13 @@
  */
 import { escribirFuentes, fuenteDe, renderizar } from "@Jeff-Aporta/DER/tools/diagramas.ts";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import type { NodoDiagrama } from "../src/js/consts/schemas.ts";
 
 /** La carpeta de los adjuntos (las fuentes y los pintados). */
 const CARPETA = "docs/999-Adjuntos/diagramas";
 
 /** La carpeta de las vistas del front (una por pantalla). */
 const VISTAS = "view";
-
-/** Un nodo del diagrama (una vista). */
-type Nodo = { id: string; label: string; shape?: string; desc?: string };
 
 /** El nombre de una vista, en bonito ("chat-demo" → "Chat demo"). */
 function titulo(vista: string): string {
@@ -39,9 +37,9 @@ function descripcion(vista: string): string | undefined {
 }
 
 const vistas = readdirSync(VISTAS, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
-const nodes: Nodo[] = [{ id: "inicio", label: "Inicio", shape: "stadium" }];
+const nodes: NodoDiagrama[] = [{ id: "inicio", label: "Inicio", shape: "stadium" }];
 for (const vista of vistas) {
-  const nodo: Nodo = { id: vista, label: titulo(vista) };
+  const nodo: NodoDiagrama = { id: vista, label: titulo(vista) };
   const desc = descripcion(vista);
   if (desc) nodo.desc = desc;
   nodes.push(nodo);

@@ -8,6 +8,7 @@ import { setCssBase } from '../../base/componente.js';
 setCssBase(new URL('./', import.meta.url).href);
 
 await import('./av-link.js');
+await import('./av-spa-redirect.js');
 await import('./av-boton-enlace.js');
 await import('./av-campana.js');
 await import('./av-reporte.js');

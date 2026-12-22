@@ -1,0 +1,13 @@
+@use "tokens" as t;
+@use "mixins" as m;
+
+/* av-spa-redirect — sin aspecto propio: el enlace solo existe como respaldo visible (sin-redirigir). */
+:host {
+  display: inline;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}

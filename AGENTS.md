@@ -64,7 +64,7 @@ todas las apps iswc.
 - [av-campana](src/js/components/av/av-campana.md) — Campana con contador y centro de notificaciones (chats sin leer y avisos del API), marcar leídas, sonido y permiso del navegador.
 - [av-escena](src/js/components/av/av-escena.md) — Ilustración Corporate Memphis compuesta por capas (personajes WebP + formas en colores de la paleta) con halo de neón y movimiento suave.
 - [av-grafica](src/js/components/av/av-grafica.md) — Tarjeta con una gráfica de barras o dona del kit, su título y sus estados de carga y vacío. Los componentes de vista solo traducen datos a `config`.
-- [av-link](src/js/components/av/av-link.md) — Enlace interno sin recarga: href real, precarga al pasar por encima y estado activo.
+- [av-link](src/js/components/av/av-link.md) — Enlace interno sin recarga: href real y estado activo; en avatar va a una vista y en cualquier web estática ISWC navega por ?s=.
 - [av-logo](src/js/components/av/av-logo.md) — Logo de Avatar en SVG en línea, teñido con los tokens de la paleta, con nombre opcional y satélite en órbita.
 - [av-menu-lateral](src/js/components/av/av-menu-lateral.md) — Menú lateral de módulos ligado a la URL.
 - [av-migas](src/js/components/av/av-migas.md) — Migas de pan de la ruta actual.
@@ -74,6 +74,7 @@ todas las apps iswc.
 - [av-perfiles-tabla](src/js/components/av/av-perfiles-tabla.md) — Diálogo con usuario, nombre, rol y PIN sin hash de los perfiles de prueba.
 - [av-pestanas](src/js/components/av/av-pestanas.md) — Pestañas del kit ligadas a la URL.
 - [av-reporte](src/js/components/av/av-reporte.md) — Botón flotante para reportar un error con texto, imágenes y notas de voz; lleva solo el HTML de la página y el contexto.
+- [av-spa-redirect](src/js/components/av/av-spa-redirect.md) — Redirige una página estática (con metadatos para redes sociales) a la SPA raíz con su ?s=, conservando los utm_*.
 - [av-tabla](src/js/components/av/av-tabla.md) — Tabla de catálogo reutilizable (buscador, grid del kit y estado vacío) configurada por props; la búsqueda la resuelve el shell.
 - [av-chat-adjunto](src/js/components/chat/av-chat-adjunto.md) — Archivo adjunto: imagen o video en miniatura (abre el visor) o documento con ícono, nombre, tamaño y descarga; en previa, quitar y motivo.
 - [av-chat-audio](src/js/components/chat/av-chat-audio.md) — Reproductor de notas de voz: reproducir, onda como barra de avance (también con flechas), tiempo y velocidad 1×/1.5×/2×.
