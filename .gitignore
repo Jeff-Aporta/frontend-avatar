@@ -24,3 +24,6 @@ tests/e2e/.cobertura/
 
 # Config temporal de `deno task check`.
 deno.check.json
+
+# el LUGAR OFICIAL de temporales de los agentes (regla 16 de REGLAS-AGENTES.md)
+.dsh-tmp/
