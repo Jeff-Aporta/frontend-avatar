@@ -10,6 +10,8 @@ Enlace interno sin recarga: href real, precarga al pasar por encima (modo avatar
 - **Modo avatar** (`vista` y `registro`): el router de avatar atiende el clic. Sin cambios.
 - **Modo genérico** (`estado`): para cualquier web estática ISWC. El `href` es `?s=<estado codificado>` resuelto contra `document.baseURI`, con los helpers `codificarEstado` y `leerEstado` del kit por CDN. El clic normal hace `history.pushState` y despacha `iswc:ruta` (con el estado en `detail`) en `window`. Ctrl, Meta, Shift, Alt o el clic medio dejan el comportamiento nativo (abrir en pestaña nueva). Marca `aria-current="page"` si el estado coincide con el de la URL y lo recalcula con `popstate` y `iswc:ruta`. Un `estado` inválido avisa en la consola y deja el `href` en la raíz.
 
+- **Modo envoltura** (`estado` y un `<a>` hijo): usa ese `<a>` en vez de crear uno. El host no ocupa caja, el sitio conserva sus clases y el enlace funciona sin JavaScript. Si el `<a>` ya trae `href`, se respeta.
+
 Consumo en una web externa, por plugin:
 
 ```html
@@ -41,6 +43,8 @@ Consumo en una web externa, por plugin:
 
 ## Eventos
 
+`av-antes-de-ir` en el host, justo antes de navegar (modo envoltura; burbujea): sirve para guardar el scroll.
+
 `iswc:ruta` en `window` (solo en modo genérico, tras el `pushState`), con `detail` igual al estado.
 
 ## Slots
@@ -52,4 +56,5 @@ Consumo en una web externa, por plugin:
 ```html
 <av-link vista="acceso">Entrar</av-link>
 <av-link estado='{"v":"catalogo","cat":"refrigeracion"}'>Refrigeración</av-link>
+<av-link estado='{"v":"inicio"}'><a class="marca" href="./">Inicio</a></av-link>
 ```

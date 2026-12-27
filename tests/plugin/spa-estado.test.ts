@@ -4,9 +4,10 @@
 //   W-SPA-02  el clic normal navega por pushState y avisa con iswc:ruta; Ctrl, Meta, Shift y el clic medio quedan nativos
 //   W-SPA-03  un estado inválido es null (el enlace va a la raíz) y el orden de claves no cambia la coincidencia
 //   W-SPA-04  la redirección conserva los utm_* y descarta el resto de la búsqueda
+//   W-SPA-06  a los rastreadores (WhatsApp, Facebook, Google) no se les redirige; a los navegadores sí
 //   W-SPA-05  el plugin publicado lista av-link y av-spa-redirect
 import { definirPruebas } from "@iswc/pruebas";
-import { codificarEstado, hrefDeEstado, manejarClic, mismoEstado, urlRedireccion, validarEstado } from "../../src/js/core/spa-estado.js";
+import { codificarEstado, esRastreador, hrefDeEstado, manejarClic, mismoEstado, urlRedireccion, validarEstado } from "../../src/js/core/spa-estado.js";
 
 const clic = (extra: Record<string, unknown> = {}) => {
   let prevenido = false;
@@ -66,6 +67,14 @@ export default definirPruebas([
       expect("raíz y s", u.pathname === "/tienda/" && u.searchParams.get("s") === codificarEstado({ v: "p", id: "7" }));
       expect("utm conservados", u.searchParams.get("utm_source") === "wa" && u.searchParams.get("utm_campaign") === "x");
       expect("lo demás se descarta", !u.searchParams.has("otro"));
+    },
+  },
+  {
+    nombre: "spa W-SPA-06 los rastreadores leen la página y las personas van a la SPA",
+    categoria: "what",
+    correr({ expect }) {
+      for (const ua of ["WhatsApp/2.23.20.0", "facebookexternalhit/1.1", "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "TelegramBot (like TwitterBot)"]) expect(ua, esRastreador(ua));
+      for (const ua of ["Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Safari/537.36", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 [FBAN/FBIOS;FBAV/500.0]"]) expect(ua, !esRastreador(ua));
     },
   },
   {

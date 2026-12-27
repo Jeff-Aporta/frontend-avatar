@@ -1744,6 +1744,3 @@ export type KitEstado = { codificarEstado: (e: unknown) => string; leerEstado: (
 
 /** El entorno del clic de `av-link`: la historia del navegador y dónde se avisa de la ruta. */
 export type EntornoClic = { history: { pushState: (d: unknown, t: string, u: string) => void }; dispatch: (e: Event) => void };
-
-/** Un nodo del diagrama de vistas (una vista). */
-export type NodoDiagrama = { id: string; label: string; shape?: string; desc?: string };

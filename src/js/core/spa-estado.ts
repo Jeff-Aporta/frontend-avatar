@@ -8,7 +8,6 @@ import { ISWC_LOADER_HREF } from '../iswc.js';
 
 export type { EntornoClic, EstadoSpa };
 
-
 const KIT_ESTADO = ISWC_LOADER_HREF.replace(/core\/loader\.min\.mjs$/, 'core/doc-demo-estado.min.mjs');
 const kit = (await import(KIT_ESTADO)) as KitEstado;
 
@@ -51,18 +50,32 @@ export function hrefDeEstado(estado: EstadoSpa | null, base: string = document.b
   return u.href;
 }
 
+/** ¿Es un clic normal, sin teclas que piden otra pestaña? */
+export const esClicSimple = (e: Pick<MouseEvent, 'button' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'altKey'>): boolean =>
+  e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
+
+const ENTORNO = (): EntornoClic => ({ history, dispatch: (ev) => globalThis.dispatchEvent(ev) });
+
+/** Cambia la URL sin recargar y avisa con `iswc:ruta` en `window`. */
+export function navegar(href: string, estado: EstadoSpa, entorno: EntornoClic = ENTORNO()): void {
+  entorno.history.pushState({}, '', href);
+  entorno.dispatch(new CustomEvent('iswc:ruta', { detail: estado }));
+}
+
+/** Rastreadores y vistas previas de enlaces: leen la página estática, así que no se les redirige. */
+const RASTREADOR = /bot\b|crawl|spider|slurp|facebookexternalhit|facebookcatalog|whatsapp\/|telegram|slack|discord|linkedin|pinterest|skypeuripreview|embedly|preview|lighthouse/i;
+export const esRastreador = (agente: string): boolean => RASTREADOR.test(agente);
 
 /** Clic normal sin modificadores: navega por `pushState` y avisa con `iswc:ruta` en `window`. Devuelve si lo atendió. */
 export function manejarClic(
   e: Pick<MouseEvent, 'button' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'altKey' | 'defaultPrevented' | 'preventDefault'>,
   href: string,
   estado: EstadoSpa,
-  entorno: EntornoClic = { history, dispatch: (ev) => globalThis.dispatchEvent(ev) },
+  entorno: EntornoClic = ENTORNO(),
 ): boolean {
-  if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return false;
+  if (e.defaultPrevented || !esClicSimple(e)) return false;
   e.preventDefault();
-  entorno.history.pushState({}, '', href);
-  entorno.dispatch(new CustomEvent('iswc:ruta', { detail: estado }));
+  navegar(href, estado, entorno);
   return true;
 }
 

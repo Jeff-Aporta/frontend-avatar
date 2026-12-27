@@ -50,12 +50,11 @@
         },
         {
           "kind": "demo",
-          "html": "<div class=\"stage\"><av-link id=\"g\" estado='{\"v\":\"catalogo\",\"cat\":\"refrigeracion\"}'>Refrigeración (modo genérico ?s=)</av-link></div>",
-          "target": "#g",
+          "html": "<div class=\"stage\"><av-link id=\"e\" estado='{\"v\":\"contacto\"}'><a href=\"?s=eyJ2IjoiY29udGFjdG8ifQ\">Contacto (envuelve el enlace del sitio)</a></av-link></div>",
+          "target": "#e",
           "props": {
             "estado": {
-              "v": "catalogo",
-              "cat": "refrigeracion"
+              "v": "contacto"
             }
           },
           "controls": [

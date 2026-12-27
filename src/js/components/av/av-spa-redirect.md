@@ -11,6 +11,8 @@ Para las páginas estáticas de una web ISWC (por ejemplo `p/<id>.html`) que exi
 <av-spa-redirect estado='{"v":"producto","id":"123"}'></av-spa-redirect>
 ```
 
+A los rastreadores y a las vistas previas de enlaces (WhatsApp, Facebook, Google…) no los redirige: leen los metadatos y el contenido de la propia página.
+
 ## Anatomía
 
 ```
