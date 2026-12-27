@@ -15,7 +15,7 @@
  */
 import { escribirFuentes, fuenteDe, renderizar } from "@Jeff-Aporta/DER/tools/diagramas.ts";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import type { NodoDiagrama } from "../src/js/consts/schemas.ts";
+import type { Nodo } from "./schemas.ts";
 
 /** La carpeta de los adjuntos (las fuentes y los pintados). */
 const CARPETA = "docs/999-Adjuntos/diagramas";
@@ -37,9 +37,9 @@ function descripcion(vista: string): string | undefined {
 }
 
 const vistas = readdirSync(VISTAS, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
-const nodes: NodoDiagrama[] = [{ id: "inicio", label: "Inicio", shape: "stadium" }];
+const nodes: Nodo[] = [{ id: "inicio", label: "Inicio", shape: "stadium" }];
 for (const vista of vistas) {
-  const nodo: NodoDiagrama = { id: vista, label: titulo(vista) };
+  const nodo: Nodo = { id: vista, label: titulo(vista) };
   const desc = descripcion(vista);
   if (desc) nodo.desc = desc;
   nodes.push(nodo);

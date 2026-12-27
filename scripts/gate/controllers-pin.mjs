@@ -8,12 +8,18 @@
 //   deno task controllers:check      verifica que los pines son los del API (sale 1 si están viejos)
 //
 // Con `--verificar` no escribe nada: si el manifiesto no coincide con los pines, dice cuáles y sale con 1.
+//
+// Si el gate levantó la API real en local (`AVATAR_API_BASE`, el API publicado no contesta), los pines se comparan
+// por el ARCHIVO (el hash va en el nombre, es la versión): la base local no se escribe nunca en `deno.json`.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const VERIFICAR = process.argv.includes('--verificar');
 const RAIZ = new URL('../../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const config = JSON.parse(readFileSync(`${RAIZ}deno.json`, 'utf8'));
 const api = (config.avatar?.api ?? '').replace(/\/+$/, '');
+// La API real en local (la levanta el gate cuando el API publicado no contesta).
+const local = (Deno.env.get('AVATAR_API_BASE') ?? '').replace(/\/+$/, '');
+const base = local || api;
 if (!api) {
   console.error('controllers-pin: falta `avatar.api` en deno.json');
   process.exit(2);
@@ -22,7 +28,7 @@ if (!api) {
 /** Los módulos que el front usa (los que importa por su URL). */
 const MODULOS = ['identity', 'permissions', 'archivos', 'errores', 'dominio'];
 
-const respuesta = await fetch(`${api}/public-controllers`, { headers: { accept: 'application/json' } });
+const respuesta = await fetch(`${base}/public-controllers`, { headers: { accept: 'application/json' } });
 if (!respuesta.ok) {
   console.error(`controllers-pin: el API no sirvió el manifiesto (${respuesta.status})`);
   process.exit(2);
@@ -38,16 +44,23 @@ for (const nombre of MODULOS) {
   }
   const url = `${api}/${mod.url}`;
   const alias = `@avatar/${nombre}`;
-  if (config.imports[alias] !== url) cambios.push({ alias, antes: config.imports[alias] ?? '', url });
+  const pin = config.imports[alias] ?? '';
+  // Con la API real en local el API publicado no contesta: los hashes no se pueden comparar (la API local puede
+  // ser otra version). Se comprueba que el pin apunte al archivo del modulo (el hash va en el nombre: es la version).
+  const coincide = local ? new RegExp(`(^|/)${nombre}\\.[0-9a-f]+\\.js$`).test(pin) : pin === url;
+  if (!coincide) cambios.push({ alias, antes: pin, url });
 }
 
 if (!cambios.length) {
   console.log(`controllers-pin: los pines están al día (versión ${String(manifiesto.version).slice(0, 16)})`);
+  if (local) console.log(`controllers-pin: el API publicado no contesta (${api}): los hashes se comparan con la API real en local (${local})`);
   process.exit(0);
 }
 for (const c of cambios) console.log(`controllers-pin: ${c.alias} -> ${c.url}`);
-if (VERIFICAR) {
-  console.error('controllers-pin: los pines están viejos: corre `deno task controllers:pin`');
+if (VERIFICAR || local) {
+  console.error(local
+    ? `controllers-pin: los pines no apuntan al modulo que publica la API real en local (${local}): revisa los pines`
+    : 'controllers-pin: los pines están viejos: corre `deno task controllers:pin`');
   process.exit(1);
 }
 for (const c of cambios) config.imports[c.alias] = c.url;

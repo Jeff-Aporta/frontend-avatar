@@ -30,13 +30,14 @@ export default definirPruebas([
         await new Promise((r) => setTimeout(r, 250));
       }
       expect('el front cargo los modulos del API', cargados.includes('dominio'), JSON.stringify(cargados));
-      // el API publico los modulos del dominio
-      const publicados = await s.page.evaluate(async () => {
-        const r = await fetch('https://api-avatar.jeffaporta.workers.dev/api/public-controllers');
+      // el API publico los modulos del dominio (el mismo API que usa la app: el real en local si el gate lo levanto)
+      const api = Deno.env.get('AVATAR_API_BASE') ?? 'https://api-avatar.jeffaporta.workers.dev/api';
+      const publicados = await s.page.evaluate(async (base: string) => {
+        const r = await fetch(`${base}/public-controllers`);
         if (!r.ok) return [];
         const m = await r.json();
         return m.modulos.map((x: { nombre: string }) => x.nombre);
-      }, undefined);
+      }, api);
       expect('el API publica los modulos', publicados.includes('dominio'), JSON.stringify(publicados));
     },
   },

@@ -15,7 +15,9 @@
 // Por defecto corre TODO y sale con el peor exit (todos los rojos de una vez); `--halt` corta en el
 // primer rojo. `TEST_COOLDOWN=0` o `--sin-cooldown` corren todo (diagnostico; el sync nunca los usa).
 import process from 'node:process';
+import { readFileSync } from 'node:fs';
 import { crearGate } from './gate-cooldown.mjs?v=jawpww';
+import { arrancarApiReal, responde } from './api-real.mjs';
 
 const RAIZ = process.cwd();
 const halt = process.argv.includes('--halt');
@@ -36,17 +38,37 @@ const pasos = [
   { id: 'test:e2e', label: 'test:e2e', cmd: 'deno', args: ['run', '-A', 'scripts/gate/e2e/run.ts'], cooldown: false },
 ];
 
+// El gate es hermetico con el API: el API publicado manda; si no contesta (caido, sin credenciales, sin despliegue),
+// se levanta la API real en local (el repo hermano) y los pasos trabajan contra ella (`AVATAR_API_BASE`).
+const config = JSON.parse(readFileSync(`${RAIZ}/deno.json`, 'utf8'));
+const apiPublicada = String(config.avatar?.api ?? '').replace(/\/+$/, '');
+let apiLocal = null;
+if (apiPublicada && !(await responde(apiPublicada))) {
+  console.log(`[test:all] el API publicado no contesta (${apiPublicada}): se levanta la API real en local`);
+  apiLocal = await arrancarApiReal({ raiz: RAIZ });
+  if (apiLocal) {
+    process.env.AVATAR_API_BASE = apiLocal.base;
+    console.log(`[test:all] API real en local: ${apiLocal.base} (${apiLocal.dir})`);
+  } else {
+    console.error('[test:all] no hay API real en local: los pasos que necesitan el API fallaran');
+  }
+}
+
 const resumen = [];
 let peor = 0;
-for (const p of pasos) {
-  banner(`[test:all] ${p.label}`);
-  const t0 = Date.now();
-  const code = paso(p);
-  resumen.push({ name: p.label, code, ms: Date.now() - t0 });
-  if (code !== 0) {
-    peor = Math.max(peor, code);
-    if (halt) break;
+try {
+  for (const p of pasos) {
+    banner(`[test:all] ${p.label}`);
+    const t0 = Date.now();
+    const code = paso(p);
+    resumen.push({ name: p.label, code, ms: Date.now() - t0 });
+    if (code !== 0) {
+      peor = Math.max(peor, code);
+      if (halt) break;
+    }
   }
+} finally {
+  apiLocal?.parar();
 }
 banner('[test:all] RESUMEN');
 for (const s of resumen) console.log(`  ${s.name.padEnd(14)} ${(s.code === 0 ? 'PASS' : `FAIL(${s.code})`).padEnd(10)} ${s.ms}ms`);

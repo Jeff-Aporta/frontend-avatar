@@ -30,6 +30,9 @@ import type { Pagina } from './schemas.js';
  */
 export async function abrir(ruta = 'index.html', opciones: { llm?: CredencialesMiniMax } = {}) {
   const base = Deno.env.get('E2E_BASE_URL') ?? 'http://127.0.0.1:8851/';
+  // La API real en local (la levanta el gate cuando el API publicado no contesta): la app se ancla a ella
+  // con `?api=` (la app lo guarda y lo usa para el manifiesto y los modulos de los controllers).
+  const apiLocal = Deno.env.get('AVATAR_API_BASE');
   const browser = await localBrowser.launch({ headless: Deno.env.get('E2E_HEADLESS') !== 'false' });
   // Stagehand 4.1 exige adjuntar el navegador antes de usar su contexto. Sin modelo por defecto: el gate
   // no usa act()/extract(); con `llm`, el modelo es MiniMax con la clave de dev-token.json.
@@ -48,7 +51,9 @@ export async function abrir(ruta = 'index.html', opciones: { llm?: CredencialesM
     const texto = args.map((a) => (a && typeof a === 'object' && 'value' in a ? String(a.value) : String(a))).join(' ');
     errores.push(texto);
   });
-  await page.goto(new URL(ruta, base).href, { waitUntil: 'load' });
+  const url = new URL(ruta, base);
+  if (apiLocal) url.searchParams.set('api', apiLocal);
+  await page.goto(url.href, { waitUntil: 'load' });
   // La app marca `data-app-ready` al terminar el arranque (o a los 6 s por su watchdog).
   await esperar(page, () => document.documentElement.hasAttribute('data-app-ready'), 15_000);
   return {
