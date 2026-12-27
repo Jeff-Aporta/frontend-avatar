@@ -24,4 +24,4 @@ export function revisarProps(tag: string, valor: unknown): void {
   if (claves) avisarPropsNoIdentificadas(tag, claves, valor);
 }
 
-if (typeof document !== 'undefined') instalarVigilanciaAtributos('av');
+if (typeof document !== 'undefined') instalarVigilanciaAtributos('av', (tag) => MAPA.get(tag));

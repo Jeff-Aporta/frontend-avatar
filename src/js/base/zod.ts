@@ -21,20 +21,24 @@ export function avisarPropsNoIdentificadas(tag: string, claves: ReadonlySet<stri
   for (const k of Object.keys(valor)) if (!claves.has(k)) console.warn(`[${tag}] prop no identificada: "${k}"`);
 }
 
+/** Nombre de la prop que corresponde a un atributo: `sin-redirigir` → `sinRedirigir`. */
+export const propDeAtributo = (a: string): string => a.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
+
 let vigilando = false;
 /**
  * Vigila (una vez por documento) atributos de los tags de la app que no están en `observedAttributes`,
- * ni son `data-*`/`aria-*`/globales: los avisa por consola.
+ * ni son una prop declarada (`sinRedirigir` ↔ `sin-redirigir`), ni `data-*`/`aria-*`/globales: los avisa por consola.
  */
-export function instalarVigilanciaAtributos(prefijo: string): void {
+export function instalarVigilanciaAtributos(prefijo: string, propsDe: (tag: string) => ReadonlySet<string> | undefined = () => undefined): void {
   if (vigilando || typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
   vigilando = true;
   const revisar = (el: Element) => {
     const tag = el.localName;
     if (!tag.startsWith(`${prefijo}-`)) return;
     const observados = (customElements.get(tag) as { observedAttributes?: string[] } | undefined)?.observedAttributes ?? [];
+    const props = propsDe(tag);
     for (const a of el.getAttributeNames()) {
-      if (HTML_GLOBAL.has(a) || a.startsWith('data-') || a.startsWith('aria-') || observados.includes(a)) continue;
+      if (HTML_GLOBAL.has(a) || a.startsWith('data-') || a.startsWith('aria-') || observados.includes(a) || props?.has(propDeAtributo(a))) continue;
       console.warn(`[${tag}] atributo no identificado: "${a}"`);
     }
   };
